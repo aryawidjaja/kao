@@ -1,0 +1,121 @@
+{
+  "kind": "analytic estimate (no GPU run, no weights downloaded)",
+  "model": "kyutai/AURA-1.3B stage2_dmd/step-6500_ema_merged.safetensors",
+  "aura_code_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "config": {
+    "dim": 1536,
+    "ffn": 8960,
+    "heads": 12,
+    "layers": 30,
+    "steps": 4,
+    "fps": 16,
+    "latent_frames_per_chunk": 4,
+    "kv_slots": 3
+  },
+  "per_resolution": {
+    "576x576": {
+      "tokens_per_latent_frame": 1296,
+      "tokens_per_chunk": 5184,
+      "query_tokens": 6480,
+      "key_tokens_steady": 16848,
+      "forward_tflop_steady": {
+        "linear": 16.35048751104,
+        "self_attention": 20.1231433728,
+        "text_attention": 0.6115295232,
+        "audio_injector": 1.076291960832,
+        "total": 38.161452367872
+      },
+      "forward_tflop_first_chunk": 25.777979523072,
+      "chunk_tflop_steady_4_steps": 152.645809471488,
+      "video_frames_per_chunk": 16,
+      "chunk_deadline_ms": 1000.0,
+      "floors_dit_only": {
+        "L4 bf16": {
+          "dit_chunk_ms_at_100pct_peak": 1261.535615466843,
+          "fraction_of_chunk_deadline": 1.261535615466843
+        },
+        "L4 fp8": {
+          "dit_chunk_ms_at_100pct_peak": 629.4672555525278,
+          "fraction_of_chunk_deadline": 0.6294672555525278
+        },
+        "L40S bf16": {
+          "dit_chunk_ms_at_100pct_peak": 421.6152726736307,
+          "fraction_of_chunk_deadline": 0.4216152726736307
+        },
+        "H100 SXM bf16": {
+          "dit_chunk_ms_at_100pct_peak": 154.26559825314604,
+          "fraction_of_chunk_deadline": 0.15426559825314604
+        }
+      },
+      "kv_cache_gb": 2.86654464
+    },
+    "768x512": {
+      "tokens_per_latent_frame": 1536,
+      "tokens_per_chunk": 6144,
+      "query_tokens": 7680,
+      "key_tokens_steady": 19968,
+      "forward_tflop_steady": {
+        "linear": 19.35151202304,
+        "self_attention": 28.2662535168,
+        "text_attention": 0.7247757312,
+        "audio_injector": 1.275605286912,
+        "total": 49.618146557952
+      },
+      "forward_tflop_first_chunk": 32.223529009152,
+      "chunk_tflop_steady_4_steps": 198.472586231808,
+      "video_frames_per_chunk": 16,
+      "chunk_deadline_ms": 1000.0,
+      "floors_dit_only": {
+        "L4 bf16": {
+          "dit_chunk_ms_at_100pct_peak": 1640.2693077008926,
+          "fraction_of_chunk_deadline": 1.6402693077008925
+        },
+        "L4 fp8": {
+          "dit_chunk_ms_at_100pct_peak": 818.4436545641566,
+          "fraction_of_chunk_deadline": 0.8184436545641567
+        },
+        "L40S bf16": {
+          "dit_chunk_ms_at_100pct_peak": 548.1910957928684,
+          "fraction_of_chunk_deadline": 0.5481910957928684
+        },
+        "H100 SXM bf16": {
+          "dit_chunk_ms_at_100pct_peak": 200.57866218474786,
+          "fraction_of_chunk_deadline": 0.20057866218474785
+        }
+      },
+      "kv_cache_gb": 3.39738624
+    }
+  },
+  "paper_h100": {
+    "dit_fps": 28.8,
+    "vae_fps": 96.9,
+    "end_to_end_fps": 20.7,
+    "resolution": "576x576",
+    "implied_dit_mfu": 0.27767807685566287
+  },
+  "l4_dit_chunk_ms_if_same_mfu_as_paper_h100": 4543.158861340679,
+  "weight_traffic_per_forward_gb": {
+    "fp32_autocast_recast": 12.6768,
+    "bf16_weights": 3.1692
+  },
+  "l4_weight_traffic_ms_per_chunk": {
+    "fp32_autocast_recast": 169.024,
+    "bf16_weights": 42.256
+  },
+  "memory_gb": {
+    "dit_weights_fp32_as_loaded": 6.3384,
+    "umt5_xxl_encoder_bf16_on_gpu": 11.362,
+    "wan21_vae_file": 0.508,
+    "mimi_file": 0.385,
+    "kv_cache_576x576": 2.86654464,
+    "sum_before_activations": 21.45994464
+  },
+  "metadata": {
+    "machine": "MacBook (local arithmetic only)",
+    "git_hash": "490b6c6",
+    "command": ".venv/bin/python scripts/phase0_budget.py",
+    "python": "3.12.12",
+    "date_wib": "2026-11-27T19:44:06+07:00",
+    "gpu": "none"
+  }
+}
