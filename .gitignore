@@ -1,0 +1,39 @@
+# environments and caches
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+._*
+
+# secrets
+.env
+.env.*
+
+# model weights, raw traces and generated audio stay out of git
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.nsys-rep
+*.qdrep
+*.sqlite
+profiles/raw/
+media/generated/
+results/raw/
+
+# working notes
+docs/
+
+
+*.mp4
+*.mov
+*.webm
+!media/*.mp4
+
+# private session kit (same as moshi-rt): stays local
+CLAUDE.md
+.claude/
+start-claude.sh
+scripts/claude-settings.json
