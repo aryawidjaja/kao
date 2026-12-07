@@ -19,6 +19,7 @@ kao is a live video call with an AI. You speak, it answers with a voice, and a g
 
 https://github.com/user-attachments/assets/4496f7e3-88ff-44b3-a9d4-7d69991660be
 
+*A live call, not sped up, on one H100. The portrait is AI-generated and the voice is Kyutai's Moshika; the benchmarks below use Moshiko, the same model with a male voice.*
 
 ## Why kao exists
 
