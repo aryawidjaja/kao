@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="kao pipeline on one H100">
+<rect width="1200" height="430" rx="14" fill="#0d1117"/>
+<defs><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e76624"/></marker><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#338ced"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9198a1"/></marker></defs>
+<rect x="215" y="22" width="765" height="356" rx="14" fill="none" stroke="#3d444d" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="231" y="44" font-size="13.5" font-weight="600" fill="#9198a1">one H100 GPU on Modal: voice and face share it</text>
+<rect x="20" y="70" width="170" height="96" rx="10" fill="#161b22" stroke="#3d444d" stroke-width="1.2"/>
+<rect x="20" y="80" width="4" height="76" rx="2" fill="#e76624"/>
+<text x="36" y="96" font-size="16.5" font-weight="600" fill="#e6edf3">Browser: mic</text>
+<text x="36" y="119" font-size="13.5" fill="#9198a1">caller's voice</text>
+<text x="36" y="138" font-size="13.5" fill="#9198a1">sent every 80 ms</text>
+<rect x="1000" y="70" width="180" height="96" rx="10" fill="#161b22" stroke="#3d444d" stroke-width="1.2"/>
+<rect x="1000" y="80" width="4" height="76" rx="2" fill="#e76624"/>
+<text x="1016" y="96" font-size="16.5" font-weight="600" fill="#e6edf3">Browser: speaker</text>
+<text x="1016" y="119" font-size="13.5" fill="#9198a1">Moshi's voice, held</text>
+<text x="1016" y="138" font-size="13.5" fill="#9198a1">back to match the face</text>
+<rect x="1000" y="222" width="180" height="116" rx="10" fill="#161b22" stroke="#3d444d" stroke-width="1.2"/>
+<rect x="1000" y="232" width="4" height="96" rx="2" fill="#338ced"/>
+<text x="1016" y="248" font-size="16.5" font-weight="600" fill="#e6edf3">Browser: face</text>
+<text x="1016" y="271" font-size="13.5" fill="#9198a1">shows each frame</text>
+<text x="1016" y="290" font-size="13.5" fill="#9198a1">exactly when its</text>
+<text x="1016" y="309" font-size="13.5" fill="#9198a1">sound plays</text>
+<rect x="260" y="62" width="300" height="112" rx="10" fill="#161b22" stroke="#3d444d" stroke-width="1.2"/>
+<rect x="260" y="72" width="4" height="92" rx="2" fill="#e76624"/>
+<text x="276" y="88" font-size="16.5" font-weight="600" fill="#e6edf3">Moshi 7B (Kyutai)</text>
+<text x="276" y="111" font-size="13.5" fill="#9198a1">listens and talks at once</text>
+<text x="276" y="130" font-size="13.5" fill="#9198a1">one step every 80 ms</text>
+<text x="276" y="149" font-size="13.5" fill="#9198a1">each step takes about 20 ms</text>
+<path d="M190 118L258 118" stroke="#e76624" stroke-width="2" fill="none" marker-end="url(#av)"/>
+<text x="224.0" y="110" font-size="12.5" text-anchor="middle" fill="#9198a1">your voice</text>
+<path d="M560 104L998 104" stroke="#e76624" stroke-width="2" fill="none" marker-end="url(#av)"/>
+<text x="779.0" y="96" font-size="12.5" text-anchor="middle" fill="#9198a1">its voice</text>
+<path d="M336 174L336 220" stroke="#9198a1" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#am)"/>
+<text x="346" y="202" font-size="12.5" fill="#9198a1">Moshi's audio tokens, passed straight on</text>
+<rect x="236" y="222" width="200" height="116" rx="10" fill="#161b22" stroke="#3d444d" stroke-width="1.2"/>
+<rect x="236" y="232" width="4" height="96" rx="2" fill="#338ced"/>
+<text x="252" y="248" font-size="16.5" font-weight="600" fill="#e6edf3">Sound features</text>
+<text x="252" y="271" font-size="13.5" fill="#9198a1">turns the tokens into</text>
+<text x="252" y="290" font-size="13.5" fill="#9198a1">the input the face</text>
+<text x="252" y="309" font-size="13.5" fill="#9198a1">model expects</text>
+<rect x="454" y="222" width="232" height="116" rx="10" fill="#161b22" stroke="#3d444d" stroke-width="1.2"/>
+<rect x="454" y="232" width="4" height="96" rx="2" fill="#338ced"/>
+<text x="470" y="248" font-size="16.5" font-weight="600" fill="#e6edf3">AURA face model</text>
+<text x="470" y="271" font-size="13.5" fill="#9198a1">draws the next frames</text>
+<text x="470" y="290" font-size="13.5" fill="#9198a1">in 2 denoising steps</text>
+<text x="470" y="309" font-size="13.5" fill="#9198a1">half a second = 8 frames</text>
+<text x="570.0" y="357" font-size="13.5" text-anchor="middle" fill="#e6edf3">130 ms per half second</text>
+<rect x="704" y="222" width="256" height="116" rx="10" fill="#161b22" stroke="#3d444d" stroke-width="1.2"/>
+<rect x="704" y="232" width="4" height="96" rx="2" fill="#338ced"/>
+<text x="720" y="248" font-size="16.5" font-weight="600" fill="#e6edf3">Video decoder</text>
+<text x="720" y="271" font-size="13.5" fill="#9198a1">turns them into pixels</text>
+<text x="720" y="290" font-size="13.5" fill="#9198a1">576x576, 16 frames/s</text>
+<text x="720" y="309" font-size="13.5" fill="#9198a1">then compresses (H.264)</text>
+<text x="832.0" y="357" font-size="13.5" text-anchor="middle" fill="#e6edf3">154 ms + 20 ms to compress</text>
+<path d="M436 280L452 280" stroke="#338ced" stroke-width="2" fill="none" marker-end="url(#af)"/>
+<path d="M686 280L702 280" stroke="#338ced" stroke-width="2" fill="none" marker-end="url(#af)"/>
+<path d="M960 280L998 280" stroke="#338ced" stroke-width="2" fill="none" marker-end="url(#af)"/>
+<text x="600" y="412" font-size="13" text-anchor="middle" fill="#9198a1">A face frame is ready 0.77 s after its sound starts (median): half a second waiting for the audio, plus drawing time. Times from one live call.</text>
+</svg>
