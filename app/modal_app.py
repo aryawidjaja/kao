@@ -80,6 +80,8 @@ settings = modal.Secret.from_dict({"KAO_TOKEN": os.environ.get("KAO_TOKEN", ""),
                                    "KAO_CHUNK": os.environ.get("KAO_CHUNK", "fpb2w2"), "KAO_GPU": GPU,
                                    # portrait the face is animated from (a path under media/, uploaded with the app)
                                    "KAO_IMAGE": os.environ.get("KAO_IMAGE", "media/ref_sample_3.png"),
+                                   # Moshi voice: moshiko (male, default) or kyutai/moshika-pytorch-bf16 (female)
+                                   "KAO_MOSHI_REPO": os.environ.get("KAO_MOSHI_REPO", "kyutai/moshiko-pytorch-bf16"),
                                    "KAO_STEPS": os.environ.get("KAO_STEPS", "2"),  # 2 = fast default (docs/research/steps2_quality.md); 4 = quality
                                    # H100: no SageAttention. Its sm90 kernel turns the face into NaN / grey noise after
                                    # the first chunk (results/diag_20261202_0007 vs _0013, frames looked at).

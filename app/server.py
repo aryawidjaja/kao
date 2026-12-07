@@ -287,7 +287,10 @@ class Moshi:
         self.dev = torch.device(device)
         torch.cuda.set_device(self.dev)
         torch.manual_seed(SEED)
-        info = loaders.CheckpointInfo.from_hf_repo(loaders.DEFAULT_REPO)
+        # KAO_MOSHI_REPO picks the voice: kyutai/moshiko-pytorch-bf16 (male, default, used in every benchmark) or
+        # kyutai/moshika-pytorch-bf16 (female, same architecture)
+        self.repo = os.environ.get("KAO_MOSHI_REPO") or loaders.DEFAULT_REPO
+        info = loaders.CheckpointInfo.from_hf_repo(self.repo)
         self.mimi = info.get_mimi(device=self.dev)
         lm = info.get_moshi(device=self.dev, dtype=torch.bfloat16)
         cond = get_condition_tensors(info.model_type, lm, batch_size=1, cfg_coef=1.0)
@@ -777,7 +780,7 @@ def server_info(moshi, face, args):
         except Exception:
             return None
     import torch
-    return {"moshi": {"gpu": moshi.gpu, "device": str(moshi.dev), "config": "stock bf16 (kyutai/moshiko-pytorch-bf16)",
+    return {"moshi": {"gpu": moshi.gpu, "device": str(moshi.dev), "config": f"stock bf16 ({moshi.repo})",
                       "frame_ms": 80, "sample_rate": SR, "seed": SEED},
             "face": face, "fps": face["fps"], "start_delay_s": args.start_delay or START_DELAY_S[args.chunk],
             "machine": os.environ.get("KAO_MACHINE", "unknown"), "kao_git": os.environ.get("KAO_GIT", "unknown"),

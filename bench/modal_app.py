@@ -76,11 +76,11 @@ def prep_remote() -> bytes:
 
 
 @app.function(volumes={"/cache": hf_cache}, timeout=45 * 60, cpu=4, memory=8 * 1024)
-def prep_moshi_remote() -> str:
+def prep_moshi_remote(repo: str = "kyutai/moshiko-pytorch-bf16") -> str:
     """Cache the Moshi (moshiko, bf16) LM weights for Phase 4 coupling runs (15.4 GB; Mimi is already cached)."""
     from huggingface_hub import snapshot_download
 
-    path = snapshot_download("kyutai/moshiko-pytorch-bf16")
+    path = snapshot_download(repo)
     hf_cache.commit()
     return path + " | " + subprocess.run(["du", "-sh", "/cache/hf"], capture_output=True, text=True).stdout
 
@@ -125,12 +125,13 @@ def _extract(data: bytes) -> int:
 
 
 @app.local_entrypoint()
-def main(cmd: str = "", gpu: str = "L4", allow_big: bool = False, prep: bool = False, prep_moshi: bool = False):
+def main(cmd: str = "", gpu: str = "L4", allow_big: bool = False, prep: bool = False, prep_moshi: bool = False,
+         moshi_repo: str = "kyutai/moshiko-pytorch-bf16"):
     if prep:
         _extract(prep_remote.remote())
         return
     if prep_moshi:
-        print(prep_moshi_remote.remote())
+        print(prep_moshi_remote.remote(moshi_repo))
         return
     assert cmd, "pass --cmd"
     if gpu in BIG_GPUS:
