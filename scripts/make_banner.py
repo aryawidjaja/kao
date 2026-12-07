@@ -1,7 +1,8 @@
-"""README banner and logo for kao, light and dark (assets/banner-{light,dark}.svg, assets/logo-{light,dark}.svg).
+"""README banner and logo for kao, light and dark (assets/banner-{light,dark}.svg, assets/logo-{light,dark}.svg),
+plus the web app's copies (app/web/logo.svg, app/web/logo-dark.svg).
 
-Motif: a face whose mouth is a sound wave (Moshi is the voice, kao is the face); on the right, voice bars turn
-into video frames whose mouths open with the sound. Same tile, font and layout as moshi-rt's banner, original art.
+The logo is the 🙂 emoji on a rounded tile (drawn with the viewer's emoji font). On the right of the banner, voice
+bars turn into video frames whose mouths open with the sound; below, the headline numbers from the README.
 Usage: .venv/bin/python scripts/make_banner.py
 """
 
@@ -18,7 +19,10 @@ T = {
                  frame_edge="#3a404b", rule="#e9edf3"),
 }
 FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif"
-MOUTH = "M58 168 Q74 140 90 168 T122 168 T154 168 T186 168 T198 160"  # a sound wave as the mouth
+EMOJI_FONT = "'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif"
+# headline numbers, as in README "In short" (sources linked there)
+STATS = [("3.5×", "faster face"), ("2.3×", "less GPU memory"), ("2.8×", "less voice-to-face lag"),
+         ("1 GPU", "for voice and face")]
 
 
 def defs(c):
@@ -39,27 +43,18 @@ def defs(c):
 
 
 def tile(c):
-    out = [
-        '<rect x="4" y="4" width="248" height="248" rx="58" fill="url(#rim)"/>',
-        '<rect x="12" y="12" width="232" height="232" rx="52" fill="url(#tile)"/>',
-    ]
-    for cx in (92, 164):  # eyes
-        out.append(f'<circle cx="{cx + 3}" cy="{100 + 4}" r="15" fill="{c["shadow"]}" fill-opacity="{c["shadow_op"]}"/>')
-        out.append(f'<circle cx="{cx}" cy="100" r="15" fill="url(#dot)"/>')
-        out.append(f'<circle cx="{cx - 4}" cy="95" r="4.5" fill="#ffffff" fill-opacity="0.6"/>')
-    out.append(f'<path d="{MOUTH}" fill="none" stroke="{c["shadow"]}" stroke-opacity="{c["shadow_op"]}" '
-               'stroke-width="20" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 5)"/>')
-    out.append(f'<path d="{MOUTH}" fill="none" stroke="url(#stroke)" stroke-width="18" stroke-linecap="round" '
-               'stroke-linejoin="round"/>')
-    return "".join(out)
+    return ('<rect x="4" y="4" width="248" height="248" rx="58" fill="url(#rim)"/>'
+            '<rect x="12" y="12" width="232" height="232" rx="52" fill="url(#tile)"/>'
+            f'<text x="128" y="132" text-anchor="middle" dominant-baseline="central" font-family="{EMOJI_FONT}" '
+            'font-size="150">🙂</text>')
 
 
 def banner(theme):
     c = T[theme]
     bars = [44, 92, 132, 72, 160, 104, 56, 120]
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" '
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" '
            f'aria-label="kao: a real-time face for a full-duplex voice">', defs(c),
-           '<rect width="1280" height="300" fill="url(#bg)"/>']
+           '<rect width="1280" height="400" fill="url(#bg)"/>']
     # voice bars
     out.append(f'<g fill="{c["bar"]}" opacity="0.9">')
     for i, h in enumerate(bars):
@@ -83,6 +78,12 @@ def banner(theme):
     out.append(f'<text x="372" y="152" font-family="{FONT}" font-size="34" fill="{c["sub"]}">顔</text>')
     out.append(f'<text x="248" y="194" font-family="{FONT}" font-size="23" fill="{c["sub"]}">'
                f'A real-time face for a full-duplex voice</text>')
+    out.append(f'<path d="M80 290H1200" stroke="{c["frame_edge"]}" stroke-width="1.5"/>')
+    for i, (n, label) in enumerate(STATS):
+        x = 80 + i * 285
+        out.append(f'<text x="{x}" y="346" font-family="{FONT}" font-size="44" font-weight="700" letter-spacing="-1" '
+                   f'fill="{c["st1"] if theme == "light" else c["st0"]}">{n}</text>')
+        out.append(f'<text x="{x}" y="376" font-family="{FONT}" font-size="20" fill="{c["sub"]}">{label}</text>')
     out.append("</svg>")
     return "\n".join(out)
 
@@ -102,6 +103,10 @@ if __name__ == "__main__":
             with open(p, "w") as f:
                 f.write(fn(theme))
             made.append(p)
+        p = "app/web/logo.svg" if theme == "light" else "app/web/logo-dark.svg"
+        with open(p, "w") as f:
+            f.write(logo(theme))
+        made.append(p)
     assert all(os.path.getsize(p) > 500 for p in made)
     print("\n".join(made))
     print("ok")
