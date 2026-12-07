@@ -17,23 +17,21 @@
 
 kao is a live video call with an AI. You speak, it answers with a voice, and a generated face moves its lips with that voice. As on a phone call, both sides can talk at once: you can interrupt it, and it keeps listening while it speaks.
 
-It joins two open models from [Kyutai](https://kyutai.org):
-- **[Moshi](https://github.com/kyutai-labs/moshi)**, the voice. It already runs in real time.
-- **[AURA-1.3B](https://github.com/kyutai-labs/aura)**, the face. It turns speech and one photo into a talking-head video, but as released it is about 3 times too slow for a live call.
+## Why kao exists
 
-This repository makes the face fast enough, connects it to the voice, and measures what that costs in speed, delay and quality. Every number links to a JSON file in [`results/`](results/). The full tables are in [REPORT.md](REPORT.md).
+Open-source voice models can now hold a real conversation: Kyutai's [Moshi](https://github.com/kyutai-labs/moshi) listens and talks at the same time, in real time. Open talking-face models are not there yet. Kyutai's [AURA-1.3B](https://github.com/kyutai-labs/aura) turns speech and one photo into a convincing talking head, but as released it needs 3.3 seconds of GPU time for every second of video, so in a call the face would fall further behind with every sentence.
 
-## Results
+kao asks what it takes to give an open voice a live face on GPUs anyone can rent by the hour, and measures every cost: speed, memory, delay and quality.
 
-| | AURA's settings | kao |
-|---|---|---|
-| GPU time to make 1 s of face video (one L40S) | 3.25 s | 0.92 s |
-| Face ready after its voice starts, live | 2.13 s (1 s chunks) | 0.77 s (0.5 s chunks) |
-| Lip-sync score on 100 test clips (higher is better; real videos score 5.79) | 4.43 | 4.18 |
+## In short
 
-- **Voice and face share one GPU.** On one H100, Moshi used 20 ms of each 80 ms step and missed none of 375 steps in a live call while the face ran beside it ([`chrome_s2_20261202_0119_H1.json`](results/chrome_s2_20261202_0119_H1.json)).
-- **The voice has to wait for the face.** The face can only draw a mouth after it has the sound, so the browser holds the voice back until the matching frames arrive. In calls from Jakarta the caller heard the voice 1.5 to 2 s late.
-- **Speed cost some quality.** The served face is a little worse at lip-sync (4.18 vs 4.43, [`f1_syncnet_summary.json`](results/f1_syncnet_summary.json)) and about 13% less sharp than with 4 denoising steps.
+- **3.5× faster face.** One second of video takes 0.92 s of GPU time instead of 3.25 s for AURA as released, on one L40S, so the face now keeps up with speech ([`aura_l40s_eager_asreleased.json`](results/aura_l40s_eager_asreleased.json), [`aura_l40s_sg_b2_steps2.json`](results/aura_l40s_sg_b2_steps2.json)).
+- **2.3× less GPU memory.** Peak GPU memory for the face drops from 32.3 GiB to 14.3 GiB (same two files).
+- **2.8× less lag between voice and face.** In the live app, face frames are ready 0.77 s after their sound starts, down from 2.13 s in kao's first working version ([`chrome_s2_20261202_0119_H1.json`](results/chrome_s2_20261202_0119_H1.json), [`app_smoke_20261128.json`](results/app_smoke_20261128.json)).
+- **1 GPU for voice and face, instead of 2.** On one H100, Moshi used 20 ms of each 80 ms step and missed none of 375 steps in a live call while the face ran beside it.
+- **The price: slightly weaker lip-sync and a softer face.** On 100 test clips the lip-sync score drops about 5%, from 4.43 to 4.18 (real videos score 5.79; [`f1_syncnet_summary.json`](results/f1_syncnet_summary.json)), and frames are about 13% less sharp.
+
+The voice still reaches the caller 1.5 to 2 s late: the face can only draw a mouth after it has the sound, so the browser holds the voice back until the matching frames arrive. Every number links to a JSON file in [`results/`](results/); the full tables are in [REPORT.md](REPORT.md).
 
 <p align="center">
   <picture>

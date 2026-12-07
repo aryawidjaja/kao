@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="kao: a real-time face for a full-duplex voice">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="kao: a real-time face for a full-duplex voice">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20242b"/><stop offset="1" stop-color="#15171c"/></linearGradient><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f38"/><stop offset="1" stop-color="#16191f"/></linearGradient><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a404b"/><stop offset="1" stop-color="#0c0e12"/></linearGradient><linearGradient id="stroke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6db0ff"/><stop offset="1" stop-color="#2a78d6"/></linearGradient><radialGradient id="dot" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#8ff0c8"/><stop offset="0.55" stop-color="#1fc48a"/><stop offset="1" stop-color="#0e7d56"/></radialGradient></defs>
-<rect width="1280" height="300" fill="url(#bg)"/>
+<rect width="1280" height="400" fill="url(#bg)"/>
 <g fill="#ff7a3d" opacity="0.9">
 <rect x="806" y="128.0" width="9" height="44" rx="4.5"/>
 <rect x="824" y="104.0" width="9" height="92" rx="4.5"/>
@@ -32,4 +32,13 @@
 <text x="246" y="152" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-1.5" fill="#e9edf3">kao</text>
 <text x="372" y="152" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" fill="#a3abb9">顔</text>
 <text x="248" y="194" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#a3abb9">A real-time face for a full-duplex voice</text>
+<path d="M80 290H1200" stroke="#3a404b" stroke-width="1.5"/>
+<text x="80" y="346" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1" fill="#5aa0f2">3.5×</text>
+<text x="80" y="376" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#a3abb9">faster face</text>
+<text x="365" y="346" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1" fill="#5aa0f2">2.3×</text>
+<text x="365" y="376" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#a3abb9">less GPU memory</text>
+<text x="650" y="346" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1" fill="#5aa0f2">2.8×</text>
+<text x="650" y="376" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#a3abb9">less voice-to-face lag</text>
+<text x="935" y="346" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1" fill="#5aa0f2">1 GPU</text>
+<text x="935" y="376" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#a3abb9">for voice and face</text>
 </svg>
