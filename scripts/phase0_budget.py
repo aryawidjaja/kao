@@ -65,9 +65,16 @@ def forward_flops(width, height, cached_blocks):
         "text_attention": attn_text,
     }
     out = {key: v * LAYERS for key, v in per_layer.items()}
-    # Audio injector (model.py:298-305): AdaLN linear on block tokens, cross-attn q/o on block tokens,
-    # k/v on 5 audio tokens per latent frame; attention is per latent frame (tiny).
-    out["audio_injector"] = AUDIO_LAYERS * (2 * block * 2 * DIM * DIM + 2 * block * 2 * DIM * DIM)
+    # Audio injector (model.py:245-254, 298-305): the AdaLN linear projects one global audio embedding per latent
+    # frame (4 rows, broadcast to the frame's tokens; corrected 2026-11-27), cross-attn q/o on
+    # block tokens, k/v on 5 audio tokens per latent frame, attention per latent frame.
+    audio_kv = FRAMES_PER_BLOCK * AUDIO_TOKENS_PER_LATENT
+    out["audio_injector"] = AUDIO_LAYERS * (
+        2 * FRAMES_PER_BLOCK * DIM * 2 * DIM  # AdaLN linear on 4 global embeddings
+        + 2 * block * 2 * DIM * DIM  # q and o projections
+        + 2 * audio_kv * 2 * DIM * DIM  # k and v projections of the audio tokens
+        + 2 * 2 * block * AUDIO_TOKENS_PER_LATENT * DIM  # QK^T and PV, per latent frame
+    )
     out["total"] = sum(out.values())
     return out
 

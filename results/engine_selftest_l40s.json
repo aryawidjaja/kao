@@ -1,0 +1,34 @@
+{
+ "tag": "l40s",
+ "selftest_identical_chunks": 5,
+ "chunks": 5,
+ "metadata": {
+  "machine": "Modal L40S (cuda 12.8 devel + sageattention v2.2.0)",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/engine.py --image media/ref_sample_1.png --audio media/clip1.wav --patches bf16_linear,vae_fuse_norm_silu,vae_channels_last,sage_attention --compile --selftest --chunks 5 --tag l40s",
+  "python": "3.12.15",
+  "date_wib": "2026-11-27T23:51:05+07:00",
+  "seed": 42
+ }
+}

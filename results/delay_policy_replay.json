@@ -1,0 +1,117 @@
+{
+ "results": {
+  "results/app_smoke_20261129_1342_fpb2w2.json": {
+   "current": {
+    "late": 1,
+    "frames": 357,
+    "late_pct": 0.3,
+    "mean_hold_s": 2.457,
+    "max_hold_s": 2.986
+   },
+   "(90, 20, 0.2, 2.5)": {
+    "late": 16,
+    "frames": 357,
+    "late_pct": 4.5,
+    "mean_hold_s": 1.882,
+    "max_hold_s": 2.474
+   },
+   "(95, 20, 0.2, 2.5)": {
+    "late": 9,
+    "frames": 357,
+    "late_pct": 2.5,
+    "mean_hold_s": 2.219,
+    "max_hold_s": 2.5
+   },
+   "(95, 20, 0.3, 2.5)": {
+    "late": 9,
+    "frames": 357,
+    "late_pct": 2.5,
+    "mean_hold_s": 2.277,
+    "max_hold_s": 2.5
+   },
+   "(99, 20, 0.2, 2.5)": {
+    "late": 8,
+    "frames": 357,
+    "late_pct": 2.2,
+    "mean_hold_s": 2.31,
+    "max_hold_s": 2.5
+   }
+  },
+  "results/app_smoke_20261128_1722_fpb2w2.json": {
+   "current": {
+    "late": 1,
+    "frames": 317,
+    "late_pct": 0.3,
+    "mean_hold_s": 1.804,
+    "max_hold_s": 1.842
+   },
+   "(90, 20, 0.2, 2.5)": {
+    "late": 3,
+    "frames": 317,
+    "late_pct": 0.9,
+    "mean_hold_s": 1.667,
+    "max_hold_s": 2.2
+   },
+   "(95, 20, 0.2, 2.5)": {
+    "late": 0,
+    "frames": 317,
+    "late_pct": 0.0,
+    "mean_hold_s": 1.745,
+    "max_hold_s": 2.2
+   },
+   "(95, 20, 0.3, 2.5)": {
+    "late": 0,
+    "frames": 317,
+    "late_pct": 0.0,
+    "mean_hold_s": 1.843,
+    "max_hold_s": 2.2
+   },
+   "(99, 20, 0.2, 2.5)": {
+    "late": 0,
+    "frames": 317,
+    "late_pct": 0.0,
+    "mean_hold_s": 1.85,
+    "max_hold_s": 2.2
+   }
+  },
+  "results/app_smoke_20261129_1342_fpb2w2_slow600k.json": {
+   "current": {
+    "late": 1,
+    "frames": 165,
+    "late_pct": 0.6,
+    "mean_hold_s": 1.974,
+    "max_hold_s": 2.26
+   },
+   "(90, 20, 0.2, 2.5)": {
+    "late": 0,
+    "frames": 165,
+    "late_pct": 0.0,
+    "mean_hold_s": 1.747,
+    "max_hold_s": 2.2
+   },
+   "(95, 20, 0.2, 2.5)": {
+    "late": 0,
+    "frames": 165,
+    "late_pct": 0.0,
+    "mean_hold_s": 1.951,
+    "max_hold_s": 2.2
+   },
+   "(95, 20, 0.3, 2.5)": {
+    "late": 0,
+    "frames": 165,
+    "late_pct": 0.0,
+    "mean_hold_s": 2.047,
+    "max_hold_s": 2.297
+   },
+   "(99, 20, 0.2, 2.5)": {
+    "late": 0,
+    "frames": 165,
+    "late_pct": 0.0,
+    "mean_hold_s": 2.123,
+    "max_hold_s": 2.227
+   }
+  }
+ },
+ "start_hold_s": 2.2,
+ "note": "Replay voice-delay policies on recorded face-frame arrivals (no GPU, no network): which policy holds the voice\nleast while keeping face frames on time? Arrivals come from app smoke results (face.chunks[].arrived_after_audio0_s;\nthe 8 frames of a chunk arrive together). Frame k needs hold = arrival - k/16 s.\n\n  current: page rule (app/web/app.js adapt): max need in last 10 s + 0.35 s, grow at once on a late frame, cap 3.5 s\n           (shrinking modelled without its 10 s hold-off and pause wait, so this is optimistic for it)\n  (q, window, margin, cap): q-th percentile of needs in the last `window` s + margin, capped\n\n    python3 scripts/delay_policy_replay.py --out results/delay_policy_replay.json\n"
+}

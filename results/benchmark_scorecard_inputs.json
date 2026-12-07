@@ -1,0 +1,566 @@
+{
+ "what": "kao measurements (existing result files) placed next to published benchmark numbers; no new measurement. See docs/research/benchmarks.md for what is and is not comparable.",
+ "metadata": {
+  "machine": "Mac (arm64), CPU only, no model run",
+  "gpu": null,
+  "python": "3.12.12",
+  "numpy": "2.5.5",
+  "kao_git": "ce7dfbf-dirty",
+  "command": "scripts/benchmark_scorecard.py --out results/benchmark_scorecard_inputs.json",
+  "seed": 0,
+  "seed_note": "bootstrap resampling seed",
+  "date_wib": "2026-12-07T11:50:29+07:00"
+ },
+ "kao_face_syncnet_on_kao_qset": {
+  "released_aura_1s_chunks_4steps": {
+   "what": "AURA-1.3B as released (eager, 4 steps, 1 s chunks), L40S",
+   "file": "results/syncnet_qset_ref.json",
+   "n_clips": 12,
+   "resolution_wxh": [
+    576,
+    576
+   ],
+   "fps": 16,
+   "syncnet_conversion": "16 -> 25 fps by frame repetition (syncnet_python run_pipeline.py:267)",
+   "lse_c_mean": 4.777,
+   "lse_c_ci95": [
+    4.267,
+    5.249
+   ],
+   "lse_d_mean": 9.943,
+   "lse_d_ci95": [
+    9.659,
+    10.254
+   ],
+   "av_offset_frames_values": [
+    -2,
+    -1
+   ]
+  },
+  "kao_served_0p5s_chunks_4steps": {
+   "what": "kao served config (compile, 0.5 s chunks fpb2w2, 4 steps), L40S",
+   "file": "results/syncnet_qset_fpb2w2_s4.json",
+   "n_clips": 12,
+   "resolution_wxh": [
+    576,
+    576
+   ],
+   "fps": 16,
+   "syncnet_conversion": "16 -> 25 fps by frame repetition (syncnet_python run_pipeline.py:267)",
+   "lse_c_mean": 3.723,
+   "lse_c_ci95": [
+    3.032,
+    4.422
+   ],
+   "lse_d_mean": 10.48,
+   "lse_d_ci95": [
+    9.937,
+    11.072
+   ],
+   "av_offset_frames_values": [
+    -2,
+    -1
+   ],
+   "paired_vs_released": {
+    "n": 12,
+    "lse_c_delta_mean": -1.054,
+    "lse_c_delta_ci95": [
+     -1.507,
+     -0.639
+    ],
+    "lse_d_delta_mean": 0.536,
+    "lse_d_delta_ci95": [
+     0.083,
+     1.04
+    ],
+    "seed_floor_lse_c": 0.65,
+    "seed_floor_source": "REPORT.md section 5 (released model, seeds 42 vs 1042)",
+    "note": "differs from released in chunk size (0.5 vs 1 s), compile and runtime patches at once; not a one-change comparison"
+   }
+  },
+  "kao_served_0p5s_chunks_2steps": {
+   "what": "kao served config (compile, 0.5 s chunks fpb2w2, 2 steps = app default), L40S",
+   "file": "results/syncnet_qset_fpb2w2_s2.json",
+   "n_clips": 12,
+   "resolution_wxh": [
+    576,
+    576
+   ],
+   "fps": 16,
+   "syncnet_conversion": "16 -> 25 fps by frame repetition (syncnet_python run_pipeline.py:267)",
+   "lse_c_mean": 4.161,
+   "lse_c_ci95": [
+    3.559,
+    4.792
+   ],
+   "lse_d_mean": 10.113,
+   "lse_d_ci95": [
+    9.581,
+    10.666
+   ],
+   "av_offset_frames_values": [
+    -2,
+    -1
+   ],
+   "paired_vs_released": {
+    "n": 12,
+    "lse_c_delta_mean": -0.616,
+    "lse_c_delta_ci95": [
+     -1.082,
+     -0.2
+    ],
+    "lse_d_delta_mean": 0.169,
+    "lse_d_delta_ci95": [
+     -0.31,
+     0.716
+    ],
+    "seed_floor_lse_c": 0.65,
+    "seed_floor_source": "REPORT.md section 5 (released model, seeds 42 vs 1042)",
+    "note": "differs from released in chunk size (0.5 vs 1 s), compile and runtime patches at once; not a one-change comparison"
+   }
+  }
+ },
+ "syncnet_floor_real_clip": {
+  "file": "results/syncnet_l4_first.json",
+  "clips": {
+   "ref_example": {
+    "lse_c": 8.336,
+    "lse_d": 6.609,
+    "av_offset_frames": 3
+   },
+   "ref_example_audio_delay_0.5s": {
+    "lse_c": 8.927,
+    "lse_d": 6.551,
+    "av_offset_frames": -9
+   },
+   "ref_example_audio_advance_0.5s": {
+    "lse_c": 7.286,
+    "lse_d": 8.606,
+    "av_offset_frames": 15
+   },
+   "ref_example_as_kao_16fps": {
+    "lse_c": 7.887,
+    "lse_d": 7.16,
+    "av_offset_frames": 6
+   }
+  },
+  "note": "syncnet_python's own real clip (data/example.avi); 'as_kao_16fps' = re-encoded to kao's 16 fps H.264 / 24 kHz format. The re-encode alone moves the AV offset from 3 to 6 frames, so kao's offsets are not converted to an A/V skew in ms here."
+ },
+ "kao_voice_hold": {
+  "live_duplex_2xL40S": {
+   "file": "results/live_duplex_l40sx2_face0_s2.json",
+   "machine": "Modal L40S:2 (cuda 12.8 devel + sageattention v2.2.0)",
+   "config": "2 steps, 1 s chunks, face on GPU 0, Moshi on GPU 1, paced on Moshi's 80 ms clock, no network",
+   "server_D_steady_s": {
+    "n": 20,
+    "p50": 1.88,
+    "p95": 1.893,
+    "max": 1.918
+   },
+   "moshi_late_frames": 0,
+   "moshi_frames": 299
+  },
+  "app_1xH100_2steps_0p5s_chunks": {
+   "config": "one H100, no Sage, compile, 2 steps, 0.5 s chunks, websocket + H.264 to headless Chrome on the Mac over home 5 GHz Wi-Fi",
+   "calls": [
+    {
+     "file": "results/chrome_s2_20261202_0119_chrome_ws1.json",
+     "seconds_live": 30.2,
+     "server_D_s": {
+      "n": 60,
+      "p50": 0.804,
+      "p95": 0.851,
+      "max": 0.966
+     },
+     "page_delay_needed_s": {
+      "p50": 0.746,
+      "p95": 0.971,
+      "max": 1.131
+     },
+     "page_final_delay_s": 1.481,
+     "face_late_frames": 0,
+     "face_frames": 477,
+     "moshi_late_frames": 0,
+     "rtt_ms_p50": 335.6
+    },
+    {
+     "file": "results/chrome_s2_20261202_0119_chrome_ws2.json",
+     "seconds_live": 30.2,
+     "server_D_s": {
+      "n": 59,
+      "p50": 0.819,
+      "p95": 0.939,
+      "max": 1.233
+     },
+     "page_delay_needed_s": {
+      "p50": 0.755,
+      "p95": 1.036,
+      "max": 1.81
+     },
+     "page_final_delay_s": 2.16,
+     "face_late_frames": 6,
+     "face_frames": 469,
+     "moshi_late_frames": 0,
+     "rtt_ms_p50": 323.5
+    },
+    {
+     "file": "results/chrome_s2_20261204_1903_chrome_ws1.json",
+     "seconds_live": 40.3,
+     "server_D_s": {
+      "n": 80,
+      "p50": 0.861,
+      "p95": 0.929,
+      "max": 1.211
+     },
+     "page_delay_needed_s": {
+      "p50": 0.737,
+      "p95": 1.014,
+      "max": 1.613
+     },
+     "page_final_delay_s": 1.813,
+     "face_late_frames": 11,
+     "face_frames": 637,
+     "moshi_late_frames": 0,
+     "rtt_ms_p50": 460
+    }
+   ],
+   "server_D_p50_median_over_calls": 0.819,
+   "page_final_delay_range_s": [
+    1.481,
+    2.16
+   ]
+  }
+ },
+ "kao_idle_mouth": {
+  "what": "mouth-region motion during Moshi silence divided by motion during speech (bench/idle_face.py); the closest kao number to THEval's 'Silent Lip Stability'",
+  "rows": {
+   "results/idle_face_l40s_s1.json#seed42": {
+    "mouth_motion_silence_over_speech_mean": 0.362
+   },
+   "results/idle_face_l40s_s1.json#seed1042": {
+    "mouth_motion_silence_over_speech_mean": 0.414
+   },
+   "results/idle_face_l40s_s2.json#seed42": {
+    "mouth_motion_silence_over_speech_mean": 0.573
+   },
+   "results/idle_face_l40s_s2.json#seed1042": {
+    "mouth_motion_silence_over_speech_mean": 0.476
+   }
+  }
+ },
+ "derived_reply_onset_as_heard": {
+  "what": "DERIVED: Moshi reply onset on the input timeline (published mean) + kao's voice hold (measured p50). Excludes network one-way time and the page's extra margin. Compare with human turn gaps only as an order of magnitude.",
+  "rows_s": {
+   "2xL40S live_duplex server D p50 + Moshi FDB v1 turn latency (Lin et al. harness)": 2.145,
+   "1xH100 app server D p50 (median of 3 calls) + Moshi FDB v1 turn latency (Lin et al. harness)": 1.084,
+   "2xL40S live_duplex server D p50 + Moshi FDB v1 turn latency (Kyutai harness)": 2.042,
+   "1xH100 app server D p50 (median of 3 calls) + Moshi FDB v1 turn latency (Kyutai harness)": 0.981
+  },
+  "page_hold_note": "The page's final hold in the 3 calm H100 calls was [1.481, 2.16] s, larger than the server D because it covers network jitter too."
+ },
+ "published": {
+  "aura_paper_table1_hallo3_test": {
+   "source": "arXiv 2611.26540v1 (AURA), Table 1 'Main results on Hallo3 test' (100 clips, 10 s, internal audio)",
+   "columns": [
+    "params",
+    "res",
+    "steps",
+    "total_fps_H100",
+    "FID",
+    "FVD",
+    "JEDi",
+    "CSIM",
+    "SyncC",
+    "SyncD",
+    "WE"
+   ],
+   "rows": {
+    "Hallo3": [
+     "14.5B",
+     "480p",
+     50,
+     0.22,
+     42.8,
+     183.4,
+     0.18,
+     0.74,
+     5.06,
+     9.9,
+     0.0036
+    ],
+    "Wan-S2V": [
+     "14B",
+     "720p",
+     40,
+     0.08,
+     57.7,
+     196.4,
+     0.257,
+     0.71,
+     5.42,
+     9.0,
+     0.0032
+    ],
+    "TalkVerse": [
+     "5B",
+     "720p",
+     50,
+     0.58,
+     58.5,
+     210.8,
+     0.398,
+     0.74,
+     3.82,
+     10.5,
+     0.0019
+    ],
+    "Live Avatar": [
+     "14B",
+     "480p",
+     4,
+     1.9,
+     52.0,
+     181.1,
+     0.442,
+     0.77,
+     4.9,
+     9.3,
+     0.0039
+    ],
+    "AURA 5B": [
+     "5B",
+     "720p",
+     4,
+     9.7,
+     56.9,
+     195.5,
+     0.313,
+     0.79,
+     4.3,
+     9.87,
+     0.0032
+    ],
+    "AURA 1.3B": [
+     "1.3B",
+     "480p",
+     4,
+     20.7,
+     56.8,
+     177.1,
+     0.403,
+     0.84,
+     4.07,
+     9.93,
+     0.0036
+    ]
+   }
+  },
+  "aura_paper_table2_celebvhq_test": {
+   "source": "arXiv 2611.26540v1 (AURA), Table 2 'Main results on CelebV-HQ test' (150 clips, 8-20 s TTS audio)",
+   "columns": [
+    "FID",
+    "FVD",
+    "JEDi",
+    "CSIM",
+    "SyncC",
+    "SyncD",
+    "WE"
+   ],
+   "rows": {
+    "Hallo3": [
+     39.1,
+     202.5,
+     0.243,
+     0.71,
+     6.23,
+     9.4,
+     0.0038
+    ],
+    "Wan-S2V": [
+     50.4,
+     289.6,
+     0.577,
+     0.62,
+     6.24,
+     8.9,
+     0.0061
+    ],
+    "TalkVerse": [
+     53.2,
+     255.9,
+     0.582,
+     0.59,
+     4.78,
+     10.5,
+     0.0059
+    ],
+    "Live Avatar": [
+     52.4,
+     267.5,
+     1.01,
+     0.67,
+     5.9,
+     9.2,
+     0.0057
+    ],
+    "AURA 5B": [
+     54.0,
+     208.1,
+     0.32,
+     0.72,
+     4.94,
+     10.0,
+     0.0043
+    ],
+    "AURA 1.3B": [
+     51.5,
+     248.8,
+     0.574,
+     0.77,
+     4.76,
+     10.1,
+     0.0046
+    ]
+   }
+  },
+  "hallo3_syncc_across_papers": {
+   "note": "The same model (Hallo3) scored by five papers on five test sets: Sync-C is not portable across papers.",
+   "rows": {
+    "AURA Table 1 (Hallo3 test)": 5.06,
+    "Hallo3 paper Table 1 (HDTF; real video 7.372)": 6.527,
+    "LiveTalk Table 1 (HDTF; ground truth 8.06)": 6.01,
+    "Avatar Forcing Table 2 (HDTF, 50 videos)": 7.487,
+    "DyStream Table 1 (HDTF-100; ground truth 7.614)": 6.814,
+    "Kling AvatarForcing Table 1 (CelebV-HQ)": 2.67,
+    "Live Avatar Table 2 (GenBench-ShortVideo)": 4.74
+   },
+   "sources": [
+    "arXiv 2611.26540v1 T1",
+    "arXiv 2412.00733v4 T1",
+    "arXiv 2512.23576v1 T1",
+    "arXiv 2601.00664v2 T2",
+    "arXiv 2512.24408v2 T1",
+    "arXiv 2603.14331v2 T1",
+    "arXiv 2512.04677 T2"
+   ]
+  },
+  "fdb_v1_moshi": {
+   "note": "Full-Duplex-Bench v1, Moshi. Two harnesses, very different numbers. Latency in s, from end of user speech to model response start, mean over samples.",
+   "columns": [
+    "pause_TOR_syn",
+    "pause_TOR_candor",
+    "bc_TOR",
+    "bc_freq",
+    "bc_JSD",
+    "turn_TOR",
+    "turn_latency_s",
+    "int_TOR",
+    "int_gpt4o",
+    "int_latency_s"
+   ],
+   "rows": {
+    "Moshi (Lin et al., arXiv 2503.04721v3 Table III; repo README)": [
+     0.985,
+     0.98,
+     1.0,
+     0.001,
+     0.957,
+     0.941,
+     0.265,
+     1.0,
+     0.765,
+     0.257
+    ],
+    "Moshi (Kyutai, arXiv 2606.11167 Table 1; 3 s silence prepended, BC script resample bug fixed)": [
+     0.445,
+     0.528,
+     0.255,
+     0.074,
+     0.824,
+     0.739,
+     0.162,
+     0.92,
+     3.44,
+     1.377
+    ],
+    "PersonaPlex (arXiv 2602.06053v1 Table 2)": [
+     0.584,
+     0.662,
+     0.327,
+     0.025,
+     0.649,
+     0.992,
+     0.07,
+     1.0,
+     4.21,
+     0.4
+    ],
+    "GPT-Realtime (FDB repo v1_v1.5/README.md)": [
+     0.01,
+     0.12,
+     0.0,
+     0.007,
+     0.98,
+     1.0,
+     1.47,
+     0.97,
+     3.85,
+     1.5
+    ],
+    "Gemini 3.1 Flash Live minimal (FDB repo v1_v1.5/README.md)": [
+     0.022,
+     0.153,
+     0.727,
+     0.044,
+     0.807,
+     1.0,
+     0.567,
+     1.0,
+     3.575,
+     0.337
+    ]
+   }
+  },
+  "fd_bench_moshiko": {
+   "source": "arXiv 2507.19040v1 (FD-Bench) Table 4, CosyVoice2 input, Easy/Medium/Hard interruption; moshiko-pytorch-bf16 commit 2bfc9ae6 (same weights kao loads). Medians in ms.",
+   "columns": [
+    "SRR_pct",
+    "SRIR_pct",
+    "SIR_pct",
+    "IRD_ms",
+    "FSED_ms",
+    "score_1_10"
+   ],
+   "rows": {
+    "5-E": [
+     61.7,
+     79.4,
+     83.1,
+     1345,
+     4155,
+     4.43
+    ],
+    "5-M": [
+     45.6,
+     78.4,
+     77.1,
+     1453,
+     2735,
+     4.55
+    ],
+    "5-H": [
+     34.1,
+     75.3,
+     73.0,
+     1527,
+     2020,
+     4.42
+    ]
+   }
+  }
+ },
+ "comparability": {
+  "face": "kao's 12 clips are not the AURA paper's Hallo3/CelebV-HQ test inputs (those audio tracks are internal/TTS and the clip list is unpublished), so kao's LSE-C is NOT a row of AURA Table 1.",
+  "voice": "kao runs stock kyutai/moshiko-pytorch-bf16, so the published Moshi rows describe kao's voice model; kao's own server path and voice hold have not been run through any voice benchmark."
+ }
+}

@@ -37,3 +37,16 @@ CLAUDE.md
 .claude/
 start-claude.sh
 scripts/claude-settings.json
+
+# marrow / codex local wiring
+.marrow/
+.codex/
+AGENTS.md
+
+# reference frames from AURA samples are CC BY-NC: local/Modal only
+media/ref_*.png
+
+# frames generated from Kyutai's portraits or AURA/Hallo3 data (non-commercial): never committed
+figures/*strip*.png
+figures/*seam*.png
+results/*.png

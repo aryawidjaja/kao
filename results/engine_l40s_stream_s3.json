@@ -1,0 +1,338 @@
+{
+ "tag": "l40s_stream_s3",
+ "metadata": {
+  "machine": "Modal L40S (cuda 12.8 devel + sageattention v2.2.0)",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/engine.py --image media/ref_sample_1.png --audio media/clip1.wav --patches bf16_linear,vae_fuse_norm_silu,vae_channels_last,sage_attention --compile --mode stream --steps 3 --chunks 20 --tag l40s_stream_s3",
+  "python": "3.12.15",
+  "date_wib": "2026-11-27T23:54:48+07:00",
+  "seed": 42
+ },
+ "config": {
+  "image": "media/ref_sample_1.png",
+  "audio": "media/clip1.wav",
+  "mode": "stream",
+  "steps": 3,
+  "chunks": 20,
+  "warmup": 6,
+  "patches": "bf16_linear,vae_fuse_norm_silu,vae_channels_last,sage_attention",
+  "compile": true,
+  "paced": false,
+  "seed": 42,
+  "selftest": false,
+  "save_video": 0.0,
+  "tag": "l40s_stream_s3"
+ },
+ "patches": {
+  "bf16_linear": {
+   "linears_bf16": 355
+  },
+  "vae_fuse_norm_silu": {
+   "vae_norm_fused_with_silu": 29,
+   "vae_norm_dtype_preserving": 0
+  },
+  "vae_channels_last": {
+   "vae_memory_format": "channels_last_3d"
+  },
+  "sage_attention": {
+   "attention": "sage2 int8qk fp8pv fp32+fp32 (self-attn only)"
+  },
+  "steps3": {
+   "denoising_steps": [
+    1000,
+    498,
+    255
+   ]
+  }
+ },
+ "resolution": {
+  "width": 576,
+  "height": 576
+ },
+ "fps": 16,
+ "steps": [
+  1000,
+  498,
+  255
+ ],
+ "chunk_seconds_of_video": 1.0,
+ "chunks": [
+  {
+   "chunk": 0,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 1.2099999935344385e-06,
+   "denoise_end_s": 0.4881149660000119,
+   "ready_s": 1.214856191000024,
+   "frames": 13,
+   "audio_to_frames_s": 1.214856191000024
+  },
+  {
+   "chunk": 1,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 0.488148797000008,
+   "denoise_end_s": 1.5689354909999906,
+   "ready_s": 2.3604966490000265,
+   "frames": 16,
+   "audio_to_frames_s": 2.3604966490000265
+  },
+  {
+   "chunk": 2,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 1.5689704129999882,
+   "denoise_end_s": 2.8082344480000074,
+   "ready_s": 3.446528504000014,
+   "frames": 16,
+   "audio_to_frames_s": 3.446528504000014
+  },
+  {
+   "chunk": 3,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 2.8082746890000294,
+   "denoise_end_s": 3.901851915000009,
+   "ready_s": 4.685165807000033,
+   "frames": 16,
+   "audio_to_frames_s": 4.685165807000033
+  },
+  {
+   "chunk": 4,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 3.901890696999999,
+   "denoise_end_s": 5.13970580900002,
+   "ready_s": 5.7804775600000085,
+   "frames": 16,
+   "audio_to_frames_s": 5.7804775600000085
+  },
+  {
+   "chunk": 5,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 5.139756561000013,
+   "denoise_end_s": 6.233955065000032,
+   "ready_s": 7.021952742999986,
+   "frames": 16,
+   "audio_to_frames_s": 7.021952742999986
+  },
+  {
+   "chunk": 6,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 6.233983866000017,
+   "denoise_end_s": 7.476684180999996,
+   "ready_s": 8.119129019000013,
+   "frames": 16,
+   "audio_to_frames_s": 8.119129019000013
+  },
+  {
+   "chunk": 7,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 7.476796936000028,
+   "denoise_end_s": 8.57776638300004,
+   "ready_s": 9.376404885,
+   "frames": 16,
+   "audio_to_frames_s": 9.376404885
+  },
+  {
+   "chunk": 8,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 8.577847136000003,
+   "denoise_end_s": 9.833981700000038,
+   "ready_s": 10.479434055000013,
+   "frames": 16,
+   "audio_to_frames_s": 10.479434055000013
+  },
+  {
+   "chunk": 9,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 9.834041533000004,
+   "denoise_end_s": 10.936970114000019,
+   "ready_s": 11.729937178,
+   "frames": 16,
+   "audio_to_frames_s": 11.729937178
+  },
+  {
+   "chunk": 10,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 10.937005924999994,
+   "denoise_end_s": 12.184893568000007,
+   "ready_s": 12.826528126000028,
+   "frames": 16,
+   "audio_to_frames_s": 12.826528126000028
+  },
+  {
+   "chunk": 11,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 12.184949731000017,
+   "denoise_end_s": 13.283536217000005,
+   "ready_s": 14.07726296100003,
+   "frames": 16,
+   "audio_to_frames_s": 14.07726296100003
+  },
+  {
+   "chunk": 12,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 13.283587189000002,
+   "denoise_end_s": 14.533564560999991,
+   "ready_s": 15.176386517000026,
+   "frames": 16,
+   "audio_to_frames_s": 15.176386517000026
+  },
+  {
+   "chunk": 13,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 14.533611664000034,
+   "denoise_end_s": 15.63818349600001,
+   "ready_s": 16.433271246000004,
+   "frames": 16,
+   "audio_to_frames_s": 16.433271246000004
+  },
+  {
+   "chunk": 14,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 15.638236198000016,
+   "denoise_end_s": 16.89007508100002,
+   "ready_s": 17.535022817000026,
+   "frames": 16,
+   "audio_to_frames_s": 17.535022817000026
+  },
+  {
+   "chunk": 15,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 16.890119843000036,
+   "denoise_end_s": 17.997069248999992,
+   "ready_s": 18.787986310999997,
+   "frames": 16,
+   "audio_to_frames_s": 18.787986310999997
+  },
+  {
+   "chunk": 16,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 17.997139632000028,
+   "denoise_end_s": 19.24672052599999,
+   "ready_s": 19.892407847000015,
+   "frames": 16,
+   "audio_to_frames_s": 19.892407847000015
+  },
+  {
+   "chunk": 17,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 19.246772678000013,
+   "denoise_end_s": 20.354099047000034,
+   "ready_s": 21.149148319999995,
+   "frames": 16,
+   "audio_to_frames_s": 21.149148319999995
+  },
+  {
+   "chunk": 18,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 20.354182271000013,
+   "denoise_end_s": 21.606367724999984,
+   "ready_s": 22.252487064000036,
+   "frames": 16,
+   "audio_to_frames_s": 22.252487064000036
+  },
+  {
+   "chunk": 19,
+   "audio_ready_s": 0.0,
+   "denoise_start_s": 21.606421447000002,
+   "denoise_end_s": 22.709557490999998,
+   "ready_s": 23.345257932000038,
+   "frames": 16,
+   "audio_to_frames_s": 23.345257932000038
+  }
+ ],
+ "summary": {
+  "chunk_interval_ms_steady": {
+   "n": 16,
+   "p50": 1103.8801400000295,
+   "p95": 1256.98251324998,
+   "p99": 1257.217195449985,
+   "max": 1257.2758659999863,
+   "min": 1092.7708680000023,
+   "mean": 1166.2557578125004
+  },
+  "denoise_ms_steady": {
+   "n": 17,
+   "p50": 1107.3263690000203,
+   "p95": 1252.9752759999838,
+   "p99": 1255.502706400025,
+   "max": 1256.1345640000354,
+   "min": 1093.5772259999794,
+   "mean": 1170.6096548235255
+  },
+  "audio_to_frames_s_steady": null,
+  "audio_to_frames_s_all": null,
+  "intervals_over_chunk_duration": 16
+ },
+ "schedule": {
+  "frames": 317,
+  "min_startup_buffer_s_for_zero_late": 3.3179017410000142,
+  "late_frames_by_buffer": {
+   "0": 277,
+   "0.25": 255,
+   "0.5": 232,
+   "1": 185,
+   "2": 95,
+   "4": 0,
+   "8": 0,
+   "16": 0,
+   "32": 0,
+   "64": 0
+  }
+ },
+ "peak_memory_gib": {
+  "0": 14.644461631774902
+ },
+ "telemetry": {
+  "samples": 230,
+  "power_w": {
+   "min": 273.92,
+   "p50": 314.615,
+   "max": 346.21
+  },
+  "sm_clock_mhz": {
+   "min": 1980.0,
+   "p50": 2190.0,
+   "max": 2505.0
+  },
+  "mem_clock_mhz": {
+   "min": 9001.0,
+   "p50": 9001.0,
+   "max": 9001.0
+  },
+  "temp_c": {
+   "min": 45.09,
+   "p50": 56.11,
+   "max": 63.7
+  },
+  "util_pct": {
+   "min": 3.0,
+   "p50": 100.0,
+   "max": 100.0
+  },
+  "mem_used_mib": {
+   "min": 22482.0,
+   "p50": 34060.0,
+   "max": 34060.0
+  }
+ },
+ "note": "paced: chunk r may start only when its audio is complete at (r+1)*chunk_s; audio_to_frames = time from that moment until its frames are on the CPU. Unpaced: back-to-back throughput."
+}

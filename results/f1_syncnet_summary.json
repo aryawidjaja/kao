@@ -1,0 +1,138 @@
+{
+ "what": "SyncNet (syncnet_python @907c0b5, bench/syncnet_eval.py) on kao-val-100: first 100 ids of kyutai/AURA-Dataset aura-1.3b validation with a Hallo3 clip; generated sets use the dataset's 10 s speech WAV, reference = Hallo3 frame 0, prompt 'a person is talking', 157 frames at 16 fps, L40S. Clips with no face track of >= 100 frames have no score.",
+ "sets": {
+  "real": {
+   "desc": "Hallo3 clips with their own audio (not the generated audio)",
+   "clips_scored": 99,
+   "clips_total": 100,
+   "lse_c": {
+    "mean": 5.787,
+    "ci95": [
+     5.547,
+     6.027
+    ],
+    "n": 99
+   },
+   "lse_d": {
+    "mean": 8.246,
+    "ci95": [
+     8.086,
+     8.406
+    ],
+    "n": 99
+   }
+  },
+  "a": {
+   "desc": "1 s chunks, 4 steps (AURA as released, kao runtime changes)",
+   "clips_scored": 98,
+   "clips_total": 100,
+   "lse_c": {
+    "mean": 4.426,
+    "ci95": [
+     4.246,
+     4.607
+    ],
+    "n": 98
+   },
+   "lse_d": {
+    "mean": 9.952,
+    "ci95": [
+     9.797,
+     10.103
+    ],
+    "n": 98
+   }
+  },
+  "b": {
+   "desc": "0.5 s chunks (fpb2w2), 2 steps (kao's served face)",
+   "clips_scored": 98,
+   "clips_total": 100,
+   "lse_c": {
+    "mean": 4.183,
+    "ci95": [
+     4.001,
+     4.365
+    ],
+    "n": 98
+   },
+   "lse_d": {
+    "mean": 9.987,
+    "ci95": [
+     9.826,
+     10.146
+    ],
+    "n": 98
+   }
+  },
+  "d": {
+   "desc": "0.5 s chunks (fpb2w2), 4 steps",
+   "clips_scored": 98,
+   "clips_total": 100,
+   "lse_c": {
+    "mean": 3.742,
+    "ci95": [
+     3.584,
+     3.895
+    ],
+    "n": 98
+   },
+   "lse_d": {
+    "mean": 10.422,
+    "ci95": [
+     10.262,
+     10.579
+    ],
+    "n": 98
+   }
+  }
+ },
+ "paired_vs_a": {
+  "b": {
+   "lse_c": {
+    "mean": -0.243,
+    "ci95": [
+     -0.357,
+     -0.128
+    ],
+    "n": 98
+   },
+   "lse_d": {
+    "mean": 0.035,
+    "ci95": [
+     -0.08,
+     0.149
+    ],
+    "n": 98
+   }
+  },
+  "d": {
+   "lse_c": {
+    "mean": -0.684,
+    "ci95": [
+     -0.808,
+     -0.563
+    ],
+    "n": 98
+   },
+   "lse_d": {
+    "mean": 0.47,
+    "ci95": [
+     0.36,
+     0.586
+    ],
+    "n": 98
+   }
+  }
+ },
+ "metadata": {
+  "machine": "Mac (arm64), CPU only, no model run",
+  "gpu": null,
+  "python": "3.12.12",
+  "numpy": "2.5.5",
+  "kao_git": "ce7dfbf",
+  "seed": 0,
+  "seed_note": "bootstrap resampling seed",
+  "command": "python scripts/f1_syncnet_summary.py",
+  "date_wib": "2026-12-07T11:59:44+07:00"
+ }
+}

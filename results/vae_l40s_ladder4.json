@@ -1,0 +1,321 @@
+{
+ "tag": "l40s_ladder4",
+ "metadata": {
+  "machine": "Modal L40S",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/vae_bench.py --chunks 8 --variants eager,vae_fuse_norm_silu,vae_channels_last,vae_compile_blocks --profile --tag l40s_ladder4",
+  "python": "3.12.16",
+  "date_wib": "2026-11-27T23:02:25+07:00",
+  "seed": 0
+ },
+ "config": {
+  "chunks": 8,
+  "size": 576,
+  "variants": "eager,vae_fuse_norm_silu,vae_channels_last,vae_compile_blocks",
+  "profile": true,
+  "tag": "l40s_ladder4"
+ },
+ "variants": {
+  "eager": {
+   "warmup_s": 3.5973625160000005,
+   "warmup_ms": [
+    1492.251708984375,
+    1041.913818359375,
+    1041.666259765625
+   ],
+   "chunk_ms_steady": {
+    "n": 7,
+    "p50": 1042.3919677734375,
+    "p95": 1042.9181396484375,
+    "p99": 1042.9943701171876,
+    "max": 1043.013427734375,
+    "min": 1041.91650390625,
+    "mean": 1042.3955775669642
+   },
+   "chunk_ms_all": [
+    861.2638549804688,
+    1042.27587890625,
+    1042.020263671875,
+    1042.4552001953125,
+    1042.3919677734375,
+    1041.91650390625,
+    1042.69580078125,
+    1043.013427734375
+   ],
+   "peak_memory_gib": 12.737699508666992,
+   "vs_eager": {
+    "max_abs_px": 0,
+    "psnr_db": Infinity
+   }
+  },
+  "vae_fuse_norm_silu": {
+   "warmup_s": 21.246615775999995,
+   "warmup_ms": [
+    20019.576171875,
+    604.7070922851562,
+    604.3363037109375
+   ],
+   "chunk_ms_steady": {
+    "n": 7,
+    "p50": 605.066162109375,
+    "p95": 605.4594116210938,
+    "p99": 605.5360229492187,
+    "max": 605.55517578125,
+    "min": 604.6779174804688,
+    "mean": 605.044939313616
+   },
+   "chunk_ms_all": [
+    499.908203125,
+    604.6779174804688,
+    605.066162109375,
+    605.0883178710938,
+    604.8048706054688,
+    605.55517578125,
+    604.8861694335938,
+    605.2359619140625
+   ],
+   "peak_memory_gib": 8.19791030883789,
+   "vs_eager": {
+    "max_abs_px": 3,
+    "psnr_db": 56.99645956979182
+   }
+  },
+  "vae_channels_last": {
+   "warmup_s": 7.512795953000001,
+   "warmup_ms": [
+    6553.5517578125,
+    469.04132080078125,
+    469.3880920410156
+   ],
+   "chunk_ms_steady": {
+    "n": 7,
+    "p50": 469.88525390625,
+    "p95": 470.7790924072266,
+    "p99": 470.8621417236328,
+    "max": 470.8829040527344,
+    "min": 468.59222412109375,
+    "mean": 469.8487636021205
+   },
+   "chunk_ms_all": [
+    416.65191650390625,
+    469.95941162109375,
+    470.536865234375,
+    469.3088073730469,
+    468.59222412109375,
+    469.77587890625,
+    469.88525390625,
+    470.8829040527344
+   ],
+   "peak_memory_gib": 8.197909355163574,
+   "vs_eager": {
+    "max_abs_px": 3,
+    "psnr_db": 56.995160459288165
+   }
+  },
+  "vae_compile_blocks": {
+   "warmup_s": 92.430149731,
+   "warmup_ms": [
+    54762.3828125,
+    34491.37109375,
+    3156.448974609375
+   ],
+   "chunk_ms_steady": {
+    "n": 7,
+    "p50": 457.7007751464844,
+    "p95": 459.4743255615234,
+    "p99": 459.6951580810547,
+    "max": 459.7503662109375,
+    "min": 457.0788879394531,
+    "mean": 458.02186802455356
+   },
+   "chunk_ms_all": [
+    376.7083740234375,
+    457.7495422363281,
+    457.7007751464844,
+    458.8302307128906,
+    457.4389343261719,
+    457.0788879394531,
+    457.6043395996094,
+    459.7503662109375
+   ],
+   "peak_memory_gib": 8.21405839920044,
+   "vs_eager": {
+    "max_abs_px": 3,
+    "psnr_db": 55.679421737982054
+   }
+  }
+ },
+ "profile_top_kernels": [
+  {
+   "name": "sm80_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+   "self_cuda_ms_per_chunk": 116.55634350000003,
+   "calls_per_chunk": 16.0
+  },
+  {
+   "name": "sm80_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+   "self_cuda_ms_per_chunk": 78.67273550000003,
+   "calls_per_chunk": 6.0
+  },
+  {
+   "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__nv_bfloat16, __nv_bfloat16, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2n",
+   "self_cuda_ms_per_chunk": 73.22442,
+   "calls_per_chunk": 64.0
+  },
+  {
+   "name": "void cudnn::engines_precompiled::nhwcToNchwKernel<__nv_bfloat16, __nv_bfloat16, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2n",
+   "self_cuda_ms_per_chunk": 37.587400500000086,
+   "calls_per_chunk": 32.0
+  },
+  {
+   "name": "triton_poi_fused__to_copy_add_constant_pad_nd_convolution_8",
+   "self_cuda_ms_per_chunk": 21.970451499999964,
+   "calls_per_chunk": 8.0
+  },
+  {
+   "name": "triton_poi_fused_cat_6",
+   "self_cuda_ms_per_chunk": 19.001637500000037,
+   "calls_per_chunk": 8.0
+  },
+  {
+   "name": "triton_poi_fused_cat_constant_pad_nd_3",
+   "self_cuda_ms_per_chunk": 17.61915,
+   "calls_per_chunk": 8.0
+  },
+  {
+   "name": "triton_poi_fused_constant_pad_nd_7",
+   "self_cuda_ms_per_chunk": 16.558996999999902,
+   "calls_per_chunk": 8.0
+  },
+  {
+   "name": "sm86_xmma_fprop_implicit_gemm_indexed_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+   "self_cuda_ms_per_chunk": 10.150294500000042,
+   "calls_per_chunk": 10.0
+  },
+  {
+   "name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_bf16_s16816fprop_optimized_bf16_128x128_32x3_nhwc_align8>(cutlass_tensorop_bf16_s16816fprop_optimized_bf16_128x1",
+   "self_cuda_ms_per_chunk": 9.916452500000002,
+   "calls_per_chunk": 2.0
+  },
+  {
+   "name": "triton_red_fused__to_copy_convolution_linalg_vector_norm_4",
+   "self_cuda_ms_per_chunk": 6.938692499999979,
+   "calls_per_chunk": 8.0
+  },
+  {
+   "name": "triton_per_fused__to_copy_linalg_vector_norm_1",
+   "self_cuda_ms_per_chunk": 6.178336999999985,
+   "calls_per_chunk": 5.0
+  },
+  {
+   "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::opera",
+   "self_cuda_ms_per_chunk": 6.164015999999966,
+   "calls_per_chunk": 7.0
+  },
+  {
+   "name": "triton_poi_fused__to_copy__unsafe_index_clone_0",
+   "self_cuda_ms_per_chunk": 5.894127500000057,
+   "calls_per_chunk": 3.0
+  },
+  {
+   "name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize256x32x32_stage5_warpsize4x1x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+   "self_cuda_ms_per_chunk": 5.649885500000062,
+   "calls_per_chunk": 1.0
+  },
+  {
+   "name": "Memcpy DtoD (Device -> Device)",
+   "self_cuda_ms_per_chunk": 4.043429999999946,
+   "calls_per_chunk": 8.0
+  },
+  {
+   "name": "triton_per_fused__to_copy_div_linalg_vector_norm_mul_silu_0",
+   "self_cuda_ms_per_chunk": 3.0515040000000155,
+   "calls_per_chunk": 1.0
+  },
+  {
+   "name": "triton_poi_fused__to_copy__unsafe_index_clone_convolution_2",
+   "self_cuda_ms_per_chunk": 2.9587029999999648,
+   "calls_per_chunk": 1.0
+  },
+  {
+   "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16> >(at::TensorIteratorBase&, at::native:",
+   "self_cuda_ms_per_chunk": 1.7105365000000312,
+   "calls_per_chunk": 5.0
+  },
+  {
+   "name": "triton_poi_fused_clone_5",
+   "self_cuda_ms_per_chunk": 1.605432999999979,
+   "calls_per_chunk": 8.0
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, ",
+   "self_cuda_ms_per_chunk": 1.5781839999999943,
+   "calls_per_chunk": 2.0
+  },
+  {
+   "name": "fmha_cutlassF_bf16_aligned_32x128_gmem_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 32, 128, 65536, true, true>:",
+   "self_cuda_ms_per_chunk": 1.574296500000004,
+   "calls_per_chunk": 1.0
+  },
+  {
+   "name": "triton_poi_fused_clone_2",
+   "self_cuda_ms_per_chunk": 1.2347745000000414,
+   "calls_per_chunk": 8.0
+  },
+  {
+   "name": "triton_poi_fused__to_copy_cat_convolution_2",
+   "self_cuda_ms_per_chunk": 1.090965500000002,
+   "calls_per_chunk": 2.0
+  },
+  {
+   "name": "triton_red_fused__to_copy_linalg_vector_norm_1",
+   "self_cuda_ms_per_chunk": 0.7774284999999836,
+   "calls_per_chunk": 2.0
+  },
+  {
+   "name": "triton_poi_fused__to_copy_add_constant_pad_nd_convolution_11",
+   "self_cuda_ms_per_chunk": 0.6684040000000059,
+   "calls_per_chunk": 1.0
+  },
+  {
+   "name": "triton_poi_fused_cat_0",
+   "self_cuda_ms_per_chunk": 0.6237469999999985,
+   "calls_per_chunk": 2.0
+  },
+  {
+   "name": "triton_poi_fused_cat_9",
+   "self_cuda_ms_per_chunk": 0.5551069999999872,
+   "calls_per_chunk": 1.0
+  },
+  {
+   "name": "triton_poi_fused_constant_pad_nd_10",
+   "self_cuda_ms_per_chunk": 0.49736249999999016,
+   "calls_per_chunk": 1.0
+  },
+  {
+   "name": "triton_per_fused__to_copy_linalg_vector_norm_0",
+   "self_cuda_ms_per_chunk": 0.4954264999999631,
+   "calls_per_chunk": 7.0
+  }
+ ]
+}

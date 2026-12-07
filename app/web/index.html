@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>kao</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="style.css?v=5">
+<script>
+  // saved theme, else the system's, before first paint (follows the system until the toggle is used)
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("kao-theme"); } catch (e) {}
+    var q = new URLSearchParams(location.search).get("theme");
+    if (q === "light" || q === "dark") t = q;
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body data-state="idle">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+  <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M15 9.4V6a3 3 0 0 0-5.8-1.1M9 9v2a3 3 0 0 0 4.7 2.5M5.5 11a6.5 6.5 0 0 0 10.9 4.8M18.5 11c0 .6-.1 1.2-.2 1.8M12 17.5V21M4 4l16 16"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.7 3.5h2.4l1.6 4.2-2 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2 4.2 1.6v2.4A2.2 2.2 0 0 1 18.3 19.5 15.8 15.8 0 0 1 4.5 5.7 2.2 2.2 0 0 1 6.7 3.5z"/></symbol>
+  <symbol id="i-hangup" viewBox="0 0 24 24"><path d="M3.2 14.6 2.5 12.4c3.3-2.9 6.2-3.9 9.5-3.9s6.2 1 9.5 3.9l-.7 2.2-3.9.4-.6-2.9a10 10 0 0 0-8.6 0l-.6 2.9z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></symbol>
+</svg>
+
+<header class="topbar glass">
+  <div class="brand">
+    <img class="logo logo-light" src="logo.svg" alt="">
+    <img class="logo logo-dark" src="logo-dark.svg" alt="">
+    <span>kao</span>
+  </div>
+  <div class="conn"><span class="dot"></span><span id="status">Ready</span></div>
+  <button class="icon-btn neu" id="setBtn" aria-label="Settings" aria-expanded="false" aria-controls="settingsPop">
+    <svg class="ico"><use href="#i-sliders"/></svg>
+  </button>
+  <button class="icon-btn neu" id="themeBtn" aria-label="Switch between light and dark">
+    <svg class="ico when-light"><use href="#i-moon"/></svg>
+    <svg class="ico when-dark"><use href="#i-sun"/></svg>
+  </button>
+</header>
+
+<div class="popover glass" id="settingsPop" role="dialog" aria-label="Settings" hidden>
+  <div class="card-head"><span>Settings</span></div>
+      <label class="row switch"><span>Adapt delay automatically</span>
+        <input type="checkbox" id="autoD" checked><i aria-hidden="true"></i></label>
+      <label class="row"><span>Manual delay <b id="manVal">3.0 s</b></span>
+        <input type="range" id="manD" min="0.5" max="8" step="0.1" value="3.0" disabled></label>
+      <label class="row"><span>Safety margin <b id="marVal">0.20 s</b></span>
+        <input type="range" id="margin" min="0.1" max="1.5" step="0.05" value="0.2"></label>
+      <label class="row"><span>Face video quality</span>
+        <select id="quality">
+          <option value="auto" selected>Auto (follows your connection)</option>
+          <option value="0">High · 384 px</option>
+          <option value="1">Standard · 320 px</option>
+          <option value="2">Low · 256 px</option>
+          <option value="3">Very low · 192 px</option>
+        </select></label>
+  <div class="card-head pop-sub"><span>Model server</span></div>
+      <div id="config">Not connected</div>
+      <div class="muted">The voice is Moshi (Kyutai). The face is AURA-1.3B (Kyutai; weights CC BY-NC 4.0, research use
+        only), driven by Moshi's own audio tokens. AURA renders in <span id="chunkText">short</span> chunks, and a chunk can only start once its
+        audio exists, so the face lags the voice. This page plays the voice later by the lip-sync delay
+        on the right and adapts it to how late frames actually arrive here.</div>
+</div>
+
+<main class="layout">
+  <section class="stage neu">
+    <div class="monitor-wrap">
+    <div class="monitor neu">
+      <div class="bezel-top"><span class="lens" aria-hidden="true"></span></div>
+      <div class="screen neu-in">
+        <canvas id="face" width="576" height="576" aria-label="Moshi's face, rendered live by AURA-1.3B"></canvas>
+        <video id="faceVideo" class="face-video" playsinline muted autoplay hidden aria-label="Moshi's face, rendered live by AURA-1.3B"></video>
+        <div class="screen-idle" id="screenIdle">
+          <img class="logo logo-light" src="logo.svg" alt="">
+          <img class="logo logo-dark" src="logo-dark.svg" alt="">
+          <p id="screenMsg">Moshi's face appears here a few seconds into the call.</p>
+        </div>
+        <div class="glare" aria-hidden="true"></div>
+        <div class="timecode" id="timecode" hidden><span id="fIdx">0</span> · <span id="fT">0.00</span> s</div>
+      </div>
+      <div class="bezel-bottom">
+        <span class="engrave" id="engrave">AURA-1.3B · 576×576 · 16 fps</span>
+        <span class="led" id="led" aria-hidden="true"></span>
+      </div>
+    </div>
+    </div>
+
+    <div class="captions glass" id="captions" aria-live="polite"></div>
+
+    <div class="panel-idle">
+      <div class="idle-text">
+        <h1>Talk to Moshi, face to face</h1>
+        <p class="lead">Moshi's voice, with a face rendered live from its speech. Interrupt it whenever you like.</p>
+        <p class="hint"><svg class="ico sm"><use href="#i-info"/></svg>Use headphones. You are talking to an AI model; it can make mistakes.</p>
+      </div>
+      <div class="idle-call">
+      <button class="call" id="startBtn" aria-label="Start call">
+        <svg class="ico"><use href="#i-phone"/></svg>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+      <div class="call-label" id="callLabel">Start call</div>
+      </div>
+    </div>
+
+    <div class="panel-ended glass">
+      <h2>Call ended</h2>
+      <div class="summary">
+        <div><span id="sDur">–</span><small>duration</small></div>
+        <div><span id="sMoshi">–</span><small>Moshi late</small></div>
+        <div><span id="sFace">–</span><small>face late</small></div>
+        <div><span id="sD">–</span><small>final delay</small></div>
+      </div>
+      <div class="ended-actions">
+        <button class="pill" id="againBtn">Call again</button>
+        <button class="pill ghost" id="saveLog">Save call log</button>
+      </div>
+    </div>
+
+    <div class="dock glass" role="toolbar" aria-label="Call controls">
+      <button class="round neu" id="muteBtn" aria-label="Mute microphone (M)" aria-pressed="false">
+        <svg class="ico on-off-a"><use href="#i-mic"/></svg><svg class="ico on-off-b"><use href="#i-mic-off"/></svg>
+        <span class="label">Mute</span>
+      </button>
+      <button class="round end" id="endBtn" aria-label="End call (Esc)">
+        <svg class="ico"><use href="#i-hangup"/></svg>
+        <span class="label">End</span>
+      </button>
+      <button class="round neu" id="saveLive" aria-label="Save call log">
+        <svg class="ico"><use href="#i-save"/></svg>
+        <span class="label">Save log</span>
+      </button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="card neu delay-card">
+      <div class="card-head"><span>Lip-sync delay</span><span class="chip" id="modeChip">auto</span></div>
+      <div class="gauge-row">
+        <svg class="gauge" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="g-track" cx="60" cy="60" r="48"/>
+          <circle class="g-need" id="gNeed" cx="60" cy="60" r="48"/>
+          <circle class="g-value" id="gValue" cx="60" cy="60" r="48"/>
+        </svg>
+        <div class="gauge-text">
+          <div class="big"><span id="dBig">3.00</span><small> s</small><span class="target" id="dTarget" hidden></span></div>
+          <div class="sub" id="dWhy">Starting value: the server needs about 2.3 s, plus room for the network.</div>
+        </div>
+      </div>
+      <canvas id="chart" aria-label="How late each face frame arrived, and the delay, last 20 seconds"></canvas>
+      <div class="legend">
+        <span><i class="sw need"></i>delay each frame needed</span><span><i class="sw dline"></i>voice delay</span>
+        <span><i class="sw late"></i>late frame</span>
+      </div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile neu"><small>Moshi frame p50</small><span id="mP50">–</span></div>
+      <div class="tile neu"><small>Moshi frame p99</small><span id="mP99">–</span></div>
+      <div class="tile neu"><small>Moshi late (&gt; 80 ms)</small><span id="mLate">–</span></div>
+      <div class="tile neu"><small>face late frames</small><span id="fLate">–</span></div>
+      <div class="tile neu"><small>face chunk latency</small><span id="fLat">–</span></div>
+      <div class="tile neu"><small>network round trip</small><span id="rtt">–</span></div>
+      <div class="tile neu"><small>data in</small><span id="kbps">–</span></div>
+      <div class="tile neu"><small>call time</small><span id="clock">–</span></div>
+    </div>
+
+  </aside>
+</main>
+
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js?v=8"></script>
+</body>
+</html>

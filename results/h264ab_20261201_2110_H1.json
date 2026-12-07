@@ -1,0 +1,548 @@
+{
+ "server": "https://mutaqin--kao-app-serve-dev.us-east.modal.run",
+ "server_ready": {
+  "type": "ready",
+  "moshi": {
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "device": "cuda:1",
+   "config": "stock bf16 (kyutai/moshiko-pytorch-bf16)",
+   "frame_ms": 80,
+   "sample_rate": 24000,
+   "seed": 42424242
+  },
+  "face": {
+   "patches": {
+    "bf16_linear": {
+     "linears_bf16": 355
+    },
+    "vae_fuse_norm_silu": {
+     "vae_norm_fused_with_silu": 29,
+     "vae_norm_dtype_preserving": 0
+    },
+    "vae_channels_last": {
+     "vae_memory_format": "channels_last_3d"
+    },
+    "sage_attention": {
+     "attention": "sage2 int8qk fp8pv fp32+fp32 (self-attn only) sm90 kernel"
+    },
+    "fpb2w2": {
+     "latent_frames_per_chunk": 2,
+     "kv_window": 2,
+     "video_frames_per_chunk": 8
+    },
+    "second_vae": {
+     "vae_fuse_norm_silu": {
+      "vae_norm_fused_with_silu": 29,
+      "vae_norm_dtype_preserving": 0
+     },
+     "vae_channels_last": {
+      "vae_memory_format": "channels_last_3d"
+     }
+    }
+   },
+   "steps": [
+    1000,
+    745,
+    498,
+    255
+   ],
+   "fps": 16,
+   "resolution": {
+    "width": 576,
+    "height": 576
+   },
+   "metadata": {
+    "machine": "Modal H100:2 (cuda 12.8 devel + sageattention v2.2.0 sm90)",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "nvidia_smi": "NVIDIA H100 80GB HBM3, 620.70.06, 700.00 W, 81559 MiB\nNVIDIA H100 80GB HBM3, 620.70.06, 700.00 W, 81559 MiB",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "packages": {
+     "aura": "1.0.0",
+     "moshi": "0.2.13",
+     "torchvision": "0.23.0",
+     "transformers": "4.57.6",
+     "numpy": "2.2.6"
+    },
+    "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "aura_install": {
+     "url": "https://github.com/kyutai-labs/aura",
+     "vcs_info": {
+      "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+      "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+      "vcs": "git"
+     }
+    },
+    "kao_git": "ce7dfbf-dirty",
+    "command": "python /root/kao/app/server.py --host 0.0.0.0 --port 8998 --chunk fpb2w2 --face-device cuda:0 --vae-device cuda:0 --moshi-device cuda:1",
+    "python": "3.12.15",
+    "date_wib": "2026-12-01T21:17:22+07:00",
+    "seed": 42
+   },
+   "load_s": 68.7,
+   "warmup_s": 67.1,
+   "device": "cuda",
+   "vae_device": "cuda:0",
+   "image": "media/ref_sample_3.png",
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "jpeg_device": "cuda",
+   "jpeg_note": "torchvision.io.encode_jpeg on CUDA (nvjpeg)",
+   "jpeg_quality": 65,
+   "chunk": "fpb2w2",
+   "video_codecs": [
+    "h264",
+    "jpeg"
+   ],
+   "frames_per_chunk": 8,
+   "chunk_s": 0.5,
+   "kv_window": 2,
+   "latent_frames_per_chunk": 2
+  },
+  "fps": 16,
+  "start_delay_s": 2.2,
+  "machine": "Modal H100:2 (cuda 12.8 devel + sageattention v2.2.0 sm90)",
+  "kao_git": "ce7dfbf-dirty",
+  "versions": {
+   "torch": "2.8.0+cu128",
+   "cuda": "12.8",
+   "moshi": "0.2.13",
+   "aura": "1.0.0",
+   "torchvision": "0.23.0",
+   "aiohttp": "3.11.18",
+   "sageattention": "2.2.0"
+  },
+  "command": "/root/kao/app/server.py --host 0.0.0.0 --port 8998 --chunk fpb2w2 --face-device cuda:0 --vae-device cuda:0 --moshi-device cuda:1",
+  "image": "media/ref_sample_3.png"
+ },
+ "connect_to_ready_s": 1.62,
+ "seconds_streamed": 24.96,
+ "caller_clip": "media/clip4.wav",
+ "moshi": {
+  "frames_sent": 312,
+  "frames_timed": 312,
+  "late_frames_over_80ms": 0,
+  "frame_ms": {
+   "n": 312,
+   "p50": 19.96,
+   "p95": 20.44,
+   "p99": 20.5978,
+   "max": 22.23,
+   "min": 19.42
+  },
+  "lm_ms": {
+   "n": 312,
+   "p50": 16.19,
+   "p95": 16.28,
+   "p99": 16.32,
+   "max": 19.54,
+   "min": 16.01
+  },
+  "speech_frames": 311,
+  "audio_seconds_received": 24.96,
+  "first_audio_after_first_send_s": 0.329,
+  "text": "day. What's going on? Yeah, I'm sure they would. Mmm, that sounds good. Yeah, that sounds good. Mm hmm."
+ },
+ "face": {
+  "frames_received": 77,
+  "chunks_received": 10,
+  "chunks_dropped": 39,
+  "frames_dropped": 312,
+  "frame_index_contiguous_from_0": false,
+  "jpeg_sizes": [
+   [
+    192,
+    192
+   ],
+   [
+    384,
+    384
+   ]
+  ],
+  "bad_jpeg": 0,
+  "jpeg_kb_mean": 1.4,
+  "fps": 16.0,
+  "chunk": "fpb2w2",
+  "chunk_s": 0.5,
+  "playback_delay_s": 3.0,
+  "late_frames_at_fixed_delay": 25,
+  "adaptive_delay_sim": {
+   "start_s": 3.0,
+   "margin_s": 0.35,
+   "late_frames": 4,
+   "final_delay_s": 6.9755,
+   "grow_events": 4
+  },
+  "delay_needed_s_client": {
+   "n": 77,
+   "p50": 2.1880591670051217,
+   "p95": 6.388987000603811,
+   "p99": 6.5783760120032815,
+   "max": 6.6255244170024525,
+   "min": 1.0706361250049667
+  },
+  "delay_needed_max_s_client": 6.6255,
+  "server_D_s_all": {
+   "n": 10,
+   "p50": 0.8044,
+   "p95": 1.06904,
+   "p99": 1.082288,
+   "max": 1.0856,
+   "min": 0.7658
+  },
+  "server_D_s_steady": {
+   "n": 8,
+   "p50": 0.8044,
+   "p95": 1.07272,
+   "p99": 1.083024,
+   "max": 1.0856,
+   "min": 0.7658
+  },
+  "server_tokens_to_frames_s_steady": {
+   "n": 8,
+   "p50": 0.321,
+   "p95": 0.32633,
+   "p99": 0.326386,
+   "max": 0.3264,
+   "min": 0.3126
+  },
+  "server_denoise_ms_steady": {
+   "n": 8,
+   "p50": 201.9,
+   "p95": 206.105,
+   "p99": 206.581,
+   "max": 206.7,
+   "min": 195.6
+  },
+  "server_decode_ms_steady": {
+   "n": 8,
+   "p50": 106.5,
+   "p95": 107.03,
+   "p99": 107.086,
+   "max": 107.1,
+   "min": 106.1
+  },
+  "server_jpeg_ms_steady": {
+   "n": 8,
+   "p50": 11.4,
+   "p95": 14.704999999999998,
+   "p99": 15.741,
+   "max": 16.0,
+   "min": 10.6
+  },
+  "server_jpeg_kb_per_chunk": {
+   "n": 10,
+   "p50": 9.5,
+   "p95": 20.93,
+   "p99": 21.146,
+   "max": 21.2,
+   "min": 1.1
+  },
+  "chunks": [
+   {
+    "type": "chunk",
+    "r": 0,
+    "first_frame": 0,
+    "frames": 5,
+    "tok_done_s": 0.5022,
+    "ready_s": 0.7722,
+    "chunk_s": 0.5,
+    "D_s": 0.7722,
+    "tokens_to_frames_s": 0.2701,
+    "denoise_ms": 160.7,
+    "decode_ms": 80.1,
+    "jpeg_ms": 29.1,
+    "jpeg_kb": 20.6,
+    "jpeg_quality": 65,
+    "tokens_pushed": 1,
+    "codec": "h264",
+    "kbps_target": 400,
+    "width": 384,
+    "height": 384,
+    "level": 0,
+    "qdelay_ms": 0,
+    "arrived_after_audio0_s": 4.4329
+   },
+   {
+    "type": "chunk",
+    "r": 1,
+    "first_frame": 5,
+    "frames": 8,
+    "tok_done_s": 0.9857,
+    "ready_s": 1.3138,
+    "chunk_s": 0.5,
+    "D_s": 0.8138,
+    "tokens_to_frames_s": 0.3281,
+    "denoise_ms": 196.3,
+    "decode_ms": 107.1,
+    "jpeg_ms": 24.5,
+    "jpeg_kb": 21.2,
+    "jpeg_quality": 65,
+    "tokens_pushed": 1,
+    "codec": "h264",
+    "kbps_target": 400,
+    "width": 384,
+    "height": 384,
+    "level": 0,
+    "qdelay_ms": 0,
+    "arrived_after_audio0_s": 6.426
+   },
+   {
+    "type": "chunk",
+    "r": 14,
+    "first_frame": 109,
+    "frames": 8,
+    "tok_done_s": 7.4633,
+    "ready_s": 7.7758,
+    "chunk_s": 0.5,
+    "D_s": 0.7758,
+    "tokens_to_frames_s": 0.3126,
+    "denoise_ms": 195.6,
+    "decode_ms": 106.1,
+    "jpeg_ms": 10.6,
+    "jpeg_kb": 1.1,
+    "jpeg_quality": 40,
+    "tokens_pushed": 1,
+    "codec": "h264",
+    "kbps_target": 120,
+    "width": 192,
+    "height": 192,
+    "level": 3,
+    "qdelay_ms": 1450,
+    "arrived_after_audio0_s": 10.0322
+   },
+   {
+    "type": "chunk",
+    "r": 20,
+    "first_frame": 157,
+    "frames": 8,
+    "tok_done_s": 10.7592,
+    "ready_s": 11.0856,
+    "chunk_s": 0.5,
+    "D_s": 1.0856,
+    "tokens_to_frames_s": 0.3264,
+    "denoise_ms": 206.7,
+    "decode_ms": 107.1,
+    "jpeg_ms": 12.3,
+    "jpeg_kb": 7.6,
+    "jpeg_quality": 40,
+    "tokens_pushed": 1,
+    "codec": "h264",
+    "kbps_target": 120,
+    "width": 192,
+    "height": 192,
+    "level": 3,
+    "qdelay_ms": 0,
+    "arrived_after_audio0_s": 11.9375
+   },
+   {
+    "type": "chunk",
+    "r": 24,
+    "first_frame": 189,
+    "frames": 8,
+    "tok_done_s": 12.503,
+    "ready_s": 12.8226,
+    "chunk_s": 0.5,
+    "D_s": 0.8226,
+    "tokens_to_frames_s": 0.3195,
+    "denoise_ms": 200.5,
+    "decode_ms": 106.9,
+    "jpeg_ms": 11.8,
+    "jpeg_kb": 9.4,
+    "jpeg_quality": 40,
+    "tokens_pushed": 1,
+    "codec": "h264",
+    "kbps_target": 120,
+    "width": 192,
+    "height": 192,
+    "level": 3,
+    "qdelay_ms": 0,
+    "arrived_after_audio0_s": 14.4614
+   },
+   {
+    "type": "chunk",
+    "r": 30,
+    "first_frame": 237,
+    "frames": 8,
+    "tok_done_s": 15.7226,
+    "ready_s": 16.0488,
+    "chunk_s": 0.5,
+    "D_s": 1.0488,
+    "tokens_to_frames_s": 0.3262,
+    "denoise_ms": 203.3,
+    "decode_ms": 106.6,
+    "jpeg_ms": 16.0,
+    "jpeg_kb": 9.5,
+    "jpeg_quality": 40,
+    "tokens_pushed": 1,
+    "codec": "h264",
+    "kbps_target": 120,
+    "width": 192,
+    "height": 192,
+    "level": 3,
+    "qdelay_ms": 1446,
+    "arrived_after_audio0_s": 17.5697
+   },
+   {
+    "type": "chunk",
+    "r": 35,
+    "first_frame": 277,
+    "frames": 8,
+    "tok_done_s": 17.9444,
+    "ready_s": 18.2673,
+    "chunk_s": 0.5,
+    "D_s": 0.7673,
+    "tokens_to_frames_s": 0.3229,
+    "denoise_ms": 205.0,
+    "decode_ms": 106.2,
+    "jpeg_ms": 11.5,
+    "jpeg_kb": 9.7,
+    "jpeg_quality": 40,
+    "tokens_pushed": 1,
+    "codec": "h264",
+    "kbps_target": 120,
+    "width": 192,
+    "height": 192,
+    "level": 3,
+    "qdelay_ms": 356,
+    "arrived_after_audio0_s": 18.546
+   },
+   {
+    "type": "chunk",
+    "r": 39,
+    "first_frame": 309,
+    "frames": 8,
+    "tok_done_s": 19.9434,
+    "ready_s": 20.2658,
+    "chunk_s": 0.5,
+    "D_s": 0.7658,
+    "tokens_to_frames_s": 0.3225,
+    "denoise_ms": 204.6,
+    "decode_ms": 106.4,
+    "jpeg_ms": 11.2,
+    "jpeg_kb": 9.5,
+    "jpeg_quality": 40,
+    "tokens_pushed": 1,
+    "codec": "h264",
+    "kbps_target": 120,
+    "width": 192,
+    "height": 192,
+    "level": 3,
+    "qdelay_ms": 364,
+    "arrived_after_audio0_s": 20.3399
+   },
+   {
+    "type": "chunk",
+    "r": 41,
+    "first_frame": 325,
+    "frames": 8,
+    "tok_done_s": 20.9821,
+    "ready_s": 21.2972,
+    "chunk_s": 0.5,
+    "D_s": 0.7972,
+    "tokens_to_frames_s": 0.3151,
+    "denoise_ms": 197.6,
+    "decode_ms": 106.6,
+    "jpeg_ms": 10.7,
+    "jpeg_kb": 9.5,
+    "jpeg_quality": 40,
+    "tokens_pushed": 1,
+    "codec": "h264",
+    "kbps_target": 120,
+    "width": 192,
+    "height": 192,
+    "level": 3,
+    "qdelay_ms": 0,
+    "arrived_after_audio0_s": 21.5696
+   },
+   {
+    "type": "chunk",
+    "r": 45,
+    "first_frame": 357,
+    "frames": 8,
+    "tok_done_s": 22.9957,
+    "ready_s": 23.3116,
+    "chunk_s": 0.5,
+    "D_s": 0.8116,
+    "tokens_to_frames_s": 0.3159,
+    "denoise_ms": 197.8,
+    "decode_ms": 106.4,
+    "jpeg_ms": 11.3,
+    "jpeg_kb": 9.6,
+    "jpeg_quality": 40,
+    "tokens_pushed": 1,
+    "codec": "h264",
+    "kbps_target": 120,
+    "width": 192,
+    "height": 192,
+    "level": 3,
+    "qdelay_ms": 720,
+    "arrived_after_audio0_s": 23.6402
+   }
+  ]
+ },
+ "rtt_ms": {
+  "n": 26,
+  "p50": 1832.3446869981126,
+  "p95": 5774.372541007324,
+  "p99": 6735.266572257387,
+  "max": 6975.692916006665,
+  "min": 351.8356249987846
+ },
+ "down_kbps_emulated": null,
+ "voice_lag_s": {
+  "n": 1248,
+  "p50": 1.3938570210023329,
+  "p95": 5.940399021048183,
+  "p99": 6.93774729800893,
+  "max": 7.187034874999081,
+  "min": -0.042545958000700934
+ },
+ "voice_codec": "opus",
+ "video_codec": "h264",
+ "video_kbit_s": 43.4,
+ "voice_kbytes_per_s": 3.11,
+ "video_levels": [
+  {
+   "type": "video_level",
+   "level": 1,
+   "size": 320,
+   "jpeg_quality": 55,
+   "kbps": 300,
+   "codec": "h264",
+   "why": "chunk unacked for over 1 s",
+   "qdelay_ms": 0,
+   "after_audio0_s": 8.567
+  },
+  {
+   "type": "video_level",
+   "level": 2,
+   "size": 256,
+   "jpeg_quality": 50,
+   "kbps": 200,
+   "codec": "h264",
+   "why": "chunk unacked for over 1 s",
+   "qdelay_ms": 0,
+   "after_audio0_s": 8.567
+  },
+  {
+   "type": "video_level",
+   "level": 3,
+   "size": 192,
+   "jpeg_quality": 40,
+   "kbps": 120,
+   "codec": "h264",
+   "why": "chunk unacked for over 1 s",
+   "qdelay_ms": 0,
+   "after_audio0_s": 8.567
+  }
+ ],
+ "notes": "Client clock: time.perf_counter on the caller machine. Frame k is due at t_audio0 + D + k/fps s, t_audio0 = arrival of the first agent PCM message (as the page plays it). Server D_s = chunk r frames-ready time minus (start of Moshi frame 0 + r * 1.0 s), the bench/live_duplex.py definition.",
+ "metadata": {
+  "date_wib": "2026-12-01T21:18:39+07:00",
+  "command": "python app/test_client.py --server https://mutaqin--kao-app-serve-dev.us-east.modal.run --token <token> --seconds 25 --tail 6 --opus --video h264 --out results/h264ab_20261201_2110_H1.json",
+  "client_machine": "caller: the Mac (remote control, no model), aiohttp 3.14.5",
+  "kao_git": "ce7dfbf-dirty",
+  "python": "3.12.12"
+ }
+}

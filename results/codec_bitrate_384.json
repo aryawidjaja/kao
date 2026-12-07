@@ -1,0 +1,105 @@
+{
+ "results": {
+  "jpeg_q40": {
+   "kbit_s": 1136.3,
+   "kb_per_frame": 8.88,
+   "ssim": 0.946744
+  },
+  "jpeg_q55": {
+   "kbit_s": 1355.3,
+   "kb_per_frame": 10.59,
+   "ssim": 0.957326
+  },
+  "jpeg_q65": {
+   "kbit_s": 1556.1,
+   "kb_per_frame": 12.16,
+   "ssim": 0.96313
+  },
+  "h264_x264_zerolatency": [
+   {
+    "target_kbit_s": 150,
+    "kbit_s": 151.5,
+    "ssim": 0.942206
+   },
+   {
+    "target_kbit_s": 250,
+    "kbit_s": 252.2,
+    "ssim": 0.957818
+   },
+   {
+    "target_kbit_s": 400,
+    "kbit_s": 403.5,
+    "ssim": 0.967441
+   },
+   {
+    "target_kbit_s": 600,
+    "kbit_s": 605.4,
+    "ssim": 0.972914
+   },
+   {
+    "target_kbit_s": 900,
+    "kbit_s": 908.5,
+    "ssim": 0.97684
+   }
+  ],
+  "vp8_realtime": [
+   {
+    "target_kbit_s": 150,
+    "kbit_s": 153.4,
+    "ssim": 0.937535
+   },
+   {
+    "target_kbit_s": 250,
+    "kbit_s": 254.7,
+    "ssim": 0.953273
+   },
+   {
+    "target_kbit_s": 400,
+    "kbit_s": 408.9,
+    "ssim": 0.962408
+   },
+   {
+    "target_kbit_s": 600,
+    "kbit_s": 613.9,
+    "ssim": 0.969263
+   },
+   {
+    "target_kbit_s": 900,
+    "kbit_s": 927.4,
+    "ssim": 0.973802
+   }
+  ]
+ },
+ "codec_at_jpeg_q65_ssim": {
+  "h264_x264_zerolatency": {
+   "kbit_s": 403.5,
+   "ssim": 0.967441,
+   "times_smaller_than_jpeg_q65": 3.9
+  },
+  "vp8_realtime": {
+   "kbit_s": 613.9,
+   "ssim": 0.969263,
+   "times_smaller_than_jpeg_q65": 2.5
+  }
+ },
+ "setup": {
+  "source": "media/generated/live_duplex_l40sx3_s4_c05.mp4",
+  "frames": 320,
+  "seconds": 20.0,
+  "resolution": "384x384",
+  "fps": 16,
+  "keyframe_every_frames": 8,
+  "ssim_reference": "same 384 px frames as RGB; every candidate decoded to RGB; SSIM on planar RGB (ffmpeg ssim)",
+  "jpeg": "Pillow (libjpeg), quality = app/server.py VIDEO_LEVELS qualities; the app uses nvjpeg on the GPU",
+  "caveat": "source was H.264 encoded once already; sizes for all formats are a lower bound"
+ },
+ "metadata": {
+  "date_wib": "2026-11-29T16:04:20+07:00",
+  "machine": "Mac (arm64), CPU only, no model",
+  "ffmpeg": "ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5",
+  "kao_git": "ce7dfbf-dirty",
+  "command": "nice -n 10 .venv/bin/python scripts/codec_bitrate.py --out results/codec_bitrate_384.json"
+ }
+}

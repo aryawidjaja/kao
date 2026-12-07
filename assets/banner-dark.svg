@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="kao: a real-time face for a full-duplex voice">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20242b"/><stop offset="1" stop-color="#15171c"/></linearGradient><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f38"/><stop offset="1" stop-color="#16191f"/></linearGradient><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a404b"/><stop offset="1" stop-color="#0c0e12"/></linearGradient><linearGradient id="stroke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6db0ff"/><stop offset="1" stop-color="#2a78d6"/></linearGradient><radialGradient id="dot" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#8ff0c8"/><stop offset="0.55" stop-color="#1fc48a"/><stop offset="1" stop-color="#0e7d56"/></radialGradient></defs>
+<rect width="1280" height="300" fill="url(#bg)"/>
+<g fill="#ff7a3d" opacity="0.9">
+<rect x="806" y="128.0" width="9" height="44" rx="4.5"/>
+<rect x="824" y="104.0" width="9" height="92" rx="4.5"/>
+<rect x="842" y="84.0" width="9" height="132" rx="4.5"/>
+<rect x="860" y="114.0" width="9" height="72" rx="4.5"/>
+<rect x="878" y="70.0" width="9" height="160" rx="4.5"/>
+<rect x="896" y="98.0" width="9" height="104" rx="4.5"/>
+<rect x="914" y="122.0" width="9" height="56" rx="4.5"/>
+<rect x="932" y="90.0" width="9" height="120" rx="4.5"/>
+</g>
+<path d="M962 150H1000" stroke="#e9edf3" stroke-width="2" stroke-dasharray="6 5" opacity="0.35"/>
+<rect x="1012" y="122" width="54" height="54" rx="10" fill="#232830" stroke="#3a404b" stroke-width="1.5"/>
+<circle cx="1030" cy="142" r="4" fill="url(#dot)"/>
+<circle cx="1048" cy="142" r="4" fill="url(#dot)"/>
+<ellipse cx="1039" cy="159" rx="10" ry="4.1" fill="url(#stroke)"/>
+<rect x="1074" y="122" width="54" height="54" rx="10" fill="#232830" stroke="#3a404b" stroke-width="1.5"/>
+<circle cx="1092" cy="142" r="4" fill="url(#dot)"/>
+<circle cx="1110" cy="142" r="4" fill="url(#dot)"/>
+<ellipse cx="1101" cy="159" rx="10" ry="12.4" fill="url(#stroke)"/>
+<rect x="1136" y="122" width="54" height="54" rx="10" fill="#232830" stroke="#3a404b" stroke-width="1.5"/>
+<circle cx="1154" cy="142" r="4" fill="url(#dot)"/>
+<circle cx="1172" cy="142" r="4" fill="url(#dot)"/>
+<ellipse cx="1163" cy="159" rx="10" ry="5.0" fill="url(#stroke)"/>
+<rect x="1198" y="122" width="54" height="54" rx="10" fill="#232830" stroke="#3a404b" stroke-width="1.5"/>
+<circle cx="1216" cy="142" r="4" fill="url(#dot)"/>
+<circle cx="1234" cy="142" r="4" fill="url(#dot)"/>
+<ellipse cx="1225" cy="159" rx="10" ry="10.4" fill="url(#stroke)"/>
+<svg x="80" y="82" width="136" height="136" viewBox="0 0 256 256"><rect x="4" y="4" width="248" height="248" rx="58" fill="url(#rim)"/><rect x="12" y="12" width="232" height="232" rx="52" fill="url(#tile)"/><circle cx="95" cy="104" r="15" fill="#000000" fill-opacity="0.45"/><circle cx="92" cy="100" r="15" fill="url(#dot)"/><circle cx="88" cy="95" r="4.5" fill="#ffffff" fill-opacity="0.6"/><circle cx="167" cy="104" r="15" fill="#000000" fill-opacity="0.45"/><circle cx="164" cy="100" r="15" fill="url(#dot)"/><circle cx="160" cy="95" r="4.5" fill="#ffffff" fill-opacity="0.6"/><path d="M58 168 Q74 140 90 168 T122 168 T154 168 T186 168 T198 160" fill="none" stroke="#000000" stroke-opacity="0.45" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 5)"/><path d="M58 168 Q74 140 90 168 T122 168 T154 168 T186 168 T198 160" fill="none" stroke="url(#stroke)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="246" y="152" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-1.5" fill="#e9edf3">kao</text>
+<text x="372" y="152" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" fill="#a3abb9">顔</text>
+<text x="248" y="194" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#a3abb9">A real-time face for a full-duplex voice</text>
+</svg>

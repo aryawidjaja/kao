@@ -1,0 +1,505 @@
+{
+ "server": "https://mutaqin--kao-app-serve-dev.us-east.modal.run",
+ "server_ready": {
+  "type": "ready",
+  "moshi": {
+   "gpu": "NVIDIA L40S",
+   "device": "cuda:1",
+   "config": "stock bf16 (kyutai/moshiko-pytorch-bf16)",
+   "frame_ms": 80,
+   "sample_rate": 24000,
+   "seed": 42424242
+  },
+  "face": {
+   "patches": {
+    "bf16_linear": {
+     "linears_bf16": 355
+    },
+    "vae_fuse_norm_silu": {
+     "vae_norm_fused_with_silu": 29,
+     "vae_norm_dtype_preserving": 0
+    },
+    "vae_channels_last": {
+     "vae_memory_format": "channels_last_3d"
+    },
+    "sage_attention": {
+     "attention": "sage2 int8qk fp8pv fp32+fp32 (self-attn only)"
+    },
+    "steps2": {
+     "denoising_steps": [
+      1000,
+      255
+     ]
+    }
+   },
+   "steps": [
+    1000,
+    255
+   ],
+   "fps": 16,
+   "resolution": {
+    "width": 576,
+    "height": 576
+   },
+   "metadata": {
+    "machine": "Modal L40S:2 (cuda 12.8 devel + sageattention v2.2.0)",
+    "gpu": "NVIDIA L40S",
+    "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB\nNVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "packages": {
+     "aura": "1.0.0",
+     "moshi": "0.2.13",
+     "torchvision": "0.23.0",
+     "transformers": "4.57.6",
+     "numpy": "2.2.6"
+    },
+    "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "aura_install": {
+     "url": "https://github.com/kyutai-labs/aura",
+     "vcs_info": {
+      "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+      "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+      "vcs": "git"
+     }
+    },
+    "kao_git": "ce7dfbf-dirty",
+    "command": "python /root/kao/app/server.py --host 0.0.0.0 --port 8998",
+    "python": "3.12.15",
+    "date_wib": "2026-11-28T04:53:22+07:00",
+    "seed": 42
+   },
+   "load_s": 69.6,
+   "warmup_s": 83.4,
+   "device": "cuda",
+   "gpu": "NVIDIA L40S"
+  },
+  "fps": 16,
+  "default_delay_s": 2.1,
+  "machine": "Modal L40S:2 (cuda 12.8 devel + sageattention v2.2.0)",
+  "kao_git": "ce7dfbf-dirty",
+  "versions": {
+   "torch": "2.8.0+cu128",
+   "cuda": "12.8",
+   "moshi": "0.2.13",
+   "aura": "1.0.0",
+   "torchvision": "0.23.0",
+   "aiohttp": "3.11.18",
+   "sageattention": "2.2.0"
+  },
+  "command": "/root/kao/app/server.py --host 0.0.0.0 --port 8998",
+  "image": "media/ref_sample_1.png"
+ },
+ "connect_to_ready_s": 0.87,
+ "seconds_streamed": 20.0,
+ "caller_clip": "media/clip4.wav",
+ "moshi": {
+  "frames_sent": 250,
+  "frames_timed": 250,
+  "late_frames_over_80ms": 0,
+  "frame_ms": {
+   "n": 250,
+   "p50": 34.2,
+   "p95": 34.5475,
+   "p99": 35.50019999999999,
+   "max": 37.99,
+   "min": 33.46
+  },
+  "lm_ms": {
+   "n": 250,
+   "p50": 29.41,
+   "p95": 29.45,
+   "p99": 29.682599999999997,
+   "max": 34.32,
+   "min": 29.3
+  },
+  "speech_frames": 249,
+  "audio_seconds_received": 20.0,
+  "first_audio_after_first_send_s": 0.795,
+  "text": "day. What's going on? Oh, I see. Okay, interesting. Okay. I see. Okay. Okay."
+ },
+ "face": {
+  "frames_received": 317,
+  "chunks_received": 20,
+  "frame_index_contiguous_from_0": true,
+  "jpeg_sizes": [
+   [
+    576,
+    576
+   ]
+  ],
+  "bad_jpeg": 0,
+  "jpeg_kb_mean": 35.2,
+  "fps": 16,
+  "playback_delay_s": 2.1,
+  "late_frames_at_delay": 133,
+  "delay_needed_s_client": {
+   "n": 317,
+   "p50": 2.033584041055292,
+   "p95": 2.5835024911910294,
+   "p99": 2.7836993716377765,
+   "max": 2.8834383750800043,
+   "min": 1.2811432080343366
+  },
+  "delay_needed_max_s_client": 2.8834,
+  "server_D_s_all": {
+   "n": 20,
+   "p50": 2.13205,
+   "p95": 2.36403,
+   "p99": 2.408566,
+   "max": 2.4197,
+   "min": 1.7031
+  },
+  "server_D_s_steady": {
+   "n": 17,
+   "p50": 2.1331,
+   "p95": 2.37282,
+   "p99": 2.410324,
+   "max": 2.4197,
+   "min": 1.7031
+  },
+  "server_tokens_to_frames_s_steady": {
+   "n": 17,
+   "p50": 1.5423,
+   "p95": 1.6568200000000002,
+   "p99": 1.658484,
+   "max": 1.6589,
+   "min": 1.2102
+  },
+  "server_denoise_ms_steady": {
+   "n": 17,
+   "p50": 877.6,
+   "p95": 1025.64,
+   "p99": 1027.048,
+   "max": 1027.4,
+   "min": 579.3
+  },
+  "server_jpeg_ms_steady": {
+   "n": 17,
+   "p50": 42.8,
+   "p95": 48.059999999999995,
+   "p99": 49.852,
+   "max": 50.3,
+   "min": 38.6
+  },
+  "chunks": [
+   {
+    "type": "chunk",
+    "r": 0,
+    "first_frame": 0,
+    "frames": 13,
+    "tok_done_s": 1.039,
+    "ready_s": 1.7925,
+    "D_s": 1.7925,
+    "tokens_to_frames_s": 0.7534,
+    "denoise_ms": 305.8,
+    "jpeg_ms": 39.4,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 1.796
+   },
+   {
+    "type": "chunk",
+    "r": 1,
+    "first_frame": 13,
+    "frames": 16,
+    "tok_done_s": 2.2911,
+    "ready_s": 3.131,
+    "D_s": 2.131,
+    "tokens_to_frames_s": 0.8399,
+    "denoise_ms": 358.6,
+    "jpeg_ms": 44.0,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 3.1386
+   },
+   {
+    "type": "chunk",
+    "r": 2,
+    "first_frame": 29,
+    "frames": 16,
+    "tok_done_s": 3.2995,
+    "ready_s": 4.344,
+    "D_s": 2.344,
+    "tokens_to_frames_s": 1.0445,
+    "denoise_ms": 412.8,
+    "jpeg_ms": 50.5,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 4.3807
+   },
+   {
+    "type": "chunk",
+    "r": 3,
+    "first_frame": 45,
+    "frames": 16,
+    "tok_done_s": 4.1229,
+    "ready_s": 5.3611,
+    "D_s": 2.3611,
+    "tokens_to_frames_s": 1.2382,
+    "denoise_ms": 629.8,
+    "jpeg_ms": 42.7,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 5.3767
+   },
+   {
+    "type": "chunk",
+    "r": 4,
+    "first_frame": 61,
+    "frames": 16,
+    "tok_done_s": 4.8783,
+    "ready_s": 6.4197,
+    "D_s": 2.4197,
+    "tokens_to_frames_s": 1.5414,
+    "denoise_ms": 764.2,
+    "jpeg_ms": 43.7,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 6.4421
+   },
+   {
+    "type": "chunk",
+    "r": 5,
+    "first_frame": 77,
+    "frames": 16,
+    "tok_done_s": 5.6555,
+    "ready_s": 7.3111,
+    "D_s": 2.3111,
+    "tokens_to_frames_s": 1.6556,
+    "denoise_ms": 1025.2,
+    "jpeg_ms": 39.5,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 7.5584
+   },
+   {
+    "type": "chunk",
+    "r": 6,
+    "first_frame": 93,
+    "frames": 16,
+    "tok_done_s": 6.6936,
+    "ready_s": 8.3487,
+    "D_s": 2.3487,
+    "tokens_to_frames_s": 1.6551,
+    "denoise_ms": 878.7,
+    "jpeg_ms": 47.0,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 8.3895
+   },
+   {
+    "type": "chunk",
+    "r": 7,
+    "first_frame": 109,
+    "frames": 16,
+    "tok_done_s": 7.5876,
+    "ready_s": 9.2401,
+    "D_s": 2.2401,
+    "tokens_to_frames_s": 1.6525,
+    "denoise_ms": 1024.1,
+    "jpeg_ms": 42.9,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 9.2778
+   },
+   {
+    "type": "chunk",
+    "r": 8,
+    "first_frame": 125,
+    "frames": 16,
+    "tok_done_s": 8.6273,
+    "ready_s": 10.2837,
+    "D_s": 2.2837,
+    "tokens_to_frames_s": 1.6563,
+    "denoise_ms": 877.6,
+    "jpeg_ms": 42.2,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 10.3114
+   },
+   {
+    "type": "chunk",
+    "r": 9,
+    "first_frame": 141,
+    "frames": 16,
+    "tok_done_s": 9.5185,
+    "ready_s": 11.1774,
+    "D_s": 2.1774,
+    "tokens_to_frames_s": 1.6589,
+    "denoise_ms": 1027.4,
+    "jpeg_ms": 41.2,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 11.201
+   },
+   {
+    "type": "chunk",
+    "r": 10,
+    "first_frame": 157,
+    "frames": 16,
+    "tok_done_s": 10.5597,
+    "ready_s": 12.215,
+    "D_s": 2.215,
+    "tokens_to_frames_s": 1.6553,
+    "denoise_ms": 881.7,
+    "jpeg_ms": 41.2,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 12.2252
+   },
+   {
+    "type": "chunk",
+    "r": 11,
+    "first_frame": 173,
+    "frames": 16,
+    "tok_done_s": 11.4689,
+    "ready_s": 13.0908,
+    "D_s": 2.0908,
+    "tokens_to_frames_s": 1.6219,
+    "denoise_ms": 1011.5,
+    "jpeg_ms": 42.8,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 13.1197
+   },
+   {
+    "type": "chunk",
+    "r": 12,
+    "first_frame": 189,
+    "frames": 16,
+    "tok_done_s": 12.597,
+    "ready_s": 14.1331,
+    "D_s": 2.1331,
+    "tokens_to_frames_s": 1.5361,
+    "denoise_ms": 775.9,
+    "jpeg_ms": 42.1,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 14.1665
+   },
+   {
+    "type": "chunk",
+    "r": 13,
+    "first_frame": 205,
+    "frames": 16,
+    "tok_done_s": 13.4836,
+    "ready_s": 15.0259,
+    "D_s": 2.0259,
+    "tokens_to_frames_s": 1.5423,
+    "denoise_ms": 929.9,
+    "jpeg_ms": 43.0,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 15.0371
+   },
+   {
+    "type": "chunk",
+    "r": 14,
+    "first_frame": 221,
+    "frames": 16,
+    "tok_done_s": 14.5137,
+    "ready_s": 16.0636,
+    "D_s": 2.0636,
+    "tokens_to_frames_s": 1.5498,
+    "denoise_ms": 794.1,
+    "jpeg_ms": 47.5,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 16.0752
+   },
+   {
+    "type": "chunk",
+    "r": 15,
+    "first_frame": 237,
+    "frames": 16,
+    "tok_done_s": 15.4603,
+    "ready_s": 16.9588,
+    "D_s": 1.9588,
+    "tokens_to_frames_s": 1.4985,
+    "denoise_ms": 886.4,
+    "jpeg_ms": 42.9,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 16.9647
+   },
+   {
+    "type": "chunk",
+    "r": 16,
+    "first_frame": 253,
+    "frames": 16,
+    "tok_done_s": 16.5047,
+    "ready_s": 17.9554,
+    "D_s": 1.9554,
+    "tokens_to_frames_s": 1.4507,
+    "denoise_ms": 738.5,
+    "jpeg_ms": 40.8,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 17.9587
+   },
+   {
+    "type": "chunk",
+    "r": 17,
+    "first_frame": 269,
+    "frames": 16,
+    "tok_done_s": 17.4652,
+    "ready_s": 18.7667,
+    "D_s": 1.7667,
+    "tokens_to_frames_s": 1.3015,
+    "denoise_ms": 818.5,
+    "jpeg_ms": 47.5,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 18.7769
+   },
+   {
+    "type": "chunk",
+    "r": 18,
+    "first_frame": 285,
+    "frames": 16,
+    "tok_done_s": 18.6019,
+    "ready_s": 19.8121,
+    "D_s": 1.8121,
+    "tokens_to_frames_s": 1.2102,
+    "denoise_ms": 579.3,
+    "jpeg_ms": 50.3,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 19.8241
+   },
+   {
+    "type": "chunk",
+    "r": 19,
+    "first_frame": 301,
+    "frames": 16,
+    "tok_done_s": 19.4636,
+    "ready_s": 20.7031,
+    "D_s": 1.7031,
+    "tokens_to_frames_s": 1.2396,
+    "denoise_ms": 758.9,
+    "jpeg_ms": 38.6,
+    "width": 576,
+    "height": 576,
+    "arrived_after_audio0_s": 20.7046
+   }
+  ]
+ },
+ "rtt_ms": {
+  "n": 21,
+  "p50": 315.6399999279529,
+  "p95": 1506.4757079817355,
+  "p99": 1809.4463744200768,
+  "max": 1885.189041029662,
+  "min": 299.8295840807259
+ },
+ "notes": "Client clock: time.perf_counter on the caller machine. Frame k is due at t_audio0 + D + k/16 s, t_audio0 = arrival of the first agent PCM message (as the page plays it). Server D_s = chunk r frames-ready time minus (start of Moshi frame 0 + r * 1.0 s), the bench/live_duplex.py definition.",
+ "metadata": {
+  "date_wib": "2026-11-28T04:53:49+07:00",
+  "command": "python app/test_client.py --server https://mutaqin--kao-app-serve-dev.us-east.modal.run --token <token> --seconds 20 --tail 5 --out results/app_smoke_20261128.json",
+  "client_machine": "caller: the Mac (remote control, no model), aiohttp 3.14.5",
+  "kao_git": "ce7dfbf-dirty",
+  "python": "3.12.12"
+ }
+}

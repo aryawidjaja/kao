@@ -1,0 +1,4 @@
+D1 00:16:09 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 19.111/31.783/49.105/6.593 ms 
+D2 00:16:43 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 18.048/29.716/40.767/4.984 ms 
+D3 00:17:20 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 18.881/31.885/46.850/7.935 ms 
+D4 00:17:55 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 24.494/35.700/94.117/15.147 ms 

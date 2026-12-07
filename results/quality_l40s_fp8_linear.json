@@ -1,0 +1,245 @@
+{
+ "tag": "l40s_fp8_linear",
+ "metadata": {
+  "machine": "Modal L40S (cuda 12.8 devel + sageattention v2.2.0)",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/quality_pair.py --image media/ref_sample_1.png --audio media/clip1.wav --chunks 8 --patches fp8_linear --tag l40s_fp8_linear",
+  "python": "3.12.15",
+  "date_wib": "2026-11-27T23:27:41+07:00",
+  "seed": 42
+ },
+ "config": {
+  "image": "media/ref_sample_1.png",
+  "audio": "media/clip1.wav",
+  "chunks": 8,
+  "seed": 42,
+  "patches": "fp8_linear",
+  "compile": false,
+  "tag": "l40s_fp8_linear"
+ },
+ "patches": {
+  "fp8_linear": {
+   "fp8_linears": 300
+  }
+ },
+ "resolution": {
+  "width": 576,
+  "height": 576
+ },
+ "determinism_rerun_vs_ref": {
+  "per_chunk": [
+   {
+    "chunk": 0,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.0000046491622925,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 1,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.000001311302185,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 2,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.000002145767212,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 3,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.0000033378601074,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 4,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.000002384185791,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 5,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.0000014305114746,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 6,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.0000050067901611,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 7,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.0000028610229492,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   }
+  ],
+  "latent_rel_l1_mean": 0.0,
+  "latent_cos_min": 1.000001311302185,
+  "psnr_db_min": Infinity,
+  "psnr_db_mean_finite": Infinity,
+  "identical_chunks": 8
+ },
+ "seed_floor_vs_ref": {
+  "per_chunk": [
+   {
+    "chunk": 0,
+    "latent_rel_l1": 0.3125268518924713,
+    "latent_cos": 0.9088804721832275,
+    "psnr_db": 21.973583119880672,
+    "max_abs_px": 223
+   },
+   {
+    "chunk": 1,
+    "latent_rel_l1": 0.45785409212112427,
+    "latent_cos": 0.8387117981910706,
+    "psnr_db": 19.49319372094907,
+    "max_abs_px": 235
+   },
+   {
+    "chunk": 2,
+    "latent_rel_l1": 0.5026661157608032,
+    "latent_cos": 0.8144574761390686,
+    "psnr_db": 18.72333245234126,
+    "max_abs_px": 229
+   },
+   {
+    "chunk": 3,
+    "latent_rel_l1": 0.42071571946144104,
+    "latent_cos": 0.8720777034759521,
+    "psnr_db": 20.571843464295192,
+    "max_abs_px": 239
+   },
+   {
+    "chunk": 4,
+    "latent_rel_l1": 0.45014530420303345,
+    "latent_cos": 0.8518527150154114,
+    "psnr_db": 19.773013377537442,
+    "max_abs_px": 242
+   },
+   {
+    "chunk": 5,
+    "latent_rel_l1": 0.47050684690475464,
+    "latent_cos": 0.8427861928939819,
+    "psnr_db": 19.487979829957258,
+    "max_abs_px": 240
+   },
+   {
+    "chunk": 6,
+    "latent_rel_l1": 0.46865639090538025,
+    "latent_cos": 0.8452865481376648,
+    "psnr_db": 19.377011624445927,
+    "max_abs_px": 232
+   },
+   {
+    "chunk": 7,
+    "latent_rel_l1": 0.4603288471698761,
+    "latent_cos": 0.8494081497192383,
+    "psnr_db": 19.42799006307066,
+    "max_abs_px": 224
+   }
+  ],
+  "latent_rel_l1_mean": 0.44292502105236053,
+  "latent_cos_min": 0.8144574761390686,
+  "psnr_db_min": 18.72333245234126,
+  "psnr_db_mean_finite": 19.853493456559683,
+  "identical_chunks": 0
+ },
+ "variant_vs_ref": {
+  "per_chunk": [
+   {
+    "chunk": 0,
+    "latent_rel_l1": 0.0984521433711052,
+    "latent_cos": 0.9867353439331055,
+    "psnr_db": 28.23593004228529,
+    "max_abs_px": 202
+   },
+   {
+    "chunk": 1,
+    "latent_rel_l1": 0.12831678986549377,
+    "latent_cos": 0.9838457107543945,
+    "psnr_db": 26.786212044164955,
+    "max_abs_px": 203
+   },
+   {
+    "chunk": 2,
+    "latent_rel_l1": 0.15209323167800903,
+    "latent_cos": 0.978941798210144,
+    "psnr_db": 26.27462080043606,
+    "max_abs_px": 209
+   },
+   {
+    "chunk": 3,
+    "latent_rel_l1": 0.16666589677333832,
+    "latent_cos": 0.9746508598327637,
+    "psnr_db": 25.784961424856423,
+    "max_abs_px": 227
+   },
+   {
+    "chunk": 4,
+    "latent_rel_l1": 0.15870462357997894,
+    "latent_cos": 0.9757809638977051,
+    "psnr_db": 25.77384465234646,
+    "max_abs_px": 236
+   },
+   {
+    "chunk": 5,
+    "latent_rel_l1": 0.1622380167245865,
+    "latent_cos": 0.9757161140441895,
+    "psnr_db": 25.73374487678278,
+    "max_abs_px": 231
+   },
+   {
+    "chunk": 6,
+    "latent_rel_l1": 0.1775444895029068,
+    "latent_cos": 0.9709283113479614,
+    "psnr_db": 25.517486150467054,
+    "max_abs_px": 216
+   },
+   {
+    "chunk": 7,
+    "latent_rel_l1": 0.1828523874282837,
+    "latent_cos": 0.969090461730957,
+    "psnr_db": 25.215857209232254,
+    "max_abs_px": 213
+   }
+  ],
+  "latent_rel_l1_mean": 0.15335844736546278,
+  "latent_cos_min": 0.969090461730957,
+  "psnr_db_min": 25.215857209232254,
+  "psnr_db_mean_finite": 26.16533215007141,
+  "identical_chunks": 0
+ }
+}

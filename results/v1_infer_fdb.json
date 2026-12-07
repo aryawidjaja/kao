@@ -1,0 +1,62 @@
+{
+ "variant": "fdb",
+ "batch": 16,
+ "lm_gen_config": {},
+ "repo": "kyutai/moshiko-pytorch-bf16",
+ "seed": 42,
+ "tasks": {
+  "synthetic_pause_handling": {
+   "samples": 137,
+   "audio_s_total": 1187.936,
+   "audio_s_median": 8.458666666666666,
+   "step_ms_p50": 65.4259260000174,
+   "step_ms_p99": 674.1311481799803,
+   "wall_s": 144.2406461238861
+  },
+  "icc_backchannel": {
+   "samples": 55,
+   "audio_s_total": 1801.71775,
+   "audio_s_median": 29.22404166666667,
+   "step_ms_p50": 65.35103699999922,
+   "step_ms_p99": 65.9471732599917,
+   "wall_s": 142.69618368148804
+  },
+  "synthetic_user_interruption": {
+   "samples": 200,
+   "audio_s_total": 5598.976,
+   "audio_s_median": 28.026666666666664,
+   "step_ms_p50": 65.56077400000504,
+   "step_ms_p99": 66.48898299999928,
+   "wall_s": 519.3673017024994
+  }
+ },
+ "metadata": {
+  "machine": "Modal L40S",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/v1_fdb.py --data /work/v1/data/v1_0 --tasks synthetic_pause_handling,icc_backchannel,synthetic_user_interruption --variant fdb --batch 16 --out /work/v1/out/fdb --limit 0",
+  "python": "3.12.15",
+  "date_wib": "2026-12-05T22:31:44+07:00",
+  "seed": 42
+ }
+}

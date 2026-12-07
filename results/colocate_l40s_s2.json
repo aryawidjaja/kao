@@ -1,0 +1,193 @@
+{
+ "tag": "l40s_s2",
+ "config": {
+  "role": "parent",
+  "moshi_device": "cuda:0",
+  "face_mode": "serial",
+  "steps": 2,
+  "seconds": 24.0,
+  "user_audio": "media/clip4.wav",
+  "image": "media/ref_sample_1.png",
+  "face_audio": "media/clip1.wav",
+  "patches": "bf16_linear,vae_fuse_norm_silu,vae_channels_last,sage_attention",
+  "barrier": "",
+  "seed": 42,
+  "tag": "l40s_s2"
+ },
+ "exit_codes": {
+  "face": 0,
+  "moshi": 0
+ },
+ "moshi": {
+  "role": "moshi",
+  "device": "cuda:0",
+  "metadata": {
+   "machine": "Modal L40S (cuda 12.8 devel + sageattention v2.2.0)",
+   "gpu": "NVIDIA L40S",
+   "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+   "torch": "2.8.0+cu128",
+   "cuda": "12.8",
+   "cudnn": 91002,
+   "packages": {
+    "aura": "1.0.0",
+    "moshi": "0.2.13",
+    "torchvision": "0.23.0",
+    "transformers": "4.57.6",
+    "numpy": "2.2.6"
+   },
+   "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+   "aura_install": {
+    "url": "https://github.com/kyutai-labs/aura",
+    "vcs_info": {
+     "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+     "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+     "vcs": "git"
+    }
+   },
+   "kao_git": "ce7dfbf-dirty",
+   "command": "python bench/colocate.py --role moshi --moshi-device cuda:0 --seconds 24.0 --user-audio media/clip4.wav --barrier /tmp/kao_barrier_xmi8h3yu --tag l40s_s2",
+   "python": "3.12.15",
+   "date_wib": "2026-11-28T02:57:24+07:00",
+   "seed": 42
+  },
+  "frames": 300,
+  "compute_ms": {
+   "n": 300,
+   "p50": 72.90991149999115,
+   "p95": 74.00754279999546,
+   "p99": 74.28463883999314,
+   "max": 74.71584900000039,
+   "min": 32.34468399998036,
+   "mean": 70.3315703133335
+  },
+  "end_after_arrival_ms": {
+   "n": 300,
+   "p50": 73.38687749999906,
+   "p95": 74.64466650000787,
+   "p99": 75.13801477001465,
+   "max": 75.38220000000706,
+   "min": 32.540805000024875,
+   "mean": 70.81040322666902
+  },
+  "late_frames": 0,
+  "rule": "late if a frame's compute ends more than 80 ms after its audio arrived"
+ },
+ "face": {
+  "engine_json": "results/engine_coloc_l40s_s2.json",
+  "summary": {
+   "chunk_interval_ms_steady": {
+    "n": 20,
+    "p50": 1185.2361460000084,
+    "p95": 1734.3890329000062,
+    "p99": 1736.2855049799878,
+    "max": 1736.7596229999833,
+    "min": 907.4729699999864,
+    "mean": 1302.8003862000005
+   },
+   "denoise_ms_steady": {
+    "n": 21,
+    "p50": 1424.7130900000116,
+    "p95": 1711.6829179999797,
+    "p99": 1714.7163299999931,
+    "max": 1715.4746829999965,
+    "min": 886.9349180000086,
+    "mean": 1300.7753790476174
+   },
+   "audio_to_frames_s_steady": {
+    "n": 21,
+    "p50": 9.551666390000008,
+    "p95": 10.253874951,
+    "p99": 10.325471594199996,
+    "max": 10.343370754999995,
+    "min": 3.405049356999996,
+    "mean": 8.35655155733333
+   },
+   "audio_to_frames_s_all": {
+    "n": 24,
+    "p50": 9.310823263000003,
+    "p95": 10.242542541750002,
+    "p99": 10.322786720079996,
+    "max": 10.343370754999995,
+    "min": 1.411872824999989,
+    "mean": 7.566634162541663
+   },
+   "intervals_over_chunk_duration": 10
+  },
+  "min_startup_buffer_s": 9.118997930000006,
+  "late_frames_by_buffer": {
+   "0": 365,
+   "0.25": 361,
+   "0.5": 357,
+   "1": 344,
+   "2": 322,
+   "4": 278,
+   "8": 133,
+   "16": 0,
+   "32": 0,
+   "64": 0
+  },
+  "frames": 381,
+  "telemetry": {
+   "samples": 333,
+   "power_w": {
+    "min": 136.26,
+    "p50": 304.05,
+    "max": 357.11
+   },
+   "sm_clock_mhz": {
+    "min": 1920.0,
+    "p50": 2505.0,
+    "max": 2520.0
+   },
+   "mem_clock_mhz": {
+    "min": 9001.0,
+    "p50": 9001.0,
+    "max": 9001.0
+   },
+   "temp_c": {
+    "min": 40.52,
+    "p50": 53.31,
+    "max": 62.13
+   },
+   "util_pct": {
+    "min": 34.0,
+    "p50": 100.0,
+    "max": 100.0
+   },
+   "mem_used_mib": {
+    "min": 19028.0,
+    "p50": 36527.0,
+    "max": 36527.0
+   }
+  }
+ },
+ "metadata": {
+  "machine": "Modal L40S (cuda 12.8 devel + sageattention v2.2.0)",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/engine.py --image media/ref_sample_1.png --audio media/clip1.wav --mode serial --steps 2 --chunks 24 --paced --patches bf16_linear,vae_fuse_norm_silu,vae_channels_last,sage_attention --compile --barrier /tmp/kao_barrier_xmi8h3yu --tag coloc_l40s_s2",
+  "python": "3.12.15",
+  "date_wib": "2026-11-28T02:57:34+07:00",
+  "seed": 42
+ }
+}

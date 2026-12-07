@@ -1,0 +1,424 @@
+{
+ "tag": "aura_metrics",
+ "configs": {
+  "ref": [
+   {
+    "clip": "ref_sample_1_clip1_s42",
+    "path": "/work/qset/ref/ref_sample_1_clip1_s42.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 165.03224182128906,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 5.319534778594971,
+     "boundary_diff_mean": 3.3184304237365723,
+     "within_diff_mean": 5.43454122543335,
+     "seam_ratio": 0.6106182932853699,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_1_clip1_s1042",
+    "path": "/work/qset/ref/ref_sample_1_clip1_s1042.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 102.2193603515625,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 4.9693217277526855,
+     "boundary_diff_mean": 2.9826252460479736,
+     "within_diff_mean": 5.083499431610107,
+     "seam_ratio": 0.5867267847061157,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_1_clip4_s42",
+    "path": "/work/qset/ref/ref_sample_1_clip4_s42.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 167.9364776611328,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 6.057254791259766,
+     "boundary_diff_mean": 3.514169692993164,
+     "within_diff_mean": 6.203409194946289,
+     "seam_ratio": 0.5664900541305542,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_1_clip4_s1042",
+    "path": "/work/qset/ref/ref_sample_1_clip4_s1042.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 151.73866271972656,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 6.220196723937988,
+     "boundary_diff_mean": 3.564601182937622,
+     "within_diff_mean": 6.372816562652588,
+     "seam_ratio": 0.5593447089195251,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_2_clip1_s42",
+    "path": "/work/qset/ref/ref_sample_2_clip1_s42.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 40.268287658691406,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 2.1346640586853027,
+     "boundary_diff_mean": 1.6777455806732178,
+     "within_diff_mean": 2.160923719406128,
+     "seam_ratio": 0.7764020562171936,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_2_clip1_s1042",
+    "path": "/work/qset/ref/ref_sample_2_clip1_s1042.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 45.45487976074219,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 2.4325101375579834,
+     "boundary_diff_mean": 1.7805235385894775,
+     "within_diff_mean": 2.469980239868164,
+     "seam_ratio": 0.7208654880523682,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_2_clip4_s42",
+    "path": "/work/qset/ref/ref_sample_2_clip4_s42.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 44.49502182006836,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 2.252431631088257,
+     "boundary_diff_mean": 1.5144965648651123,
+     "within_diff_mean": 2.2948415279388428,
+     "seam_ratio": 0.6599569320678711,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_2_clip4_s1042",
+    "path": "/work/qset/ref/ref_sample_2_clip4_s1042.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 47.468345642089844,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 2.4251105785369873,
+     "boundary_diff_mean": 1.4937362670898438,
+     "within_diff_mean": 2.478637933731079,
+     "seam_ratio": 0.6026439666748047,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_3_clip1_s42",
+    "path": "/work/qset/ref/ref_sample_3_clip1_s42.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 25.940296173095703,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 3.0114917755126953,
+     "boundary_diff_mean": 2.237105131149292,
+     "within_diff_mean": 3.055997371673584,
+     "seam_ratio": 0.7320376634597778,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_3_clip1_s1042",
+    "path": "/work/qset/ref/ref_sample_3_clip1_s1042.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 27.3583927154541,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 3.091844081878662,
+     "boundary_diff_mean": 2.303908586502075,
+     "within_diff_mean": 3.13712739944458,
+     "seam_ratio": 0.7344006896018982,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_3_clip4_s42",
+    "path": "/work/qset/ref/ref_sample_3_clip4_s42.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 24.969844818115234,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 3.1963062286376953,
+     "boundary_diff_mean": 2.7152438163757324,
+     "within_diff_mean": 3.2239537239074707,
+     "seam_ratio": 0.8422092795372009,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_3_clip4_s1042",
+    "path": "/work/qset/ref/ref_sample_3_clip4_s1042.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 26.22385597229004,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 3.135603427886963,
+     "boundary_diff_mean": 2.148186683654785,
+     "within_diff_mean": 3.192352056503296,
+     "seam_ratio": 0.67291659116745,
+     "n_boundaries": 5
+    }
+   }
+  ],
+  "steps2": [
+   {
+    "clip": "ref_sample_1_clip1_s42",
+    "path": "/work/qset/steps2/ref_sample_1_clip1_s42.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 130.33056640625,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 3.80953311920166,
+     "boundary_diff_mean": 3.0499210357666016,
+     "within_diff_mean": 3.853188991546631,
+     "seam_ratio": 0.7915316224098206,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_1_clip1_s1042",
+    "path": "/work/qset/steps2/ref_sample_1_clip1_s1042.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 77.20861053466797,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 3.449188470840454,
+     "boundary_diff_mean": 2.609513282775879,
+     "within_diff_mean": 3.497445583343506,
+     "seam_ratio": 0.7461197376251221,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_1_clip4_s42",
+    "path": "/work/qset/steps2/ref_sample_1_clip4_s42.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 131.40277099609375,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 4.286053657531738,
+     "boundary_diff_mean": 3.4518706798553467,
+     "within_diff_mean": 4.3339948654174805,
+     "seam_ratio": 0.7964639663696289,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_1_clip4_s1042",
+    "path": "/work/qset/steps2/ref_sample_1_clip4_s1042.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 155.99656677246094,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 4.70172119140625,
+     "boundary_diff_mean": 3.862351894378662,
+     "within_diff_mean": 4.749960899353027,
+     "seam_ratio": 0.8131334185600281,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_2_clip1_s42",
+    "path": "/work/qset/steps2/ref_sample_2_clip1_s42.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 36.571929931640625,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 1.7603431940078735,
+     "boundary_diff_mean": 1.4263824224472046,
+     "within_diff_mean": 1.779536485671997,
+     "seam_ratio": 0.8015471696853638,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_2_clip1_s1042",
+    "path": "/work/qset/steps2/ref_sample_2_clip1_s1042.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 38.33877182006836,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 1.8559447526931763,
+     "boundary_diff_mean": 1.465203881263733,
+     "within_diff_mean": 1.878401279449463,
+     "seam_ratio": 0.7800270915031433,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_2_clip4_s42",
+    "path": "/work/qset/steps2/ref_sample_2_clip4_s42.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 39.10386657714844,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 1.889986276626587,
+     "boundary_diff_mean": 1.5590318441390991,
+     "within_diff_mean": 1.9090063571929932,
+     "seam_ratio": 0.8166719079017639,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_2_clip4_s1042",
+    "path": "/work/qset/steps2/ref_sample_2_clip4_s1042.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 38.75969314575195,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 2.0333752632141113,
+     "boundary_diff_mean": 1.6793838739395142,
+     "within_diff_mean": 2.0537195205688477,
+     "seam_ratio": 0.8177279829978943,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_3_clip1_s42",
+    "path": "/work/qset/steps2/ref_sample_3_clip1_s42.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 25.350082397460938,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 2.592742443084717,
+     "boundary_diff_mean": 2.4839208126068115,
+     "within_diff_mean": 2.598996639251709,
+     "seam_ratio": 0.955722987651825,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_3_clip1_s1042",
+    "path": "/work/qset/steps2/ref_sample_3_clip1_s1042.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 26.820758819580078,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 2.7271456718444824,
+     "boundary_diff_mean": 2.466463327407837,
+     "within_diff_mean": 2.7421274185180664,
+     "seam_ratio": 0.8994707465171814,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_3_clip4_s42",
+    "path": "/work/qset/steps2/ref_sample_3_clip4_s42.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 23.979650497436523,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 2.8067517280578613,
+     "boundary_diff_mean": 2.775322437286377,
+     "within_diff_mean": 2.808558464050293,
+     "seam_ratio": 0.9881661534309387,
+     "n_boundaries": 5
+    }
+   },
+   {
+    "clip": "ref_sample_3_clip4_s1042",
+    "path": "/work/qset/steps2/ref_sample_3_clip4_s1042.mp4",
+    "frames": 93,
+    "resolution": [
+     576,
+     576
+    ],
+    "sharpness_mp4": 25.978418350219727,
+    "temporal_mp4": {
+     "mean_adjacent_diff": 2.6861958503723145,
+     "boundary_diff_mean": 2.2567217350006104,
+     "within_diff_mean": 2.7108781337738037,
+     "seam_ratio": 0.8324689269065857,
+     "n_boundaries": 5
+    }
+   }
+  ]
+ },
+ "metadata": {
+  "machine": "Modal L40S",
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/avatarforcing_bench.py aura_metrics --tag aura_metrics",
+  "date_wib": "2026-12-04T21:05:00+07:00",
+  "note": "AURA clips: bench/quality_set.py (results/qset_v1.json), 576x576, 16 fps"
+ }
+}

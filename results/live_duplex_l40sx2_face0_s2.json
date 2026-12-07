@@ -1,0 +1,372 @@
+{
+ "tag": "l40sx2_face0_s2",
+ "metadata": {
+  "machine": "Modal L40S:2 (cuda 12.8 devel + sageattention v2.2.0)",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB\nNVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/live_duplex.py --steps 2 --vae-device cuda:0 --moshi-device cuda:1 --seconds 24 --user-s 6 --tag l40sx2_face0_s2",
+  "python": "3.12.15",
+  "date_wib": "2026-11-28T04:34:11+07:00",
+  "seed": 42
+ },
+ "config": {
+  "steps": 2,
+  "vae_device": "cuda:0",
+  "moshi_device": "cuda:1",
+  "seconds": 24.0,
+  "user_s": 6.0,
+  "user_audio": "media/clip4.wav",
+  "image": "media/ref_sample_1.png",
+  "warm_audio": "media/clip1.wav",
+  "clip_s": 10,
+  "seed": 42,
+  "tag": "l40sx2_face0_s2"
+ },
+ "patches": {
+  "bf16_linear": {
+   "linears_bf16": 355
+  },
+  "vae_fuse_norm_silu": {
+   "vae_norm_fused_with_silu": 29,
+   "vae_norm_dtype_preserving": 0
+  },
+  "vae_channels_last": {
+   "vae_memory_format": "channels_last_3d"
+  },
+  "sage_attention": {
+   "attention": "sage2 int8qk fp8pv fp32+fp32 (self-attn only)"
+  },
+  "steps2": {
+   "denoising_steps": [
+    1000,
+    255
+   ]
+  }
+ },
+ "steps": [
+  1000,
+  255
+ ],
+ "chunks_rendered": 23,
+ "chunks": [
+  {
+   "chunk": 0,
+   "tok_done_s": 0.9957494735717773,
+   "frames_s": 1.74826979637146,
+   "D_s": 1.74826979637146,
+   "tokens_to_frames_s": 0.7525203227996826
+  },
+  {
+   "chunk": 1,
+   "tok_done_s": 1.954925775527954,
+   "frames_s": 2.793614149093628,
+   "D_s": 1.793614149093628,
+   "tokens_to_frames_s": 0.8386883735656738
+  },
+  {
+   "chunk": 2,
+   "tok_done_s": 2.995657444000244,
+   "frames_s": 4.03093409538269,
+   "D_s": 2.0309340953826904,
+   "tokens_to_frames_s": 1.0352766513824463
+  },
+  {
+   "chunk": 3,
+   "tok_done_s": 4.031759262084961,
+   "frames_s": 4.917577266693115,
+   "D_s": 1.9175772666931152,
+   "tokens_to_frames_s": 0.8858180046081543
+  },
+  {
+   "chunk": 4,
+   "tok_done_s": 4.995582342147827,
+   "frames_s": 5.880929946899414,
+   "D_s": 1.880929946899414,
+   "tokens_to_frames_s": 0.8853476047515869
+  },
+  {
+   "chunk": 5,
+   "tok_done_s": 5.955498456954956,
+   "frames_s": 6.841558218002319,
+   "D_s": 1.8415582180023193,
+   "tokens_to_frames_s": 0.8860597610473633
+  },
+  {
+   "chunk": 6,
+   "tok_done_s": 6.995572805404663,
+   "frames_s": 7.8821752071380615,
+   "D_s": 1.8821752071380615,
+   "tokens_to_frames_s": 0.8866024017333984
+  },
+  {
+   "chunk": 7,
+   "tok_done_s": 7.955180644989014,
+   "frames_s": 8.840770244598389,
+   "D_s": 1.8407702445983887,
+   "tokens_to_frames_s": 0.885589599609375
+  },
+  {
+   "chunk": 8,
+   "tok_done_s": 8.995858907699585,
+   "frames_s": 9.883911371231079,
+   "D_s": 1.883911371231079,
+   "tokens_to_frames_s": 0.8880524635314941
+  },
+  {
+   "chunk": 9,
+   "tok_done_s": 9.956349849700928,
+   "frames_s": 10.841447353363037,
+   "D_s": 1.841447353363037,
+   "tokens_to_frames_s": 0.8850975036621094
+  },
+  {
+   "chunk": 10,
+   "tok_done_s": 10.995599031448364,
+   "frames_s": 11.879746675491333,
+   "D_s": 1.879746675491333,
+   "tokens_to_frames_s": 0.8841476440429688
+  },
+  {
+   "chunk": 11,
+   "tok_done_s": 11.954859018325806,
+   "frames_s": 12.83973217010498,
+   "D_s": 1.8397321701049805,
+   "tokens_to_frames_s": 0.8848731517791748
+  },
+  {
+   "chunk": 12,
+   "tok_done_s": 12.995718717575073,
+   "frames_s": 13.883794784545898,
+   "D_s": 1.8837947845458984,
+   "tokens_to_frames_s": 0.8880760669708252
+  },
+  {
+   "chunk": 13,
+   "tok_done_s": 13.956722259521484,
+   "frames_s": 14.842684984207153,
+   "D_s": 1.8426849842071533,
+   "tokens_to_frames_s": 0.885962724685669
+  },
+  {
+   "chunk": 14,
+   "tok_done_s": 14.995417594909668,
+   "frames_s": 15.884455680847168,
+   "D_s": 1.884455680847168,
+   "tokens_to_frames_s": 0.8890380859375
+  },
+  {
+   "chunk": 15,
+   "tok_done_s": 15.954861640930176,
+   "frames_s": 16.845118284225464,
+   "D_s": 1.8451182842254639,
+   "tokens_to_frames_s": 0.8902566432952881
+  },
+  {
+   "chunk": 16,
+   "tok_done_s": 16.995206356048584,
+   "frames_s": 17.88134741783142,
+   "D_s": 1.881347417831421,
+   "tokens_to_frames_s": 0.8861410617828369
+  },
+  {
+   "chunk": 17,
+   "tok_done_s": 17.954457998275757,
+   "frames_s": 18.845221281051636,
+   "D_s": 1.8452212810516357,
+   "tokens_to_frames_s": 0.8907632827758789
+  },
+  {
+   "chunk": 18,
+   "tok_done_s": 18.995346784591675,
+   "frames_s": 19.885765314102173,
+   "D_s": 1.8857653141021729,
+   "tokens_to_frames_s": 0.890418529510498
+  },
+  {
+   "chunk": 19,
+   "tok_done_s": 19.955091953277588,
+   "frames_s": 20.8448486328125,
+   "D_s": 1.8448486328125,
+   "tokens_to_frames_s": 0.8897566795349121
+  },
+  {
+   "chunk": 20,
+   "tok_done_s": 20.994928121566772,
+   "frames_s": 21.883091688156128,
+   "D_s": 1.883091688156128,
+   "tokens_to_frames_s": 0.8881635665893555
+  },
+  {
+   "chunk": 21,
+   "tok_done_s": 21.955885410308838,
+   "frames_s": 22.848721265792847,
+   "D_s": 1.8487212657928467,
+   "tokens_to_frames_s": 0.8928358554840088
+  },
+  {
+   "chunk": 22,
+   "tok_done_s": 22.996596097946167,
+   "frames_s": 23.892025470733643,
+   "D_s": 1.8920254707336426,
+   "tokens_to_frames_s": 0.8954293727874756
+  }
+ ],
+ "D_s_all": {
+  "n": 23,
+  "p50": 1.879746675491333,
+  "p95": 1.915022087097168,
+  "p99": 2.005995593070984,
+  "max": 2.0309340953826904,
+  "min": 1.74826979637146,
+  "mean": 1.8659887521163276
+ },
+ "D_s_steady": {
+  "n": 20,
+  "p50": 1.8803383111953735,
+  "p95": 1.8933030605316161,
+  "p99": 1.9127224254608155,
+  "max": 1.9175772666931152,
+  "min": 1.8397321701049805,
+  "mean": 1.867246162891388
+ },
+ "voice_delay_needed_s": 2.0309340953826904,
+ "tokens_to_frames_s_steady": {
+  "n": 20,
+  "p50": 0.8873274326324463,
+  "p95": 0.8929655313491821,
+  "p99": 0.8949366044998169,
+  "max": 0.8954293727874756,
+  "min": 0.8841476440429688,
+  "mean": 0.8879215002059937
+ },
+ "moshi_compute_ms": {
+  "n": 299,
+  "p50": 33.945322036743164,
+  "p95": 34.999966621398926,
+  "p99": 35.4451322555542,
+  "max": 39.46352005004883,
+  "min": 33.38885307312012,
+  "mean": 34.08390144041948
+ },
+ "moshi_late_frames": 0,
+ "causal_vs_offline_features": [
+  {
+   "chunk": 0,
+   "rel_l1": 0.006746791303157806,
+   "max_abs": 0.17569291591644287,
+   "mimi_frames_needed": 13,
+   "audio_needed_s": 1.04,
+   "chunk_end_s": 1.0
+  },
+  {
+   "chunk": 1,
+   "rel_l1": 0.027326488867402077,
+   "max_abs": 0.3917675018310547,
+   "mimi_frames_needed": 25,
+   "audio_needed_s": 2.0,
+   "chunk_end_s": 2.0
+  },
+  {
+   "chunk": 2,
+   "rel_l1": 0.04954683035612106,
+   "max_abs": 0.6287970542907715,
+   "mimi_frames_needed": 38,
+   "audio_needed_s": 3.04,
+   "chunk_end_s": 3.0
+  },
+  {
+   "chunk": 3,
+   "rel_l1": 0.04546495899558067,
+   "max_abs": 0.8119754791259766,
+   "mimi_frames_needed": 50,
+   "audio_needed_s": 4.0,
+   "chunk_end_s": 4.0
+  },
+  {
+   "chunk": 4,
+   "rel_l1": 0.09084051847457886,
+   "max_abs": 1.2588202953338623,
+   "mimi_frames_needed": 63,
+   "audio_needed_s": 5.04,
+   "chunk_end_s": 5.0
+  },
+  {
+   "chunk": 5,
+   "rel_l1": 0.03976597636938095,
+   "max_abs": 0.8743348121643066,
+   "mimi_frames_needed": 75,
+   "audio_needed_s": 6.0,
+   "chunk_end_s": 6.0
+  },
+  {
+   "chunk": 6,
+   "rel_l1": 0.010303872637450695,
+   "max_abs": 0.5058372020721436,
+   "mimi_frames_needed": 88,
+   "audio_needed_s": 7.04,
+   "chunk_end_s": 7.0
+  },
+  {
+   "chunk": 7,
+   "rel_l1": 0.11830975860357285,
+   "max_abs": 1.6138938665390015,
+   "mimi_frames_needed": 100,
+   "audio_needed_s": 8.0,
+   "chunk_end_s": 8.0
+  },
+  {
+   "chunk": 8,
+   "rel_l1": 0.02175148017704487,
+   "max_abs": 0.8596582412719727,
+   "mimi_frames_needed": 113,
+   "audio_needed_s": 9.04,
+   "chunk_end_s": 9.0
+  },
+  {
+   "chunk": 9,
+   "rel_l1": 0.019777171313762665,
+   "max_abs": 0.69515460729599,
+   "mimi_frames_needed": 125,
+   "audio_needed_s": 10.0,
+   "chunk_end_s": 10.0
+  },
+  {
+   "chunk": 10,
+   "rel_l1": 0.0013313990784808993,
+   "max_abs": 0.02957439422607422,
+   "mimi_frames_needed": 138,
+   "audio_needed_s": 11.04,
+   "chunk_end_s": 11.0
+  },
+  {
+   "chunk": 11,
+   "rel_l1": 0.030270619317889214,
+   "max_abs": 1.8149135112762451,
+   "mimi_frames_needed": 150,
+   "audio_needed_s": 12.0,
+   "chunk_end_s": 12.0
+  }
+ ],
+ "note": "D_r = frames-ready time of chunk r minus the time chunk r's agent audio started being generated (Moshi paced on its 80 ms clock). Delaying Moshi's voice by max D keeps lip sync with no stalls.",
+ "clip": "media/generated/live_duplex_l40sx2_face0_s2.mp4"
+}

@@ -1,0 +1,4 @@
+chrome_ws1 20:18:32 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 34.140/55.376/89.767/13.347 ms 
+chrome_ws2 20:20:05 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 10 packets received, 50.0% packet loss round-trip min/avg/max/stddev = 245.818/375.033/526.488/89.588 ms 
+chrome_ws3 20:21:42 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 9 packets received, 55.0% packet loss round-trip min/avg/max/stddev = 60.288/267.859/393.841/93.131 ms 
+H1 20:22:17 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 7 packets received, 65.0% packet loss round-trip min/avg/max/stddev = 107.547/422.621/871.549/250.771 ms 

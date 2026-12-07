@@ -1,0 +1,495 @@
+{
+ "tag": "v1",
+ "metadata": {
+  "machine": "Modal L40S (cuda 12.8 devel + sageattention v2.2.0)",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/quality_set.py --out /work/qset --tag v1",
+  "python": "3.12.15",
+  "date_wib": "2026-11-28T03:13:45+07:00",
+  "seed": [
+   42,
+   1042
+  ]
+ },
+ "config": {
+  "images": "media/ref_sample_1.png,media/ref_sample_2.png,media/ref_sample_3.png",
+  "audios": "media/clip1.wav,media/clip4.wav",
+  "seeds": "42,1042",
+  "chunks": 6,
+  "configs": "ref,vae,sage,steps3,steps2",
+  "out": "/work/qset",
+  "tag": "v1"
+ },
+ "sharpness_note": "mean Laplacian variance of grey centre crop (proxy, not the paper's metric)",
+ "configs": {
+  "ref": {
+   "patches_cumulative": {
+    "bf16_linear": {
+     "linears_bf16": 355
+    }
+   },
+   "steps": [
+    1000,
+    745,
+    498,
+    255
+   ],
+   "clips": [
+    {
+     "clip": "ref_sample_1_clip1_s42",
+     "path": "/work/qset/ref/ref_sample_1_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 169.92666625976562
+    },
+    {
+     "clip": "ref_sample_1_clip1_s1042",
+     "path": "/work/qset/ref/ref_sample_1_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 104.2479019165039
+    },
+    {
+     "clip": "ref_sample_1_clip4_s42",
+     "path": "/work/qset/ref/ref_sample_1_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 171.75572204589844
+    },
+    {
+     "clip": "ref_sample_1_clip4_s1042",
+     "path": "/work/qset/ref/ref_sample_1_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 153.350341796875
+    },
+    {
+     "clip": "ref_sample_2_clip1_s42",
+     "path": "/work/qset/ref/ref_sample_2_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 40.11232376098633
+    },
+    {
+     "clip": "ref_sample_2_clip1_s1042",
+     "path": "/work/qset/ref/ref_sample_2_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 45.968299865722656
+    },
+    {
+     "clip": "ref_sample_2_clip4_s42",
+     "path": "/work/qset/ref/ref_sample_2_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 44.75774002075195
+    },
+    {
+     "clip": "ref_sample_2_clip4_s1042",
+     "path": "/work/qset/ref/ref_sample_2_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 48.0056266784668
+    },
+    {
+     "clip": "ref_sample_3_clip1_s42",
+     "path": "/work/qset/ref/ref_sample_3_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 22.357637405395508
+    },
+    {
+     "clip": "ref_sample_3_clip1_s1042",
+     "path": "/work/qset/ref/ref_sample_3_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 24.026302337646484
+    },
+    {
+     "clip": "ref_sample_3_clip4_s42",
+     "path": "/work/qset/ref/ref_sample_3_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 21.299619674682617
+    },
+    {
+     "clip": "ref_sample_3_clip4_s1042",
+     "path": "/work/qset/ref/ref_sample_3_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 22.821693420410156
+    }
+   ],
+   "wall_s": 222.23500007299998
+  },
+  "vae": {
+   "patches_cumulative": {
+    "vae_fuse_norm_silu": {
+     "vae_norm_fused_with_silu": 29,
+     "vae_norm_dtype_preserving": 0
+    },
+    "vae_channels_last": {
+     "vae_memory_format": "channels_last_3d"
+    }
+   },
+   "steps": [
+    1000,
+    745,
+    498,
+    255
+   ],
+   "clips": [
+    {
+     "clip": "ref_sample_1_clip1_s42",
+     "path": "/work/qset/vae/ref_sample_1_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 169.94459533691406
+    },
+    {
+     "clip": "ref_sample_1_clip1_s1042",
+     "path": "/work/qset/vae/ref_sample_1_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 104.25993347167969
+    },
+    {
+     "clip": "ref_sample_1_clip4_s42",
+     "path": "/work/qset/vae/ref_sample_1_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 171.7647705078125
+    },
+    {
+     "clip": "ref_sample_1_clip4_s1042",
+     "path": "/work/qset/vae/ref_sample_1_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 153.3409881591797
+    },
+    {
+     "clip": "ref_sample_2_clip1_s42",
+     "path": "/work/qset/vae/ref_sample_2_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 40.11681365966797
+    },
+    {
+     "clip": "ref_sample_2_clip1_s1042",
+     "path": "/work/qset/vae/ref_sample_2_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 45.97077560424805
+    },
+    {
+     "clip": "ref_sample_2_clip4_s42",
+     "path": "/work/qset/vae/ref_sample_2_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 44.75419616699219
+    },
+    {
+     "clip": "ref_sample_2_clip4_s1042",
+     "path": "/work/qset/vae/ref_sample_2_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 48.00942611694336
+    },
+    {
+     "clip": "ref_sample_3_clip1_s42",
+     "path": "/work/qset/vae/ref_sample_3_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 22.358776092529297
+    },
+    {
+     "clip": "ref_sample_3_clip1_s1042",
+     "path": "/work/qset/vae/ref_sample_3_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 24.030881881713867
+    },
+    {
+     "clip": "ref_sample_3_clip4_s42",
+     "path": "/work/qset/vae/ref_sample_3_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 21.299894332885742
+    },
+    {
+     "clip": "ref_sample_3_clip4_s1042",
+     "path": "/work/qset/vae/ref_sample_3_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 22.822357177734375
+    }
+   ],
+   "wall_s": 195.55665591900004
+  },
+  "sage": {
+   "patches_cumulative": {
+    "sage_attention": {
+     "attention": "sage2 int8qk fp8pv fp32+fp32 (self-attn only)"
+    }
+   },
+   "steps": [
+    1000,
+    745,
+    498,
+    255
+   ],
+   "clips": [
+    {
+     "clip": "ref_sample_1_clip1_s42",
+     "path": "/work/qset/sage/ref_sample_1_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 175.23800659179688
+    },
+    {
+     "clip": "ref_sample_1_clip1_s1042",
+     "path": "/work/qset/sage/ref_sample_1_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 106.2119140625
+    },
+    {
+     "clip": "ref_sample_1_clip4_s42",
+     "path": "/work/qset/sage/ref_sample_1_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 176.00094604492188
+    },
+    {
+     "clip": "ref_sample_1_clip4_s1042",
+     "path": "/work/qset/sage/ref_sample_1_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 158.2698211669922
+    },
+    {
+     "clip": "ref_sample_2_clip1_s42",
+     "path": "/work/qset/sage/ref_sample_2_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 40.380821228027344
+    },
+    {
+     "clip": "ref_sample_2_clip1_s1042",
+     "path": "/work/qset/sage/ref_sample_2_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 46.297142028808594
+    },
+    {
+     "clip": "ref_sample_2_clip4_s42",
+     "path": "/work/qset/sage/ref_sample_2_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 44.92798614501953
+    },
+    {
+     "clip": "ref_sample_2_clip4_s1042",
+     "path": "/work/qset/sage/ref_sample_2_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 47.93741989135742
+    },
+    {
+     "clip": "ref_sample_3_clip1_s42",
+     "path": "/work/qset/sage/ref_sample_3_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 22.38674545288086
+    },
+    {
+     "clip": "ref_sample_3_clip1_s1042",
+     "path": "/work/qset/sage/ref_sample_3_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 23.94597625732422
+    },
+    {
+     "clip": "ref_sample_3_clip4_s42",
+     "path": "/work/qset/sage/ref_sample_3_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 21.50385284423828
+    },
+    {
+     "clip": "ref_sample_3_clip4_s1042",
+     "path": "/work/qset/sage/ref_sample_3_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 22.901987075805664
+    }
+   ],
+   "wall_s": 171.740790683
+  },
+  "steps3": {
+   "patches_cumulative": {
+    "steps3": {
+     "denoising_steps": [
+      1000,
+      498,
+      255
+     ]
+    }
+   },
+   "steps": [
+    1000,
+    498,
+    255
+   ],
+   "clips": [
+    {
+     "clip": "ref_sample_1_clip1_s42",
+     "path": "/work/qset/steps3/ref_sample_1_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 128.4023895263672
+    },
+    {
+     "clip": "ref_sample_1_clip1_s1042",
+     "path": "/work/qset/steps3/ref_sample_1_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 65.98248291015625
+    },
+    {
+     "clip": "ref_sample_1_clip4_s42",
+     "path": "/work/qset/steps3/ref_sample_1_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 102.38086700439453
+    },
+    {
+     "clip": "ref_sample_1_clip4_s1042",
+     "path": "/work/qset/steps3/ref_sample_1_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 111.54964447021484
+    },
+    {
+     "clip": "ref_sample_2_clip1_s42",
+     "path": "/work/qset/steps3/ref_sample_2_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 37.77389907836914
+    },
+    {
+     "clip": "ref_sample_2_clip1_s1042",
+     "path": "/work/qset/steps3/ref_sample_2_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 45.19398880004883
+    },
+    {
+     "clip": "ref_sample_2_clip4_s42",
+     "path": "/work/qset/steps3/ref_sample_2_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 41.811302185058594
+    },
+    {
+     "clip": "ref_sample_2_clip4_s1042",
+     "path": "/work/qset/steps3/ref_sample_2_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 46.57332229614258
+    },
+    {
+     "clip": "ref_sample_3_clip1_s42",
+     "path": "/work/qset/steps3/ref_sample_3_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 22.737661361694336
+    },
+    {
+     "clip": "ref_sample_3_clip1_s1042",
+     "path": "/work/qset/steps3/ref_sample_3_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 23.017921447753906
+    },
+    {
+     "clip": "ref_sample_3_clip4_s42",
+     "path": "/work/qset/steps3/ref_sample_3_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 21.17493438720703
+    },
+    {
+     "clip": "ref_sample_3_clip4_s1042",
+     "path": "/work/qset/steps3/ref_sample_3_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 22.610261917114258
+    }
+   ],
+   "wall_s": 139.56372857899999
+  },
+  "steps2": {
+   "patches_cumulative": {
+    "steps2": {
+     "denoising_steps": [
+      1000,
+      255
+     ]
+    }
+   },
+   "steps": [
+    1000,
+    255
+   ],
+   "clips": [
+    {
+     "clip": "ref_sample_1_clip1_s42",
+     "path": "/work/qset/steps2/ref_sample_1_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 126.07264709472656
+    },
+    {
+     "clip": "ref_sample_1_clip1_s1042",
+     "path": "/work/qset/steps2/ref_sample_1_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 76.558349609375
+    },
+    {
+     "clip": "ref_sample_1_clip4_s42",
+     "path": "/work/qset/steps2/ref_sample_1_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 127.95814514160156
+    },
+    {
+     "clip": "ref_sample_1_clip4_s1042",
+     "path": "/work/qset/steps2/ref_sample_1_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 151.2731170654297
+    },
+    {
+     "clip": "ref_sample_2_clip1_s42",
+     "path": "/work/qset/steps2/ref_sample_2_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 37.02024841308594
+    },
+    {
+     "clip": "ref_sample_2_clip1_s1042",
+     "path": "/work/qset/steps2/ref_sample_2_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 39.45320510864258
+    },
+    {
+     "clip": "ref_sample_2_clip4_s42",
+     "path": "/work/qset/steps2/ref_sample_2_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 39.621131896972656
+    },
+    {
+     "clip": "ref_sample_2_clip4_s1042",
+     "path": "/work/qset/steps2/ref_sample_2_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 39.525352478027344
+    },
+    {
+     "clip": "ref_sample_3_clip1_s42",
+     "path": "/work/qset/steps2/ref_sample_3_clip1_s42.mp4",
+     "frames": 93,
+     "sharpness": 23.131101608276367
+    },
+    {
+     "clip": "ref_sample_3_clip1_s1042",
+     "path": "/work/qset/steps2/ref_sample_3_clip1_s1042.mp4",
+     "frames": 93,
+     "sharpness": 24.739147186279297
+    },
+    {
+     "clip": "ref_sample_3_clip4_s42",
+     "path": "/work/qset/steps2/ref_sample_3_clip4_s42.mp4",
+     "frames": 93,
+     "sharpness": 21.621112823486328
+    },
+    {
+     "clip": "ref_sample_3_clip4_s1042",
+     "path": "/work/qset/steps2/ref_sample_3_clip4_s1042.mp4",
+     "frames": 93,
+     "sharpness": 23.726530075073242
+    }
+   ],
+   "wall_s": 108.21729619099995
+  }
+ }
+}

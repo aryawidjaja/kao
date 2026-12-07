@@ -1,0 +1,106 @@
+{
+ "tag": "l40s_moshi_solo",
+ "config": {
+  "role": "parent",
+  "moshi_device": "cuda:0",
+  "face_mode": "2gpu",
+  "steps": 4,
+  "seconds": 24.0,
+  "user_audio": "media/clip4.wav",
+  "image": "media/ref_sample_1.png",
+  "face_audio": "media/clip1.wav",
+  "patches": "bf16_linear,vae_fuse_norm_silu,vae_channels_last,sage_attention",
+  "barrier": "",
+  "seed": 42,
+  "solo": true,
+  "tag": "l40s_moshi_solo"
+ },
+ "exit_codes": {
+  "face": 0,
+  "moshi": 0
+ },
+ "moshi": {
+  "role": "moshi",
+  "device": "cuda:0",
+  "metadata": {
+   "machine": "Modal L40S (cuda 12.8 devel + sageattention v2.2.0)",
+   "gpu": "NVIDIA L40S",
+   "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+   "torch": "2.8.0+cu128",
+   "cuda": "12.8",
+   "cudnn": 91002,
+   "packages": {
+    "aura": "1.0.0",
+    "moshi": "0.2.13",
+    "torchvision": "0.23.0",
+    "transformers": "4.57.6",
+    "numpy": "2.2.6"
+   },
+   "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+   "aura_install": {
+    "url": "https://github.com/kyutai-labs/aura",
+    "vcs_info": {
+     "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+     "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+     "vcs": "git"
+    }
+   },
+   "kao_git": "ce7dfbf-dirty",
+   "command": "python bench/colocate.py --role moshi --moshi-device cuda:0 --seconds 24.0 --user-audio media/clip4.wav --barrier /tmp/kao_barrier_amy6yrm2 --tag l40s_moshi_solo",
+   "python": "3.12.15",
+   "date_wib": "2026-11-28T02:59:12+07:00",
+   "seed": 42
+  },
+  "frames": 300,
+  "compute_ms": {
+   "n": 300,
+   "p50": 32.81935799999758,
+   "p95": 33.409327799995836,
+   "p99": 33.592276930002924,
+   "max": 34.63360700000351,
+   "min": 32.36010399999856,
+   "mean": 32.86868317333303
+  },
+  "end_after_arrival_ms": {
+   "n": 300,
+   "p50": 33.38080000000332,
+   "p95": 34.12080905000465,
+   "p99": 34.47875946999844,
+   "max": 34.643427000006,
+   "min": 32.51622500000195,
+   "mean": 33.39110267000322
+  },
+  "late_frames": 0,
+  "rule": "late if a frame's compute ends more than 80 ms after its audio arrived"
+ },
+ "face": null,
+ "metadata": {
+  "machine": "Modal L40S (cuda 12.8 devel + sageattention v2.2.0)",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/colocate.py --role moshi --moshi-device cuda:0 --seconds 24.0 --user-audio media/clip4.wav --barrier /tmp/kao_barrier_amy6yrm2 --tag l40s_moshi_solo",
+  "python": "3.12.15",
+  "date_wib": "2026-11-28T02:59:12+07:00",
+  "seed": 42
+ }
+}

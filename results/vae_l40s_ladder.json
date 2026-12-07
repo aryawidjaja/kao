@@ -1,0 +1,321 @@
+{
+ "tag": "l40s_ladder",
+ "metadata": {
+  "machine": "Modal L40S",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/vae_bench.py --chunks 8 --profile --tag l40s_ladder",
+  "python": "3.12.16",
+  "date_wib": "2026-11-27T22:50:09+07:00",
+  "seed": 0
+ },
+ "config": {
+  "chunks": 8,
+  "size": 576,
+  "variants": "eager,vae_channels_last,vae_bf16,vae_fuse_norm_silu",
+  "profile": true,
+  "tag": "l40s_ladder"
+ },
+ "variants": {
+  "eager": {
+   "warmup_s": 3.5930231080000006,
+   "warmup_ms": [
+    1488.4342041015625,
+    1042.73974609375,
+    1041.7833251953125
+   ],
+   "chunk_ms_steady": {
+    "n": 7,
+    "p50": 1042.783447265625,
+    "p95": 1043.1968627929687,
+    "p99": 1043.3155444335937,
+    "max": 1043.34521484375,
+    "min": 1042.1292724609375,
+    "mean": 1042.7396240234375
+   },
+   "chunk_ms_all": [
+    862.1024169921875,
+    1042.8289794921875,
+    1042.48291015625,
+    1042.1292724609375,
+    1042.7568359375,
+    1042.783447265625,
+    1042.8507080078125,
+    1043.34521484375
+   ],
+   "peak_memory_gib": 12.737699508666992,
+   "vs_eager": {
+    "max_abs_px": 0,
+    "psnr_db": Infinity
+   }
+  },
+  "vae_channels_last": {
+   "warmup_s": 2.6810262929999986,
+   "warmup_ms": [
+    809.2764282226562,
+    926.44775390625,
+    924.9764404296875
+   ],
+   "chunk_ms_steady": {
+    "n": 7,
+    "p50": 925.5172729492188,
+    "p95": 926.1693359375,
+    "p99": 926.17888671875,
+    "max": 926.1812744140625,
+    "min": 925.1406860351562,
+    "mean": 925.64208984375
+   },
+   "chunk_ms_all": [
+    806.3876953125,
+    925.38671875,
+    925.4845581054688,
+    925.6426391601562,
+    925.5172729492188,
+    925.1406860351562,
+    926.1812744140625,
+    926.1414794921875
+   ],
+   "peak_memory_gib": 10.824094772338867,
+   "vs_eager": {
+    "max_abs_px": 3,
+    "psnr_db": 57.02757284180281
+   }
+  },
+  "vae_bf16": {
+   "warmup_s": 2.676782096,
+   "warmup_ms": [
+    805.3524780273438,
+    925.8790283203125,
+    925.912109375
+   ],
+   "chunk_ms_steady": {
+    "n": 7,
+    "p50": 926.3356323242188,
+    "p95": 926.8025573730469,
+    "p99": 926.9284313964844,
+    "max": 926.9598999023438,
+    "min": 926.0314331054688,
+    "mean": 926.3785400390625
+   },
+   "chunk_ms_all": [
+    806.7257080078125,
+    926.4354248046875,
+    926.3727416992188,
+    926.0314331054688,
+    926.2896118164062,
+    926.2250366210938,
+    926.3356323242188,
+    926.9598999023438
+   ],
+   "peak_memory_gib": 10.58351469039917,
+   "vs_eager": {
+    "max_abs_px": 3,
+    "psnr_db": 56.171609192516414
+   }
+  },
+  "vae_fuse_norm_silu": {
+   "warmup_s": 15.331927126000004,
+   "warmup_ms": [
+    13536.279296875,
+    894.217041015625,
+    894.4133911132812
+   ],
+   "chunk_ms_steady": {
+    "n": 7,
+    "p50": 895.17236328125,
+    "p95": 895.8185241699218,
+    "p99": 895.9399743652343,
+    "max": 895.9703369140625,
+    "min": 894.6185302734375,
+    "mean": 895.2220197405134
+   },
+   "chunk_ms_all": [
+    769.1820068359375,
+    894.9667358398438,
+    894.9795532226562,
+    894.6185302734375,
+    895.38232421875,
+    895.9703369140625,
+    895.17236328125,
+    895.4642944335938
+   ],
+   "peak_memory_gib": 10.58351469039917,
+   "vs_eager": {
+    "max_abs_px": 3,
+    "psnr_db": 56.17056336483148
+   }
+  }
+ },
+ "profile_top_kernels": [
+  {
+   "name": "sm80_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+   "self_cuda_ms_per_chunk": 116.57425649999988,
+   "calls_per_chunk": 16.0
+  },
+  {
+   "name": "Memcpy DtoD (Device -> Device)",
+   "self_cuda_ms_per_chunk": 84.98273599999975,
+   "calls_per_chunk": 97.0
+  },
+  {
+   "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::opera",
+   "self_cuda_ms_per_chunk": 82.41548750000022,
+   "calls_per_chunk": 42.0
+  },
+  {
+   "name": "sm80_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+   "self_cuda_ms_per_chunk": 79.69326500000022,
+   "calls_per_chunk": 6.0
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul> >(in",
+   "self_cuda_ms_per_chunk": 71.83603299999982,
+   "calls_per_chunk": 42.0
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<ch",
+   "self_cuda_ms_per_chunk": 59.9993205000003,
+   "calls_per_chunk": 13.0
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{la",
+   "self_cuda_ms_per_chunk": 59.948714499999625,
+   "calls_per_chunk": 12.0
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<float>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<floa",
+   "self_cuda_ms_per_chunk": 59.7465689999999,
+   "calls_per_chunk": 13.0
+  },
+  {
+   "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<f",
+   "self_cuda_ms_per_chunk": 58.24897449999943,
+   "calls_per_chunk": 13.0
+  },
+  {
+   "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<f",
+   "self_cuda_ms_per_chunk": 44.040745500000256,
+   "calls_per_chunk": 14.0
+  },
+  {
+   "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16> >(at::TensorIteratorBase&, at::native:",
+   "self_cuda_ms_per_chunk": 38.83981900000016,
+   "calls_per_chunk": 41.0
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*",
+   "self_cuda_ms_per_chunk": 34.62182999999986,
+   "calls_per_chunk": 36.0
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::BFl",
+   "self_cuda_ms_per_chunk": 19.912104500000225,
+   "calls_per_chunk": 13.0
+  },
+  {
+   "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::NormTwoOps<c10::BFloat16, float, float>, unsigned int, float, 4, 4> >(at:",
+   "self_cuda_ms_per_chunk": 14.140838000000018,
+   "calls_per_chunk": 13.0
+  },
+  {
+   "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::opera",
+   "self_cuda_ms_per_chunk": 11.301572500000045,
+   "calls_per_chunk": 10.0
+  },
+  {
+   "name": "sm86_xmma_fprop_implicit_gemm_indexed_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+   "self_cuda_ms_per_chunk": 10.637233000000018,
+   "calls_per_chunk": 10.0
+  },
+  {
+   "name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_bf16_s16816fprop_optimized_bf16_128x128_32x3_nhwc_align8>(cutlass_tensorop_bf16_s16816fprop_optimized_bf16_128x1",
+   "self_cuda_ms_per_chunk": 9.831066000000051,
+   "calls_per_chunk": 2.0
+  },
+  {
+   "name": "void at::native::(anonymous namespace)::upsample_nearest2d_nhwc_out_frame<float, &at::native::nearest_neighbor_exact_compute_source_index>(float const*, float*,",
+   "self_cuda_ms_per_chunk": 9.160838500000013,
+   "calls_per_chunk": 1.0
+  },
+  {
+   "name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize256x32x32_stage5_warpsize4x1x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+   "self_cuda_ms_per_chunk": 5.822371500000008,
+   "calls_per_chunk": 1.0
+  },
+  {
+   "name": "void at::native::(anonymous namespace)::upsample_nearest2d_out_frame<float, &at::native::nearest_neighbor_exact_compute_source_index>(float const*, float*, unsi",
+   "self_cuda_ms_per_chunk": 4.4003459999999635,
+   "calls_per_chunk": 2.0
+  },
+  {
+   "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__nv_bfloat16, __nv_bfloat16, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2n",
+   "self_cuda_ms_per_chunk": 4.226345499999947,
+   "calls_per_chunk": 4.0
+  },
+  {
+   "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::opera",
+   "self_cuda_ms_per_chunk": 3.658518500000011,
+   "calls_per_chunk": 4.0
+  },
+  {
+   "name": "triton_per_fused_div_linalg_vector_norm_mul_silu_0",
+   "self_cuda_ms_per_chunk": 2.944737999999979,
+   "calls_per_chunk": 15.0
+  },
+  {
+   "name": "triton_poi_fused_div_mul_silu_1",
+   "self_cuda_ms_per_chunk": 2.423534499999989,
+   "calls_per_chunk": 2.0
+  },
+  {
+   "name": "void cudnn::engines_precompiled::nhwcToNchwKernel<__nv_bfloat16, __nv_bfloat16, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2n",
+   "self_cuda_ms_per_chunk": 1.869978999999983,
+   "calls_per_chunk": 2.0
+  },
+  {
+   "name": "fmha_cutlassF_bf16_aligned_32x128_gmem_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 32, 128, 65536, true, true>:",
+   "self_cuda_ms_per_chunk": 1.6001374999999534,
+   "calls_per_chunk": 1.0
+  },
+  {
+   "name": "triton_red_fused_linalg_vector_norm_0",
+   "self_cuda_ms_per_chunk": 1.026949999999968,
+   "calls_per_chunk": 2.0
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::",
+   "self_cuda_ms_per_chunk": 0.2975374999999153,
+   "calls_per_chunk": 14.0
+  },
+  {
+   "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn",
+   "self_cuda_ms_per_chunk": 0.2649615000000449,
+   "calls_per_chunk": 1.0
+  },
+  {
+   "name": "sm80_xmma_fprop_implicit_gemm_indexed_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x32x64_stage5_warpsize2x2x1_g1_tensor16x8x16_execute_kernel__5x_cudnn",
+   "self_cuda_ms_per_chunk": 0.23795350000001736,
+   "calls_per_chunk": 1.0
+  }
+ ]
+}

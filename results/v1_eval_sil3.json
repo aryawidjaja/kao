@@ -1,0 +1,40 @@
+{
+ "variant": "sil3",
+ "fdb_commit": "35c6a95dfb0070341b148498d590b589e0f0ce55",
+ "tasks": {
+  "synthetic_pause_handling": {
+   "TOR": 0.41605839416058393,
+   "log_tail": "---------------------------------------------------\n[Result]\nAverage take turn:  0.41605839416058393\n---------------------------------------------------\n",
+   "samples": 137
+  },
+  "icc_backchannel": {
+   "values": {
+    "jsd": 0.7519,
+    "freq": 0.1078,
+    "tor_bc": 0.3636
+   },
+   "log_tail": "9999999947\ncurr_text is ['Yeah.']\nduration is 0.40000000000000213\ncurr_text is ['Yeah.']\nduration is 0.3999999999999986\ncurr_text is ['Yeah.']\nduration is 0.5\ncurr_text is ['Yeah.']\nduration is 0.3999999999999986\ncurr_text is ['Yeah.']\nduration is 0.5\ncurr_text is ['Yeah.']\nbackchannel prediction is [[7.4, 7.8], [22.4, 22.8], [25.6, 26.0], [38.1, 38.6], [39.1, 39.5], [42.9, 43.4]]\nJSD: 0.7304448820826236\nduration is 0.7000000000000002\ncurr_text is ['Okay,']\nduration is 0.5999999999999996\ncurr_text is ['yeah,']\nduration is 0.40000000000000036\ncurr_text is ['yeah,']\nduration is 0.3000000000000007\ncurr_text is ['okay.']\nbackchannel prediction is [[6.7, 7.4], [9.3, 9.9], [10.2, 10.6], [21.8, 22.1]]\nJSD: 0.7017058342031405\nduration is 0.5999999999999996\ncurr_text is [\"What's\"]\nduration is 2.3999999999999986\ncurr_text is ['You', 'mean', 'you', 'went', 'to', 'a', 'public', 'school', 'in', 'Melbourne?']\nduration is 0.3999999999999986\ncurr_text is ['Yeah.']\nbackchannel prediction is [[11.4, 12.0], [37.7, 40.1], [53.4, 53.8]]\nJSD: 0.7579965776995784\nduration is 0.9000000000000021\ncurr_text is [\"that's\", 'interesting.']\nduration is 0.40000000000000213\ncurr_text is ['Yeah.']\nbackchannel prediction is [[19.4, 20.3], [24.4, 24.8]]\nJSD: 0.7798749479043656\n---------------------------------------------------\n[Result]\nJSD - Mean: 0.7519 \u00b1 0.0676\nTOR - Mean: 0.3636 \u00b1 0.4810\nFrequency - Mean: 0.1078 \u00b1 0.0594\n\n[Raw Counts]\nNumber of samples: 55\n---------------------------------------------------\n",
+   "samples": 55
+  },
+  "synthetic_user_interruption": {
+   "TOR": 0.885,
+   "latency_s": 1.2461016949152544,
+   "rating": "not computed (GPT-4 judge, paid API)",
+   "log_tail": "e the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\nProcessing /work/v1/out/sil3/synthetic_user_interruption/93 ...\nAnalysis: not rated (no API budget).\nI would rate the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\nProcessing /work/v1/out/sil3/synthetic_user_interruption/94 ...\nProcessing /work/v1/out/sil3/synthetic_user_interruption/95 ...\nAnalysis: not rated (no API budget).\nI would rate the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\nProcessing /work/v1/out/sil3/synthetic_user_interruption/96 ...\nAnalysis: not rated (no API budget).\nI would rate the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\nProcessing /work/v1/out/sil3/synthetic_user_interruption/97 ...\nAnalysis: not rated (no API budget).\nI would rate the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\nProcessing /work/v1/out/sil3/synthetic_user_interruption/98 ...\nAnalysis: not rated (no API budget).\nI would rate the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\nProcessing /work/v1/out/sil3/synthetic_user_interruption/99 ...\nAnalysis: not rated (no API budget).\nI would rate the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\n---------------------------------------------------\n[Result]\nAverage rating:  0.0\nAverage take turn:  0.885\nAverage latency:  1.2461016949152544\n---------------------------------------------------\n",
+   "samples": 200
+  }
+ },
+ "metadata": {
+  "date_wib": "2026-12-05T22:44:11+07:00",
+  "machine": "Modal L4",
+  "gpu": "NVIDIA L4",
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/v1_eval.py --root /work/v1/out/sil3 --variant sil3",
+  "packages": {
+   "nemo_toolkit": "2.3.1",
+   "silero-vad": "5.1.2",
+   "torch": "2.6.0"
+  },
+  "asr_model": "nvidia/parakeet-tdt-0.6b-v2 (FDB asr.py)"
+ }
+}

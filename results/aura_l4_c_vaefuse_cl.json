@@ -1,0 +1,893 @@
+{
+ "tag": "l4_c_vaefuse_cl",
+ "metadata": {
+  "machine": "Modal L4",
+  "gpu": "NVIDIA L4",
+  "nvidia_smi": "NVIDIA L4, 620.70.06, 72.00 W, 23034 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/aura_bench.py --image media/ref_sample_1.png --audio media/clip1.wav --t5 preencode --chunks 12 --warmup-chunks 5 --compile --patches bf16_linear,vae_fuse_norm_silu,vae_channels_last --tag l4_c_vaefuse_cl",
+  "python": "3.12.16",
+  "date_wib": "2026-11-27T23:07:12+07:00",
+  "seed": 42
+ },
+ "config": {
+  "image": "media/ref_sample_1.png",
+  "audio": "media/clip1.wav",
+  "chunks": 12,
+  "warmup_chunks": 5,
+  "compile": true,
+  "t5": "preencode",
+  "seed": 42,
+  "tag": "l4_c_vaefuse_cl",
+  "save_video": 0.0,
+  "patches": "bf16_linear,vae_fuse_norm_silu,vae_channels_last"
+ },
+ "status": "ok",
+ "load_s": 98.302824088,
+ "memory_after_load_gib": 6.74582576751709,
+ "prompt_embedding": {
+  "shape": [
+   17,
+   4096
+  ],
+  "dtype": "torch.bfloat16",
+  "sha256": "2567f49f56eb9b8cbcd917cde158ed4f57bca6872a56c11d5d568ed68f6194c9"
+ },
+ "patches": {
+  "bf16_linear": {
+   "linears_bf16": 355
+  },
+  "vae_fuse_norm_silu": {
+   "vae_norm_fused_with_silu": 29,
+   "vae_norm_dtype_preserving": 0
+  },
+  "vae_channels_last": {
+   "vae_memory_format": "channels_last_3d"
+  }
+ },
+ "memory_after_patches_gib": 3.861551284790039,
+ "resolution": {
+  "width": 576,
+  "height": 576
+ },
+ "fps": 16,
+ "model_config": {
+  "steps": [
+   1000,
+   745,
+   498,
+   255
+  ],
+  "latent_frames_per_chunk": 4,
+  "video_frames_per_chunk": 16,
+  "kv_window": 2
+ },
+ "warmup": {
+  "chunks": 5,
+  "wall_s": 117.710604441,
+  "chunk_wall_ms": [
+   68810.375871,
+   33435.52019799998,
+   5152.255923000012,
+   5161.68503999998,
+   5148.97233100001
+  ]
+ },
+ "peak_memory_gib": {
+  "allocated": 14.239790439605713,
+  "reserved": 17.29296875
+ },
+ "chunks": [
+  {
+   "chunk": 0,
+   "request_s": 7.019999941348942e-07,
+   "ready_s": 4.217153681000013,
+   "wall_ms": 4217.1529790000195,
+   "frames": 13
+  },
+  {
+   "chunk": 1,
+   "request_s": 4.217172849999997,
+   "ready_s": 8.846174213000012,
+   "wall_ms": 4629.001363000015,
+   "frames": 16
+  },
+  {
+   "chunk": 2,
+   "request_s": 8.846193567,
+   "ready_s": 13.939093885999995,
+   "wall_ms": 5092.900318999995,
+   "frames": 16
+  },
+  {
+   "chunk": 3,
+   "request_s": 13.939112920000014,
+   "ready_s": 19.025333439000008,
+   "wall_ms": 5086.220518999994,
+   "frames": 16
+  },
+  {
+   "chunk": 4,
+   "request_s": 19.025351703000013,
+   "ready_s": 24.09276840000001,
+   "wall_ms": 5067.416696999999,
+   "frames": 16
+  },
+  {
+   "chunk": 5,
+   "request_s": 24.092789470000014,
+   "ready_s": 29.138044293999997,
+   "wall_ms": 5045.254823999983,
+   "frames": 16
+  },
+  {
+   "chunk": 6,
+   "request_s": 29.138062948000027,
+   "ready_s": 34.16490796800002,
+   "wall_ms": 5026.845019999996,
+   "frames": 16
+  },
+  {
+   "chunk": 7,
+   "request_s": 34.164930235999975,
+   "ready_s": 39.181506257000024,
+   "wall_ms": 5016.576021000048,
+   "frames": 16
+  },
+  {
+   "chunk": 8,
+   "request_s": 39.18152656500001,
+   "ready_s": 44.199421465,
+   "wall_ms": 5017.8948999999875,
+   "frames": 16
+  },
+  {
+   "chunk": 9,
+   "request_s": 44.19944156899999,
+   "ready_s": 49.204459025999995,
+   "wall_ms": 5005.017457000008,
+   "frames": 16
+  },
+  {
+   "chunk": 10,
+   "request_s": 49.20447825399998,
+   "ready_s": 54.216835084000024,
+   "wall_ms": 5012.356830000044,
+   "frames": 16
+  },
+  {
+   "chunk": 11,
+   "request_s": 54.21685563300002,
+   "ready_s": 59.22557900999999,
+   "wall_ms": 5008.7233769999675,
+   "frames": 16
+  }
+ ],
+ "stages_raw": [
+  {
+   "stage": "mimi_features",
+   "chunk": 0,
+   "step": 0,
+   "gpu_ms": 59.58649444580078
+  },
+  {
+   "stage": "ref_vae_encode",
+   "chunk": 0,
+   "step": 0,
+   "gpu_ms": 141.5679931640625
+  },
+  {
+   "stage": "t5_prompt",
+   "chunk": 0,
+   "step": 0,
+   "gpu_ms": 0.002047999994829297
+  },
+  {
+   "stage": "audio_tokens",
+   "chunk": 0,
+   "step": 0,
+   "gpu_ms": 1.2431360483169556
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 0,
+   "step": 0,
+   "gpu_ms": 626.135009765625
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 0,
+   "step": 1,
+   "gpu_ms": 641.0997924804688
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 0,
+   "step": 2,
+   "gpu_ms": 651.7811279296875
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 0,
+   "step": 3,
+   "gpu_ms": 625.2523803710938
+  },
+  {
+   "stage": "kv_advance",
+   "chunk": 0,
+   "step": 0,
+   "gpu_ms": 0.002047999994829297
+  },
+  {
+   "stage": "vae_decode",
+   "chunk": 0,
+   "step": 0,
+   "gpu_ms": 1418.4324951171875
+  },
+  {
+   "stage": "audio_tokens",
+   "chunk": 1,
+   "step": 0,
+   "gpu_ms": 2.999295949935913
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 1,
+   "step": 0,
+   "gpu_ms": 737.080322265625
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 1,
+   "step": 1,
+   "gpu_ms": 752.3461303710938
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 1,
+   "step": 2,
+   "gpu_ms": 757.0718994140625
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 1,
+   "step": 3,
+   "gpu_ms": 754.2650756835938
+  },
+  {
+   "stage": "kv_advance",
+   "chunk": 1,
+   "step": 0,
+   "gpu_ms": 0.0030720001086592674
+  },
+  {
+   "stage": "vae_decode",
+   "chunk": 1,
+   "step": 0,
+   "gpu_ms": 1594.7806396484375
+  },
+  {
+   "stage": "audio_tokens",
+   "chunk": 2,
+   "step": 0,
+   "gpu_ms": 2.6900479793548584
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 2,
+   "step": 0,
+   "gpu_ms": 855.235595703125
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 2,
+   "step": 1,
+   "gpu_ms": 868.1973876953125
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 2,
+   "step": 2,
+   "gpu_ms": 866.9255981445312
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 2,
+   "step": 3,
+   "gpu_ms": 866.008056640625
+  },
+  {
+   "stage": "kv_advance",
+   "chunk": 2,
+   "step": 0,
+   "gpu_ms": 8.546303749084473
+  },
+  {
+   "stage": "vae_decode",
+   "chunk": 2,
+   "step": 0,
+   "gpu_ms": 1593.100341796875
+  },
+  {
+   "stage": "audio_tokens",
+   "chunk": 3,
+   "step": 0,
+   "gpu_ms": 2.6961920261383057
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 3,
+   "step": 0,
+   "gpu_ms": 854.8966674804688
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 3,
+   "step": 1,
+   "gpu_ms": 866.1708984375
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 3,
+   "step": 2,
+   "gpu_ms": 866.5805053710938
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 3,
+   "step": 3,
+   "gpu_ms": 867.0075073242188
+  },
+  {
+   "stage": "kv_advance",
+   "chunk": 3,
+   "step": 0,
+   "gpu_ms": 8.653823852539062
+  },
+  {
+   "stage": "vae_decode",
+   "chunk": 3,
+   "step": 0,
+   "gpu_ms": 1593.385009765625
+  },
+  {
+   "stage": "audio_tokens",
+   "chunk": 4,
+   "step": 0,
+   "gpu_ms": 2.6501119136810303
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 4,
+   "step": 0,
+   "gpu_ms": 856.0025634765625
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 4,
+   "step": 1,
+   "gpu_ms": 860.8890991210938
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 4,
+   "step": 2,
+   "gpu_ms": 861.929443359375
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 4,
+   "step": 3,
+   "gpu_ms": 861.2464599609375
+  },
+  {
+   "stage": "kv_advance",
+   "chunk": 4,
+   "step": 0,
+   "gpu_ms": 8.637439727783203
+  },
+  {
+   "stage": "vae_decode",
+   "chunk": 4,
+   "step": 0,
+   "gpu_ms": 1583.58837890625
+  },
+  {
+   "stage": "audio_tokens",
+   "chunk": 5,
+   "step": 0,
+   "gpu_ms": 2.8078079223632812
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 5,
+   "step": 0,
+   "gpu_ms": 845.8106689453125
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 5,
+   "step": 1,
+   "gpu_ms": 860.0719604492188
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 5,
+   "step": 2,
+   "gpu_ms": 858.1488647460938
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 5,
+   "step": 3,
+   "gpu_ms": 857.8140258789062
+  },
+  {
+   "stage": "kv_advance",
+   "chunk": 5,
+   "step": 0,
+   "gpu_ms": 8.71116828918457
+  },
+  {
+   "stage": "vae_decode",
+   "chunk": 5,
+   "step": 0,
+   "gpu_ms": 1581.707275390625
+  },
+  {
+   "stage": "audio_tokens",
+   "chunk": 6,
+   "step": 0,
+   "gpu_ms": 2.6071040630340576
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 6,
+   "step": 0,
+   "gpu_ms": 842.302490234375
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 6,
+   "step": 1,
+   "gpu_ms": 856.3363647460938
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 6,
+   "step": 2,
+   "gpu_ms": 856.5473022460938
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 6,
+   "step": 3,
+   "gpu_ms": 857.143310546875
+  },
+  {
+   "stage": "kv_advance",
+   "chunk": 6,
+   "step": 0,
+   "gpu_ms": 8.646656036376953
+  },
+  {
+   "stage": "vae_decode",
+   "chunk": 6,
+   "step": 0,
+   "gpu_ms": 1573.3524169921875
+  },
+  {
+   "stage": "audio_tokens",
+   "chunk": 7,
+   "step": 0,
+   "gpu_ms": 2.716671943664551
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 7,
+   "step": 0,
+   "gpu_ms": 843.199462890625
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 7,
+   "step": 1,
+   "gpu_ms": 854.2382202148438
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 7,
+   "step": 2,
+   "gpu_ms": 852.4482421875
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 7,
+   "step": 3,
+   "gpu_ms": 852.4472045898438
+  },
+  {
+   "stage": "kv_advance",
+   "chunk": 7,
+   "step": 0,
+   "gpu_ms": 8.632320404052734
+  },
+  {
+   "stage": "vae_decode",
+   "chunk": 7,
+   "step": 0,
+   "gpu_ms": 1574.456298828125
+  },
+  {
+   "stage": "audio_tokens",
+   "chunk": 8,
+   "step": 0,
+   "gpu_ms": 2.6644480228424072
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 8,
+   "step": 0,
+   "gpu_ms": 844.579833984375
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 8,
+   "step": 1,
+   "gpu_ms": 854.9519653320312
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 8,
+   "step": 2,
+   "gpu_ms": 853.2008666992188
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 8,
+   "step": 3,
+   "gpu_ms": 852.47900390625
+  },
+  {
+   "stage": "kv_advance",
+   "chunk": 8,
+   "step": 0,
+   "gpu_ms": 8.523776054382324
+  },
+  {
+   "stage": "vae_decode",
+   "chunk": 8,
+   "step": 0,
+   "gpu_ms": 1570.7576904296875
+  },
+  {
+   "stage": "audio_tokens",
+   "chunk": 9,
+   "step": 0,
+   "gpu_ms": 2.7248640060424805
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 9,
+   "step": 0,
+   "gpu_ms": 841.3173828125
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 9,
+   "step": 1,
+   "gpu_ms": 853.1681518554688
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 9,
+   "step": 2,
+   "gpu_ms": 853.2736206054688
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 9,
+   "step": 3,
+   "gpu_ms": 850.4412231445312
+  },
+  {
+   "stage": "kv_advance",
+   "chunk": 9,
+   "step": 0,
+   "gpu_ms": 8.607744216918945
+  },
+  {
+   "stage": "vae_decode",
+   "chunk": 9,
+   "step": 0,
+   "gpu_ms": 1565.1195068359375
+  },
+  {
+   "stage": "audio_tokens",
+   "chunk": 10,
+   "step": 0,
+   "gpu_ms": 2.722815990447998
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 10,
+   "step": 0,
+   "gpu_ms": 838.6611328125
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 10,
+   "step": 1,
+   "gpu_ms": 853.69140625
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 10,
+   "step": 2,
+   "gpu_ms": 858.8493041992188
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 10,
+   "step": 3,
+   "gpu_ms": 853.7057495117188
+  },
+  {
+   "stage": "kv_advance",
+   "chunk": 10,
+   "step": 0,
+   "gpu_ms": 8.625151634216309
+  },
+  {
+   "stage": "vae_decode",
+   "chunk": 10,
+   "step": 0,
+   "gpu_ms": 1565.5003662109375
+  },
+  {
+   "stage": "audio_tokens",
+   "chunk": 11,
+   "step": 0,
+   "gpu_ms": 2.777087926864624
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 11,
+   "step": 0,
+   "gpu_ms": 842.7366333007812
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 11,
+   "step": 1,
+   "gpu_ms": 848.2857055664062
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 11,
+   "step": 2,
+   "gpu_ms": 852.2014770507812
+  },
+  {
+   "stage": "dit_step",
+   "chunk": 11,
+   "step": 3,
+   "gpu_ms": 853.1578979492188
+  },
+  {
+   "stage": "kv_advance",
+   "chunk": 11,
+   "step": 0,
+   "gpu_ms": 8.570879936218262
+  },
+  {
+   "stage": "vae_decode",
+   "chunk": 11,
+   "step": 0,
+   "gpu_ms": 1570.634765625
+  }
+ ],
+ "summary": {
+  "chunk_seconds_of_video": 1.0,
+  "time_to_first_chunk_s": 4.217153681000013,
+  "chunk_wall_ms_all": {
+   "n": 12,
+   "p50": 5017.235460500018,
+   "p95": 5089.226428999995,
+   "p99": 5092.165540999995,
+   "max": 5092.900318999995,
+   "min": 4217.1529790000195,
+   "mean": 4935.446692166671
+  },
+  "chunk_wall_ms_steady": {
+   "n": 9,
+   "p50": 5017.8948999999875,
+   "p95": 5078.698990199996,
+   "p99": 5084.716213239994,
+   "max": 5086.220518999994,
+   "min": 5005.017457000008,
+   "mean": 5031.811738333336
+  },
+  "chunk_interval_ms": {
+   "n": 11,
+   "p50": 5017.915207999977,
+   "p95": 5089.579612999998,
+   "p99": 5092.251660999986,
+   "max": 5092.919672999983,
+   "min": 4629.020531999999,
+   "mean": 5000.765938999998
+  },
+  "chunks_slower_than_realtime_steady": 9,
+  "realtime_factor_steady_p50": 5.0178948999999875,
+  "stage_gpu_ms_steady": {
+   "audio_tokens": {
+    "n": 9,
+    "p50": 2.716671943664551,
+    "p95": 2.7955199241638184,
+    "p99": 2.8053503227233887,
+    "max": 2.8078079223632812,
+    "min": 2.6071040630340576,
+    "mean": 2.7074559794531927
+   },
+   "dit_step": {
+    "n": 36,
+    "p50": 853.6985778808594,
+    "p95": 866.2733001708984,
+    "p99": 866.858056640625,
+    "max": 867.0075073242188,
+    "min": 838.6611328125,
+    "mean": 853.7759060329861
+   },
+   "kv_advance": {
+    "n": 9,
+    "p50": 8.632320404052734,
+    "p95": 8.688230514526367,
+    "p99": 8.70658073425293,
+    "max": 8.71116828918457,
+    "min": 8.523776054382324,
+    "mean": 8.623217794630262
+   },
+   "mimi_features": {
+    "n": 1,
+    "p50": 59.58649444580078,
+    "p95": 59.58649444580078,
+    "p99": 59.58649444580078,
+    "max": 59.58649444580078,
+    "min": 59.58649444580078,
+    "mean": 59.58649444580078
+   },
+   "ref_vae_encode": {
+    "n": 1,
+    "p50": 141.5679931640625,
+    "p95": 141.5679931640625,
+    "p99": 141.5679931640625,
+    "max": 141.5679931640625,
+    "min": 141.5679931640625,
+    "mean": 141.5679931640625
+   },
+   "t5_prompt": {
+    "n": 1,
+    "p50": 0.002047999994829297,
+    "p95": 0.002047999994829297,
+    "p99": 0.002047999994829297,
+    "max": 0.002047999994829297,
+    "min": 0.002047999994829297,
+    "mean": 0.002047999994829297
+   },
+   "vae_decode": {
+    "n": 9,
+    "p50": 1573.3524169921875,
+    "p95": 1589.466357421875,
+    "p99": 1592.601279296875,
+    "max": 1593.385009765625,
+    "min": 1565.1195068359375,
+    "mean": 1575.3890787760417
+   }
+  },
+  "dit_gpu_ms_per_chunk_steady": {
+   "n": 9,
+   "p50": 3405.211669921875,
+   "p95": 3448.8203735351562,
+   "p99": 3453.4885375976564,
+   "max": 3454.6555786132812,
+   "min": 3396.3817138671875,
+   "mean": 3415.1036241319443
+  }
+ },
+ "schedule": {
+  "frames": 189,
+  "min_startup_buffer_s_for_zero_late": 44.19592532899998,
+  "late_frames_by_buffer": {
+   "0": 176,
+   "0.25": 176,
+   "0.5": 176,
+   "1": 176,
+   "2": 176,
+   "4": 160,
+   "8": 144,
+   "16": 114,
+   "32": 51,
+   "64": 0
+  }
+ },
+ "simulated_live": {
+  "note": "audio of chunk r complete at (r+1)*chunk_s; latency = chunk ready - its audio complete; chunk 0 wall includes Mimi/T5/ref encode of the whole file (offline audio path)",
+  "latency_s": [
+   4.217152979000019,
+   7.846154342000034,
+   11.939054661000029,
+   16.025275180000023,
+   20.09269187700002,
+   24.137946701000004,
+   28.164791721,
+   32.18136774200005,
+   36.199262642000036,
+   40.204280099000044,
+   44.21663692900009,
+   48.225360306000056
+  ],
+  "latency_s_stats": {
+   "n": 12,
+   "p50": 26.151369211000002,
+   "p95": 46.02056244865007,
+   "p99": 47.78440073453006,
+   "max": 48.225360306000056,
+   "min": 4.217152979000019,
+   "mean": 26.1208312649167
+  },
+  "latency_growth_s_per_chunk": 4.0225315100384655
+ },
+ "telemetry": {
+  "samples": 586,
+  "power_w": {
+   "min": 65.6,
+   "p50": 71.995,
+   "max": 77.66
+  },
+  "sm_clock_mhz": {
+   "min": 720.0,
+   "p50": 1200.0,
+   "max": 1905.0
+  },
+  "mem_clock_mhz": {
+   "min": 6251.0,
+   "p50": 6251.0,
+   "max": 6251.0
+  },
+  "temp_c": {
+   "min": 71.91,
+   "p50": 75.16,
+   "max": 81.31
+  },
+  "util_pct": {
+   "min": 68.0,
+   "p50": 100.0,
+   "max": 100.0
+  },
+  "mem_used_mib": {
+   "min": 17955.0,
+   "p50": 17955.0,
+   "max": 17955.0
+  }
+ },
+ "telemetry_samples_total": 2729
+}

@@ -1,0 +1,52 @@
+{
+ "tag": "l4_eager_asreleased",
+ "metadata": {
+  "machine": "Modal L4",
+  "gpu": "NVIDIA L4",
+  "nvidia_smi": "NVIDIA L4, 620.70.06, 72.00 W, 23034 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/aura_bench.py --image media/ref_sample_1.png --audio media/clip1.wav --chunks 20 --warmup-chunks 4 --tag l4_eager_asreleased",
+  "python": "3.12.16",
+  "date_wib": "2026-11-27T20:36:13+07:00",
+  "seed": 42
+ },
+ "config": {
+  "image": "media/ref_sample_1.png",
+  "audio": "media/clip1.wav",
+  "chunks": 20,
+  "warmup_chunks": 4,
+  "compile": false,
+  "t5": "gpu",
+  "seed": 42,
+  "tag": "l4_eager_asreleased",
+  "save_video": 0.0,
+  "patches": ""
+ },
+ "status": "oom",
+ "error": "CUDA out of memory. Tried to allocate 1.96 GiB. GPU 0 has a total capacity of 22.08 GiB of which 713.56 MiB is free. Process 1 has 21.38 GiB memory in use. Of the allocated memory 21.16 GiB is allocated by PyTorch, and 1.05 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+ "memory_at_oom_gib": {
+  "allocated": 21.163040161132812,
+  "reserved": 21.1640625,
+  "peak_allocated": 21.163040161132812
+ },
+ "telemetry_samples_total": 3
+}

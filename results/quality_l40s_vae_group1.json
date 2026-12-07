@@ -1,0 +1,245 @@
+{
+ "tag": "l40s_vae_group1",
+ "metadata": {
+  "machine": "Modal L40S",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/quality_pair.py --image media/ref_sample_1.png --audio media/clip1.wav --chunks 8 --patches vae_group1 --tag l40s_vae_group1",
+  "python": "3.12.16",
+  "date_wib": "2026-11-27T22:30:20+07:00",
+  "seed": 42
+ },
+ "config": {
+  "image": "media/ref_sample_1.png",
+  "audio": "media/clip1.wav",
+  "chunks": 8,
+  "seed": 42,
+  "patches": "vae_group1",
+  "compile": false,
+  "tag": "l40s_vae_group1"
+ },
+ "patches": {
+  "vae_group1": {
+   "vae_decode_group": 1
+  }
+ },
+ "resolution": {
+  "width": 576,
+  "height": 576
+ },
+ "determinism_rerun_vs_ref": {
+  "per_chunk": [
+   {
+    "chunk": 0,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.0000046491622925,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 1,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.000001311302185,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 2,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.000002145767212,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 3,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.000003457069397,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 4,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.000002384185791,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 5,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.0000014305114746,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 6,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.0000048875808716,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   },
+   {
+    "chunk": 7,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.0000029802322388,
+    "psnr_db": Infinity,
+    "max_abs_px": 0
+   }
+  ],
+  "latent_rel_l1_mean": 0.0,
+  "latent_cos_min": 1.000001311302185,
+  "psnr_db_min": Infinity,
+  "psnr_db_mean_finite": Infinity,
+  "identical_chunks": 8
+ },
+ "seed_floor_vs_ref": {
+  "per_chunk": [
+   {
+    "chunk": 0,
+    "latent_rel_l1": 0.3125269114971161,
+    "latent_cos": 0.9088804721832275,
+    "psnr_db": 21.973583119880672,
+    "max_abs_px": 223
+   },
+   {
+    "chunk": 1,
+    "latent_rel_l1": 0.45785409212112427,
+    "latent_cos": 0.8387118577957153,
+    "psnr_db": 19.49319372094907,
+    "max_abs_px": 235
+   },
+   {
+    "chunk": 2,
+    "latent_rel_l1": 0.5026661157608032,
+    "latent_cos": 0.8144574165344238,
+    "psnr_db": 18.72333245234126,
+    "max_abs_px": 229
+   },
+   {
+    "chunk": 3,
+    "latent_rel_l1": 0.4207157492637634,
+    "latent_cos": 0.8720776438713074,
+    "psnr_db": 20.571843464295192,
+    "max_abs_px": 239
+   },
+   {
+    "chunk": 4,
+    "latent_rel_l1": 0.45014533400535583,
+    "latent_cos": 0.8518527746200562,
+    "psnr_db": 19.773013377537442,
+    "max_abs_px": 242
+   },
+   {
+    "chunk": 5,
+    "latent_rel_l1": 0.47050681710243225,
+    "latent_cos": 0.8427862524986267,
+    "psnr_db": 19.487979829957258,
+    "max_abs_px": 240
+   },
+   {
+    "chunk": 6,
+    "latent_rel_l1": 0.4686564803123474,
+    "latent_cos": 0.84528648853302,
+    "psnr_db": 19.377011624445927,
+    "max_abs_px": 232
+   },
+   {
+    "chunk": 7,
+    "latent_rel_l1": 0.4603287875652313,
+    "latent_cos": 0.8494081497192383,
+    "psnr_db": 19.42799006307066,
+    "max_abs_px": 224
+   }
+  ],
+  "latent_rel_l1_mean": 0.44292503595352173,
+  "latent_cos_min": 0.8144574165344238,
+  "psnr_db_min": 18.72333245234126,
+  "psnr_db_mean_finite": 19.853493456559683,
+  "identical_chunks": 0
+ },
+ "variant_vs_ref": {
+  "per_chunk": [
+   {
+    "chunk": 0,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.0000046491622925,
+    "psnr_db": 62.0235352926969,
+    "max_abs_px": 13
+   },
+   {
+    "chunk": 1,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.000001311302185,
+    "psnr_db": 60.39586350531473,
+    "max_abs_px": 8
+   },
+   {
+    "chunk": 2,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.000002145767212,
+    "psnr_db": 60.160695130233094,
+    "max_abs_px": 10
+   },
+   {
+    "chunk": 3,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.000003457069397,
+    "psnr_db": 60.24707379589299,
+    "max_abs_px": 7
+   },
+   {
+    "chunk": 4,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.000002384185791,
+    "psnr_db": 60.38689570364464,
+    "max_abs_px": 11
+   },
+   {
+    "chunk": 5,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.0000014305114746,
+    "psnr_db": 60.45669586626349,
+    "max_abs_px": 5
+   },
+   {
+    "chunk": 6,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.0000048875808716,
+    "psnr_db": 60.50862615681854,
+    "max_abs_px": 6
+   },
+   {
+    "chunk": 7,
+    "latent_rel_l1": 0.0,
+    "latent_cos": 1.0000029802322388,
+    "psnr_db": 60.40349186351763,
+    "max_abs_px": 10
+   }
+  ],
+  "latent_rel_l1_mean": 0.0,
+  "latent_cos_min": 1.000001311302185,
+  "psnr_db_min": 60.160695130233094,
+  "psnr_db_mean_finite": 60.57285966429775,
+  "identical_chunks": 0
+ }
+}

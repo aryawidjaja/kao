@@ -1,0 +1,174 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>kao net probe</title>
+<pre id="log">starting</pre>
+<script>
+// Transport probe page (bench/net_probe.py). ?mode=ws1|ws2|rtc&kbps=N&secs=S. Records arrival - t_send for every
+// voice packet (ms, sender clock offset included; the analysis subtracts the minimum), video chunk arrivals, ping RTTs,
+// and for WebRTC the browser's getStats once a second. window.probe.result() returns everything when done.
+const q = new URLSearchParams(location.search);
+const mode = q.get("mode") || "ws1", kbps = +(q.get("kbps") || 0), secs = +(q.get("secs") || 60);
+const R = { mode, kbps, secs, voice: [], voice_seq: [], chunks: [], rtt: [], stats: [], error: null, started: null, ended: null };
+const now = () => performance.timeOrigin + performance.now();
+const log = (s) => (document.getElementById("log").textContent = s);
+let done = false;
+window.probe = { done: () => done, result: () => JSON.stringify(R) };
+
+function onVoice(buf) {
+  const v = new DataView(buf);
+  R.voice_seq.push(v.getUint32(1, true));
+  R.voice.push(+(now() - v.getFloat64(5, true) * 1000).toFixed(2));
+}
+
+function wsUrl(role) {
+  return `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws?role=${role}&kbps=${kbps}`;
+}
+
+function openWs(role) {
+  const ws = new WebSocket(wsUrl(role));
+  ws.binaryType = "arraybuffer";
+  ws.onmessage = (e) => {
+    if (typeof e.data === "string") { const d = JSON.parse(e.data); if (d.type === "stats") R.server = d; return; }
+    const k = new Uint8Array(e.data)[0];
+    if (k === 1) onVoice(e.data);
+    else if (k === 3) {
+      const v = new DataView(e.data), c = v.getUint32(1, true), f = v.getUint8(5);
+      if (f === 7) {
+        R.chunks.push([c, +(now() - v.getFloat64(6, true) * 1000).toFixed(2), e.data.byteLength]);
+        ws.send(JSON.stringify({ type: "ack", chunk: c }));
+      }
+    } else if (k === 5) R.rtt.push(+(now() - new DataView(e.data).getFloat64(1, true)).toFixed(2));
+  };
+  return ws;
+}
+
+async function runWs() {
+  const socks = mode === "ws2" ? [openWs("voice"), openWs("video")] : [openWs("all")];
+  await Promise.all(socks.map((s) => new Promise((ok, bad) => { s.onopen = ok; s.onerror = () => bad("ws error"); })));
+  R.started = now();
+  const ping = setInterval(() => {
+    const b = new ArrayBuffer(9), v = new DataView(b); v.setUint8(0, 5); v.setFloat64(1, now(), true); socks[0].send(b);
+  }, 1000);
+  await new Promise((ok) => setTimeout(ok, secs * 1000));
+  clearInterval(ping);
+  socks[socks.length - 1].send(JSON.stringify({ type: "stats" }));
+  await new Promise((ok) => setTimeout(ok, 1500));
+  socks.forEach((s) => s.close());
+}
+
+async function runRtc() {
+  const pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+  const dc = pc.createDataChannel("voice", { negotiated: true, id: 0, ordered: false, maxRetransmits: 0 });
+  dc.binaryType = "arraybuffer";
+  dc.onmessage = (e) => onVoice(e.data);
+  pc.addTransceiver("audio", { direction: "recvonly" });
+  pc.addTransceiver("video", { direction: "recvonly" });
+  const vid = document.createElement("video"); vid.muted = true; vid.autoplay = true; vid.playsInline = true;
+  document.body.appendChild(vid);
+  const aud = new Audio(); aud.autoplay = true;
+  pc.ontrack = (e) => { if (e.track.kind === "video") vid.srcObject = new MediaStream([e.track]); else aud.srcObject = new MediaStream([e.track]); };
+  R.t_offer0 = now();
+  await pc.setLocalDescription(await pc.createOffer());
+  await new Promise((ok) => { if (pc.iceGatheringState === "complete") ok(); pc.onicegatheringstatechange = () => pc.iceGatheringState === "complete" && ok(); setTimeout(ok, 10000); });
+  R.offer_candidates = pc.localDescription.sdp.split("\r\n").filter((l) => l.startsWith("a=candidate")).map((l) => l.split(" ").slice(2, 8).join(" "));
+  R.gather_ms = +(now() - R.t_offer0).toFixed(0);
+  const r = await fetch("/offer", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(pc.localDescription) });
+  await pc.setRemoteDescription(await r.json());
+  await new Promise((ok, bad) => {
+    pc.onconnectionstatechange = () => { if (pc.connectionState === "connected") ok(); if (pc.connectionState === "failed") bad("ice failed"); };
+    setTimeout(() => bad("ice timeout 20 s"), 20000);
+  }).catch(async (e) => {  // record why ICE failed: every candidate and pair the browser saw
+    const st = await pc.getStats(); R.ice = [];
+    st.forEach((x) => {
+      if (x.type === "local-candidate" || x.type === "remote-candidate")
+        R.ice.push({ t: x.type, id: x.id, typ: x.candidateType, proto: x.protocol, addr: x.address, port: x.port });
+      if (x.type === "candidate-pair")
+        R.ice.push({ t: "pair", l: x.localCandidateId, r: x.remoteCandidateId, state: x.state, req: x.requestsSent, resp: x.responsesReceived, reqIn: x.requestsReceived });
+    });
+    R.sdp_answer = pc.remoteDescription && pc.remoteDescription.sdp;
+    throw e;
+  });
+  R.started = now();
+  const tick = setInterval(async () => {
+    const s = await pc.getStats(), row = { t: +(now() - R.started).toFixed(0) };
+    s.forEach((x) => {
+      if (x.type === "candidate-pair" && x.nominated && x.state === "succeeded") {
+        row.rtt_ms = x.currentRoundTripTime * 1000; row.local = x.localCandidateId; row.remote = x.remoteCandidateId;
+      }
+      if (x.type === "inbound-rtp") {
+        const p = x.kind;
+        for (const k of ["packetsReceived", "packetsLost", "bytesReceived", "jitter", "jitterBufferDelay", "jitterBufferEmittedCount",
+          "concealedSamples", "totalSamplesReceived", "concealmentEvents", "framesDecoded", "framesDropped", "freezeCount",
+          "totalFreezesDuration", "pauseCount", "totalPausesDuration", "frameWidth", "frameHeight", "framesPerSecond", "nackCount", "pliCount"])
+          if (x[k] !== undefined) row[`${p}_${k}`] = x[k];
+      }
+      if (x.type === "local-candidate" || x.type === "remote-candidate") row[x.id] = `${x.candidateType}/${x.protocol}`;
+    });
+    const cand = {}; s.forEach((x) => { if (x.type === "local-candidate" || x.type === "remote-candidate") cand[x.id] = `${x.candidateType}/${x.protocol}/${x.address && x.address.includes(":") ? "ipv6" : "ipv4"}`; });
+    if (row.local) { row.path = `${cand[row.local]} -> ${cand[row.remote]}`; delete row[row.local]; delete row[row.remote]; }
+    R.stats.push(row);
+    if (row.rtt_ms) R.rtt.push(+row.rtt_ms.toFixed(1));
+  }, 1000);
+  await new Promise((ok) => setTimeout(ok, secs * 1000));
+  clearInterval(tick);
+  pc.close();
+}
+
+async function loadScript(src) {
+  await new Promise((ok, bad) => { const e = document.createElement("script"); e.src = src; e.onload = ok; e.onerror = () => bad("load " + src); document.head.appendChild(e); });
+}
+
+async function runLk() {  // LiveKit Cloud: the bot in the container publishes; this page subscribes
+  await loadScript("https://cdn.jsdelivr.net/npm/livekit-client@2.24.1/dist/livekit-client.umd.min.js");
+  const LK = window.LivekitClient;
+  R.lk_client = LK.version;
+  const sess = await (await fetch(`/lk_session?secs=${secs}`, { method: "POST" })).json();
+  const room = new LK.Room({ adaptiveStream: false, dynacast: false });
+  const tracks = {};
+  room.on(LK.RoomEvent.TrackSubscribed, (track) => {
+    tracks[track.kind] = track;
+    const el = track.attach(); el.muted = true; document.body.appendChild(el);
+  });
+  room.on(LK.RoomEvent.DataReceived, (payload, participant, kind, topic) => {
+    if (topic === "voice") onVoice(payload.buffer.slice(payload.byteOffset, payload.byteOffset + payload.byteLength));
+  });
+  const tc = now();
+  await room.connect(sess.url, sess.token);
+  R.connect_ms = +(now() - tc).toFixed(0);
+  R.lk_server = room.serverInfo ? { region: room.serverInfo.region, node: room.serverInfo.nodeId, version: room.serverInfo.version } : null;
+  const t1 = now();
+  while (!(tracks.audio && tracks.video) && now() - t1 < 20000) await new Promise((ok) => setTimeout(ok, 200));
+  if (!(tracks.audio && tracks.video)) throw new Error("tracks not received in 20 s");
+  R.started = now();
+  const tick = setInterval(async () => {
+    const row = { t: +(now() - R.started).toFixed(0) };
+    for (const k of ["audio", "video"]) {
+      const rep = await tracks[k].getRTCStatsReport(); if (!rep) continue;
+      const cand = {};
+      rep.forEach((x) => { if (x.type === "local-candidate" || x.type === "remote-candidate") cand[x.id] = `${x.candidateType}/${x.protocol}${x.relayProtocol ? "/relay-" + x.relayProtocol : ""}/${x.address || ""}`; });
+      rep.forEach((x) => {
+        if (x.type === "candidate-pair" && x.state === "succeeded" && x.nominated) {
+          row.rtt_ms = x.currentRoundTripTime * 1000; row.path = `${cand[x.localCandidateId]} -> ${cand[x.remoteCandidateId]}`;
+        }
+        if (x.type === "inbound-rtp") {
+          for (const f of ["packetsReceived", "packetsLost", "bytesReceived", "jitter", "jitterBufferDelay", "jitterBufferEmittedCount",
+            "concealedSamples", "totalSamplesReceived", "concealmentEvents", "framesDecoded", "framesDropped", "freezeCount",
+            "totalFreezesDuration", "frameWidth", "frameHeight", "nackCount", "pliCount"])
+            if (x[f] !== undefined) row[`${k}_${f}`] = x[f];
+        }
+      });
+    }
+    R.stats.push(row);
+    if (row.rtt_ms) R.rtt.push(+row.rtt_ms.toFixed(1));
+  }, 1000);
+  await new Promise((ok) => setTimeout(ok, secs * 1000));
+  clearInterval(tick);
+  await room.disconnect();
+}
+
+(async () => {
+  try { log(`running ${mode}`); await (mode === "rtc" ? runRtc() : mode === "lk" ? runLk() : runWs()); }
+  catch (e) { R.error = String(e); }
+  R.ended = now(); done = true; log(`done ${mode}: ${R.voice.length} voice packets${R.error ? " error " + R.error : ""}`);
+})();
+</script>

@@ -1,0 +1,79 @@
+{
+ "moshi_frame_ms": {
+  "n": 381,
+  "p50": 20.53,
+  "p95": 44.25,
+  "p99": 44.32,
+  "max": 44.36
+ },
+ "moshi_late_frames": 0,
+ "moshi_frames": 381,
+ "face_frames": 469,
+ "face_late_frames": 6,
+ "delay_needed_s": {
+  "n": 469,
+  "p50": 0.755,
+  "p95": 1.036,
+  "p99": 1.571,
+  "max": 1.81
+ },
+ "final_delay_s": 2.16,
+ "delay_changes": 5,
+ "server_D_s": {
+  "n": 59,
+  "p50": 0.819,
+  "p95": 0.939,
+  "p99": 1.233,
+  "max": 1.233
+ },
+ "server_tokens_to_frames_s": {
+  "n": 59,
+  "p50": 0.306,
+  "p95": 0.346,
+  "p99": 0.428,
+  "max": 0.428
+ },
+ "server_jpeg_ms": {
+  "n": 59,
+  "p50": 20.6,
+  "p95": 21.8,
+  "p99": 23.1,
+  "max": 23.1
+ },
+ "audio_codec": "opus",
+ "video_codec": "h264",
+ "video_level": 0,
+ "face_decode_ms": {
+  "n": 469,
+  "p50": 4,
+  "p95": 8.5,
+  "p99": 79.3,
+  "max": 80.2
+ },
+ "face_decode_errors": 0,
+ "face_frames_undecodable": 0,
+ "transport": "ws",
+ "face_kbit_s": 360.254,
+ "rtt_ms": {
+  "n": 20,
+  "p50": 323.5,
+  "p95": 628.6,
+  "p99": 628.6,
+  "max": 628.6
+ },
+ "audio_underrun_samples": 0,
+ "voice_silence_inserted_s": 0.652,
+ "voice_silence_skipped_s": 1.038,
+ "state": "live",
+ "auto": true,
+ "delay_s": 2.1597083333333345,
+ "metadata": {
+  "date_wib": "2026-12-02T01:23:09+07:00",
+  "client": "headless Google Chrome on the Mac (remote control, no model), fake mic = media/clip4.wav",
+  "seconds_live": 30.2,
+  "server": "https://mutaqin--kao-app-serve-dev.us-east.modal.run",
+  "video_requested": "auto",
+  "transport": "ws",
+  "extra": ""
+ }
+}

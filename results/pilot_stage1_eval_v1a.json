@@ -1,0 +1,896 @@
+{
+ "what": "pilot1 generation eval",
+ "metadata": {
+  "machine": "Modal L40S",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 49140 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python train/pilot_eval.py --configs released_4,released_1,stage1_4,stage1_1,control_4 --tag v1a",
+  "python": "3.12.16",
+  "date_wib": "2026-12-04T21:50:31+07:00",
+  "seed": 42
+ },
+ "config": {
+  "images": "media/ref_sample_3.png,media/ref_sample_2.png",
+  "audios": "media/clip1.wav,media/clip4.wav",
+  "seconds": 6.0,
+  "seed": 42,
+  "configs": "released_4,released_1,stage1_4,stage1_1,control_4",
+  "out": "/work/pilot1/eval",
+  "timing": false,
+  "tag": "v1a"
+ },
+ "resolution": "576x576 (square portraits -> AURA bucket 1.00), 16 fps, 4 steps, eager, bf16 Linears",
+ "sharpness_note": "Laplacian variance of grey centre crop (proxy, bench/quality_set.py)",
+ "configs": {
+  "released_4": {
+   "checkpoint": "stage2_dmd/step-6500_ema_merged.safetensors",
+   "run": null,
+   "info": {
+    "patches": {
+     "bf16_linear": {
+      "linears_bf16": 355
+     }
+    }
+   },
+   "latent_frames_per_chunk": 4,
+   "kv_window": 2,
+   "chunk_seconds": 1.0,
+   "clips": [
+    {
+     "clip": "ref_sample_3_clip1",
+     "path": "/work/pilot1/eval/released_4__ref_sample_3_clip1.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 0.7987737059593201,
+     "boundary_jump": 1.1988704204559326,
+     "inside_jump": 1.500888705253601,
+     "seam_ratio_mouth": 0.7023040056228638,
+     "inside_jump_mouth": 2.5329208374023438,
+     "sharpness": 22.357637405395508,
+     "sharpness_first_s": 22.602237701416016,
+     "sharpness_last_s": 23.403797149658203,
+     "dit_ms_per_chunk": [
+      1184.5630187988281,
+      1476.2579650878906,
+      1782.0962524414062,
+      1785.1627197265625,
+      1787.8096008300781,
+      1788.0911254882812
+     ],
+     "dit_ms_total": 9803.980682373047
+    },
+    {
+     "clip": "ref_sample_3_clip4",
+     "path": "/work/pilot1/eval/released_4__ref_sample_3_clip4.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 0.8908559083938599,
+     "boundary_jump": 1.5521938800811768,
+     "inside_jump": 1.7423624992370605,
+     "seam_ratio_mouth": 0.6871108412742615,
+     "inside_jump_mouth": 2.883014678955078,
+     "sharpness": 21.299619674682617,
+     "sharpness_first_s": 23.330928802490234,
+     "sharpness_last_s": 19.671648025512695,
+     "dit_ms_per_chunk": [
+      1154.918212890625,
+      1483.475341796875,
+      1789.2699584960938,
+      1793.1520080566406,
+      1796.1661071777344,
+      1794.9429626464844
+     ],
+     "dit_ms_total": 9811.924591064453
+    },
+    {
+     "clip": "ref_sample_2_clip1",
+     "path": "/work/pilot1/eval/released_4__ref_sample_2_clip1.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 0.7870123982429504,
+     "boundary_jump": 0.7959064841270447,
+     "inside_jump": 1.011301040649414,
+     "seam_ratio_mouth": 0.6105526685714722,
+     "inside_jump_mouth": 1.7186570167541504,
+     "sharpness": 40.11232376098633,
+     "sharpness_first_s": 37.65538024902344,
+     "sharpness_last_s": 44.445220947265625,
+     "dit_ms_per_chunk": [
+      1159.9936218261719,
+      1489.0547485351562,
+      1795.1518859863281,
+      1799.7106018066406,
+      1802.7828674316406,
+      1803.2547607421875
+     ],
+     "dit_ms_total": 9849.948486328125
+    },
+    {
+     "clip": "ref_sample_2_clip4",
+     "path": "/work/pilot1/eval/released_4__ref_sample_2_clip4.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 0.7435475587844849,
+     "boundary_jump": 0.8437799215316772,
+     "inside_jump": 1.1348029375076294,
+     "seam_ratio_mouth": 0.5833841562271118,
+     "inside_jump_mouth": 2.1286609172821045,
+     "sharpness": 44.75774002075195,
+     "sharpness_first_s": 41.93273162841797,
+     "sharpness_last_s": 45.85616683959961,
+     "dit_ms_per_chunk": [
+      1163.8045959472656,
+      1495.0328369140625,
+      1801.6349182128906,
+      1806.2704772949219,
+      1809.7621154785156,
+      1808.5765686035156
+     ],
+     "dit_ms_total": 9885.081512451172
+    }
+   ],
+   "mean": {
+    "seam_ratio": 0.8050473928451538,
+    "seam_ratio_mouth": 0.6458379179239273,
+    "sharpness": 32.1318302154541,
+    "sharpness_first_s": 31.380319595336914,
+    "sharpness_last_s": 33.34420824050903,
+    "inside_jump": 1.3473387956619263,
+    "inside_jump_mouth": 2.315813362598419
+   },
+   "dit_ms_per_chunk_eager_steady": {
+    "n": 12,
+    "p50": 1797.9383544921875,
+    "p95": 1809.1100646972657,
+    "p99": 1809.6317053222656,
+    "max": 1809.7621154785156,
+    "min": 1785.1627197265625,
+    "mean": 1797.9734929402669
+   }
+  },
+  "released_1": {
+   "checkpoint": "stage2_dmd/step-6500_ema_merged.safetensors",
+   "run": null,
+   "info": {
+    "patches": {
+     "bf16_linear": {
+      "linears_bf16": 355
+     }
+    },
+    "chunk": {
+     "fpb1w4": {
+      "latent_frames_per_chunk": 1,
+      "kv_window": 4,
+      "video_frames_per_chunk": 4
+     }
+    }
+   },
+   "latent_frames_per_chunk": 1,
+   "kv_window": 4,
+   "chunk_seconds": 0.25,
+   "clips": [
+    {
+     "clip": "ref_sample_3_clip1",
+     "path": "/work/pilot1/eval/released_1__ref_sample_3_clip1.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 1.6717116832733154,
+     "boundary_jump": 4.046097278594971,
+     "inside_jump": 2.4203319549560547,
+     "seam_ratio_mouth": 1.652527928352356,
+     "inside_jump_mouth": 2.7381598949432373,
+     "sharpness": 17.333328247070312,
+     "sharpness_first_s": 22.44350814819336,
+     "sharpness_last_s": 10.06865406036377,
+     "dit_ms_per_chunk": [
+      351.302978515625,
+      375.80572509765625,
+      447.9623031616211,
+      521.2005767822266,
+      604.4191436767578,
+      597.3978424072266,
+      603.0615386962891,
+      603.4013671875,
+      598.6263732910156,
+      603.6747741699219,
+      597.3758087158203,
+      598.9893493652344,
+      598.2088012695312,
+      603.1895141601562,
+      601.1547546386719,
+      602.7646026611328,
+      604.5982055664062,
+      604.0392303466797,
+      603.9831695556641,
+      605.7758483886719,
+      602.089111328125,
+      602.6445770263672,
+      603.9021301269531,
+      603.6275177001953
+     ],
+     "dit_ms_total": 13739.19524383545
+    },
+    {
+     "clip": "ref_sample_3_clip4",
+     "path": "/work/pilot1/eval/released_1__ref_sample_3_clip4.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 1.7737975120544434,
+     "boundary_jump": 4.124729633331299,
+     "inside_jump": 2.325366735458374,
+     "seam_ratio_mouth": 1.814206838607788,
+     "inside_jump_mouth": 2.5370962619781494,
+     "sharpness": 18.677024841308594,
+     "sharpness_first_s": 22.29937744140625,
+     "sharpness_last_s": 12.622634887695312,
+     "dit_ms_per_chunk": [
+      333.335205078125,
+      387.23072052001953,
+      453.1745300292969,
+      526.4817352294922,
+      600.1213073730469,
+      598.8773498535156,
+      604.9034576416016,
+      603.5660705566406,
+      604.6967163085938,
+      604.2892456054688,
+      604.1456298828125,
+      602.0292358398438,
+      602.4871368408203,
+      604.36083984375,
+      599.68310546875,
+      604.9271240234375,
+      605.0036926269531,
+      604.8643035888672,
+      606.2008361816406,
+      600.9438934326172,
+      601.0164184570312,
+      605.6398468017578,
+      606.2470245361328,
+      604.1312103271484
+     ],
+     "dit_ms_total": 13768.356636047363
+    },
+    {
+     "clip": "ref_sample_2_clip1",
+     "path": "/work/pilot1/eval/released_1__ref_sample_2_clip1.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 1.6296247243881226,
+     "boundary_jump": 3.1329805850982666,
+     "inside_jump": 1.9225165843963623,
+     "seam_ratio_mouth": 1.6145020723342896,
+     "inside_jump_mouth": 2.184995412826538,
+     "sharpness": 42.216102600097656,
+     "sharpness_first_s": 50.405006408691406,
+     "sharpness_last_s": 0.4229779839515686,
+     "dit_ms_per_chunk": [
+      333.74427795410156,
+      386.45750427246094,
+      452.6859893798828,
+      525.0596771240234,
+      600.2944183349609,
+      599.52099609375,
+      605.8006896972656,
+      605.6060485839844,
+      606.831787109375,
+      605.6532745361328,
+      605.2126617431641,
+      603.1196136474609,
+      603.3643035888672,
+      605.5620880126953,
+      600.9896545410156,
+      606.2335815429688,
+      605.872314453125,
+      605.9706268310547,
+      607.7781524658203,
+      601.9183044433594,
+      602.2791442871094,
+      606.4803771972656,
+      605.8876190185547,
+      604.6832580566406
+     ],
+     "dit_ms_total": 13787.006362915039
+    },
+    {
+     "clip": "ref_sample_2_clip4",
+     "path": "/work/pilot1/eval/released_1__ref_sample_2_clip4.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 1.628183126449585,
+     "boundary_jump": 2.9890074729919434,
+     "inside_jump": 1.835793137550354,
+     "seam_ratio_mouth": 1.5434008836746216,
+     "inside_jump_mouth": 2.189514398574829,
+     "sharpness": 42.86488723754883,
+     "sharpness_first_s": 54.226497650146484,
+     "sharpness_last_s": 0.40738195180892944,
+     "dit_ms_per_chunk": [
+      336.82213592529297,
+      387.6525115966797,
+      454.2403869628906,
+      529.1856689453125,
+      602.7516326904297,
+      600.480712890625,
+      606.6032867431641,
+      605.1728668212891,
+      606.3455657958984,
+      605.7615814208984,
+      605.9960174560547,
+      603.1388549804688,
+      603.5212249755859,
+      606.13330078125,
+      601.3285064697266,
+      605.7529449462891,
+      605.8180389404297,
+      606.2635650634766,
+      607.5599975585938,
+      601.6595001220703,
+      602.2317962646484,
+      606.9875793457031,
+      606.2404937744141,
+      604.8096008300781
+     ],
+     "dit_ms_total": 13802.45777130127
+    }
+   ],
+   "mean": {
+    "seam_ratio": 1.6758292615413666,
+    "seam_ratio_mouth": 1.6561594307422638,
+    "sharpness": 30.272835731506348,
+    "sharpness_first_s": 37.343597412109375,
+    "sharpness_last_s": 5.880412220954895,
+    "inside_jump": 2.1260021030902863,
+    "inside_jump_mouth": 2.4124414920806885
+   },
+   "dit_ms_per_chunk_eager_steady": {
+    "n": 84,
+    "p50": 604.0111999511719,
+    "p95": 606.5848503112793,
+    "p99": 607.5970838928223,
+    "max": 607.7781524658203,
+    "min": 521.2005767822266,
+    "mean": 599.9595445905413
+   }
+  },
+  "stage1_4": {
+   "checkpoint": "stage1_ode/step-40000_merged.safetensors",
+   "run": null,
+   "info": {
+    "patches": {
+     "bf16_linear": {
+      "linears_bf16": 355
+     }
+    }
+   },
+   "latent_frames_per_chunk": 4,
+   "kv_window": 2,
+   "chunk_seconds": 1.0,
+   "clips": [
+    {
+     "clip": "ref_sample_3_clip1",
+     "path": "/work/pilot1/eval/stage1_4__ref_sample_3_clip1.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 0.7747617363929749,
+     "boundary_jump": 1.3568710088729858,
+     "inside_jump": 1.7513396739959717,
+     "seam_ratio_mouth": 0.7812728881835938,
+     "inside_jump_mouth": 2.4104981422424316,
+     "sharpness": 17.41584014892578,
+     "sharpness_first_s": 19.06424331665039,
+     "sharpness_last_s": 19.812700271606445,
+     "dit_ms_per_chunk": [
+      1178.7256774902344,
+      1517.4290161132812,
+      1824.2139587402344,
+      1820.3738708496094,
+      1812.8022766113281,
+      1822.5277404785156
+     ],
+     "dit_ms_total": 9976.072540283203
+    },
+    {
+     "clip": "ref_sample_3_clip4",
+     "path": "/work/pilot1/eval/stage1_4__ref_sample_3_clip4.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 0.693626344203949,
+     "boundary_jump": 1.4271016120910645,
+     "inside_jump": 2.05745005607605,
+     "seam_ratio_mouth": 0.6078904867172241,
+     "inside_jump_mouth": 3.175471544265747,
+     "sharpness": 16.08072280883789,
+     "sharpness_first_s": 20.884700775146484,
+     "sharpness_last_s": 15.733681678771973,
+     "dit_ms_per_chunk": [
+      1182.9083862304688,
+      1512.3780822753906,
+      1819.5937194824219,
+      1821.45654296875,
+      1813.7698974609375,
+      1819.8679809570312
+     ],
+     "dit_ms_total": 9969.974609375
+    },
+    {
+     "clip": "ref_sample_2_clip1",
+     "path": "/work/pilot1/eval/stage1_4__ref_sample_2_clip1.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 0.7370772957801819,
+     "boundary_jump": 0.7740851640701294,
+     "inside_jump": 1.0502089262008667,
+     "seam_ratio_mouth": 0.5841161012649536,
+     "inside_jump_mouth": 1.8864728212356567,
+     "sharpness": 35.686973571777344,
+     "sharpness_first_s": 35.44694519042969,
+     "sharpness_last_s": 38.640647888183594,
+     "dit_ms_per_chunk": [
+      1182.4160766601562,
+      1514.0342102050781,
+      1821.0343627929688,
+      1822.737548828125,
+      1816.61279296875,
+      1821.5677185058594
+     ],
+     "dit_ms_total": 9978.402709960938
+    },
+    {
+     "clip": "ref_sample_2_clip4",
+     "path": "/work/pilot1/eval/stage1_4__ref_sample_2_clip4.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 0.7454435229301453,
+     "boundary_jump": 0.8878315091133118,
+     "inside_jump": 1.1910110712051392,
+     "seam_ratio_mouth": 0.5897096991539001,
+     "inside_jump_mouth": 2.3313024044036865,
+     "sharpness": 38.047855377197266,
+     "sharpness_first_s": 39.34984588623047,
+     "sharpness_last_s": 39.32072830200195,
+     "dit_ms_per_chunk": [
+      1181.6327819824219,
+      1516.5756530761719,
+      1823.0210876464844,
+      1823.27197265625,
+      1816.6650695800781,
+      1826.1844177246094
+     ],
+     "dit_ms_total": 9987.350982666016
+    }
+   ],
+   "mean": {
+    "seam_ratio": 0.7377272248268127,
+    "seam_ratio_mouth": 0.6407472938299179,
+    "sharpness": 26.80784797668457,
+    "sharpness_first_s": 28.686433792114258,
+    "sharpness_last_s": 28.37693953514099,
+    "inside_jump": 1.5125024318695068,
+    "inside_jump_mouth": 2.4509362280368805
+   },
+   "dit_ms_per_chunk_eager_steady": {
+    "n": 12,
+    "p50": 1820.9152069091797,
+    "p95": 1824.5825729370117,
+    "p99": 1825.8640487670898,
+    "max": 1826.1844177246094,
+    "min": 1812.8022766113281,
+    "mean": 1819.819819132487
+   }
+  },
+  "stage1_1": {
+   "checkpoint": "stage1_ode/step-40000_merged.safetensors",
+   "run": null,
+   "info": {
+    "patches": {
+     "bf16_linear": {
+      "linears_bf16": 355
+     }
+    },
+    "chunk": {
+     "fpb1w4": {
+      "latent_frames_per_chunk": 1,
+      "kv_window": 4,
+      "video_frames_per_chunk": 4
+     }
+    }
+   },
+   "latent_frames_per_chunk": 1,
+   "kv_window": 4,
+   "chunk_seconds": 0.25,
+   "clips": [
+    {
+     "clip": "ref_sample_3_clip1",
+     "path": "/work/pilot1/eval/stage1_1__ref_sample_3_clip1.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 1.1409741640090942,
+     "boundary_jump": 6.958427906036377,
+     "inside_jump": 6.098672866821289,
+     "seam_ratio_mouth": 1.1553250551223755,
+     "inside_jump_mouth": 6.338141441345215,
+     "sharpness": 8.66405963897705,
+     "sharpness_first_s": 24.163671493530273,
+     "sharpness_last_s": 3.5403785705566406,
+     "dit_ms_per_chunk": [
+      337.2613754272461,
+      387.8723449707031,
+      442.8271942138672,
+      531.3110046386719,
+      605.9973297119141,
+      605.8313751220703,
+      601.6666259765625,
+      607.1278839111328,
+      605.3059539794922,
+      606.2845458984375,
+      606.1324157714844,
+      605.4023590087891,
+      606.2899627685547,
+      599.3175354003906,
+      607.12353515625,
+      607.3768920898438,
+      604.5405731201172,
+      599.2304992675781,
+      606.7744598388672,
+      606.5049591064453,
+      600.2195281982422,
+      606.8217010498047,
+      607.1991882324219,
+      606.7217254638672
+     ],
+     "dit_ms_total": 13801.140968322754
+    },
+    {
+     "clip": "ref_sample_3_clip4",
+     "path": "/work/pilot1/eval/stage1_1__ref_sample_3_clip4.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 1.5518602132797241,
+     "boundary_jump": 5.326873302459717,
+     "inside_jump": 3.432572841644287,
+     "seam_ratio_mouth": 1.8206533193588257,
+     "inside_jump_mouth": 3.2691965103149414,
+     "sharpness": 8.774246215820312,
+     "sharpness_first_s": 24.369770050048828,
+     "sharpness_last_s": 1.8350023031234741,
+     "dit_ms_per_chunk": [
+      333.8156433105469,
+      377.9429702758789,
+      442.540771484375,
+      528.0341796875,
+      605.3327484130859,
+      606.1323852539062,
+      607.2208251953125,
+      607.060791015625,
+      605.6963500976562,
+      608.0286712646484,
+      606.4609222412109,
+      604.2120971679688,
+      606.9741516113281,
+      606.9730682373047,
+      606.4869689941406,
+      606.8766021728516,
+      608.4496612548828,
+      606.6743927001953,
+      607.3529815673828,
+      606.9907989501953,
+      601.2597503662109,
+      603.7413177490234,
+      606.4824371337891,
+      607.5661926269531
+     ],
+     "dit_ms_total": 13808.306678771973
+    },
+    {
+     "clip": "ref_sample_2_clip1",
+     "path": "/work/pilot1/eval/stage1_1__ref_sample_2_clip1.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 1.5298594236373901,
+     "boundary_jump": 2.8070218563079834,
+     "inside_jump": 1.8348233699798584,
+     "seam_ratio_mouth": 1.4304368495941162,
+     "inside_jump_mouth": 2.1984968185424805,
+     "sharpness": 31.65852165222168,
+     "sharpness_first_s": 47.77562713623047,
+     "sharpness_last_s": 0.33784618973731995,
+     "dit_ms_per_chunk": [
+      337.1541061401367,
+      380.3194885253906,
+      442.6886291503906,
+      528.0029296875,
+      605.5064544677734,
+      606.5678405761719,
+      607.0839996337891,
+      606.7783355712891,
+      605.9068908691406,
+      608.4145965576172,
+      606.8964233398438,
+      605.4042816162109,
+      607.8400268554688,
+      607.5966033935547,
+      606.8326110839844,
+      608.3646087646484,
+      608.9552764892578,
+      606.9042205810547,
+      607.7811431884766,
+      607.1859130859375,
+      601.7857360839844,
+      604.8051147460938,
+      607.2484588623047,
+      607.5400238037109
+     ],
+     "dit_ms_total": 13823.56371307373
+    },
+    {
+     "clip": "ref_sample_2_clip4",
+     "path": "/work/pilot1/eval/stage1_1__ref_sample_2_clip4.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 1.4566720724105835,
+     "boundary_jump": 2.7279212474823,
+     "inside_jump": 1.8727078437805176,
+     "seam_ratio_mouth": 1.3335641622543335,
+     "inside_jump_mouth": 2.330570936203003,
+     "sharpness": 35.8265495300293,
+     "sharpness_first_s": 49.731239318847656,
+     "sharpness_last_s": 0.34830814599990845,
+     "dit_ms_per_chunk": [
+      336.5743713378906,
+      380.9257278442383,
+      443.8660125732422,
+      527.8706817626953,
+      605.5947875976562,
+      607.5035552978516,
+      607.7453155517578,
+      607.6488342285156,
+      606.5686645507812,
+      608.6166076660156,
+      607.2412872314453,
+      605.65625,
+      608.0850830078125,
+      607.6032562255859,
+      607.1073760986328,
+      608.0985260009766,
+      608.8049011230469,
+      607.0520782470703,
+      608.55322265625,
+      607.40185546875,
+      601.536865234375,
+      604.6186218261719,
+      606.5639038085938,
+      607.3257904052734
+     ],
+     "dit_ms_total": 13828.563575744629
+    }
+   ],
+   "mean": {
+    "seam_ratio": 1.419841468334198,
+    "seam_ratio_mouth": 1.4349948465824127,
+    "sharpness": 21.230844259262085,
+    "sharpness_first_s": 36.51007699966431,
+    "sharpness_last_s": 1.5153838023543358,
+    "inside_jump": 3.309694230556488,
+    "inside_jump_mouth": 3.53410142660141
+   },
+   "dit_ms_per_chunk_eager_steady": {
+    "n": 84,
+    "p50": 606.8000183105469,
+    "p95": 608.4444015502929,
+    "p99": 608.8304649353028,
+    "max": 608.9552764892578,
+    "min": 527.8706817626953,
+    "mean": 602.5926940554664
+   }
+  },
+  "control_4": {
+   "checkpoint": "stage1_ode/step-40000_merged.safetensors",
+   "run": "control",
+   "info": {
+    "merged_linears": 284,
+    "trained_state": "/work/pilot1/runs/control/trainable.safetensors",
+    "patches": {
+     "bf16_linear": {
+      "linears_bf16": 355
+     }
+    }
+   },
+   "latent_frames_per_chunk": 4,
+   "kv_window": 2,
+   "chunk_seconds": 1.0,
+   "clips": [
+    {
+     "clip": "ref_sample_3_clip1",
+     "path": "/work/pilot1/eval/control_4__ref_sample_3_clip1.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 0.7674123644828796,
+     "boundary_jump": 1.6710879802703857,
+     "inside_jump": 2.1775619983673096,
+     "seam_ratio_mouth": 0.8009449243545532,
+     "inside_jump_mouth": 3.3959546089172363,
+     "sharpness": 15.849197387695312,
+     "sharpness_first_s": 19.847660064697266,
+     "sharpness_last_s": 15.942566871643066,
+     "dit_ms_per_chunk": [
+      1187.8870849609375,
+      1512.3684387207031,
+      1827.7470397949219,
+      1828.8240661621094,
+      1827.0774841308594,
+      1827.6116333007812
+     ],
+     "dit_ms_total": 10011.515747070312
+    },
+    {
+     "clip": "ref_sample_3_clip4",
+     "path": "/work/pilot1/eval/control_4__ref_sample_3_clip4.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 0.772709310054779,
+     "boundary_jump": 1.7375942468643188,
+     "inside_jump": 2.248703718185425,
+     "seam_ratio_mouth": 0.5771772861480713,
+     "inside_jump_mouth": 3.8196017742156982,
+     "sharpness": 14.40501594543457,
+     "sharpness_first_s": 22.191280364990234,
+     "sharpness_last_s": 12.680497169494629,
+     "dit_ms_per_chunk": [
+      1186.760009765625,
+      1521.6419677734375,
+      1828.5015869140625,
+      1829.1927490234375,
+      1828.3079833984375,
+      1828.1788635253906
+     ],
+     "dit_ms_total": 10022.58316040039
+    },
+    {
+     "clip": "ref_sample_2_clip1",
+     "path": "/work/pilot1/eval/control_4__ref_sample_2_clip1.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 0.7707000374794006,
+     "boundary_jump": 1.0037325620651245,
+     "inside_jump": 1.302364706993103,
+     "seam_ratio_mouth": 0.5877367258071899,
+     "inside_jump_mouth": 2.958621025085449,
+     "sharpness": 27.18792724609375,
+     "sharpness_first_s": 34.01190948486328,
+     "sharpness_last_s": 25.249242782592773,
+     "dit_ms_per_chunk": [
+      1185.5255126953125,
+      1521.2400817871094,
+      1829.0587768554688,
+      1828.4093933105469,
+      1829.3309326171875,
+      1829.6966857910156
+     ],
+     "dit_ms_total": 10023.26138305664
+    },
+    {
+     "clip": "ref_sample_2_clip4",
+     "path": "/work/pilot1/eval/control_4__ref_sample_2_clip4.mp4",
+     "frames": 93,
+     "resolution": [
+      576,
+      576
+     ],
+     "seam_ratio": 0.8143489956855774,
+     "boundary_jump": 1.1430447101593018,
+     "inside_jump": 1.403630018234253,
+     "seam_ratio_mouth": 0.6490886211395264,
+     "inside_jump_mouth": 3.25994873046875,
+     "sharpness": 24.849576950073242,
+     "sharpness_first_s": 31.469867706298828,
+     "sharpness_last_s": 21.597333908081055,
+     "dit_ms_per_chunk": [
+      1186.6146850585938,
+      1522.9058532714844,
+      1830.513671875,
+      1828.9131774902344,
+      1831.1104736328125,
+      1828.9402160644531
+     ],
+     "dit_ms_total": 10028.998077392578
+    }
+   ],
+   "mean": {
+    "seam_ratio": 0.7812926769256592,
+    "seam_ratio_mouth": 0.6537368893623352,
+    "sharpness": 20.57292938232422,
+    "sharpness_first_s": 26.880179405212402,
+    "sharpness_last_s": 18.86741018295288,
+    "inside_jump": 1.7830651104450226,
+    "inside_jump_mouth": 3.3585315346717834
+   },
+   "dit_ms_per_chunk_eager_steady": {
+    "n": 12,
+    "p50": 1828.8686218261719,
+    "p95": 1830.3328903198242,
+    "p99": 1830.9549569702149,
+    "max": 1831.1104736328125,
+    "min": 1827.0774841308594,
+    "mean": 1828.7994715372722
+   }
+  }
+ }
+}

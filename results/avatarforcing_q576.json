@@ -1,0 +1,336 @@
+{
+ "tag": "q576",
+ "config": {
+  "mode": "quality",
+  "tag": "q576",
+  "res": "576",
+  "tokens": "fixed",
+  "image": "media/ref_sample_3.png",
+  "audio": "media/clip1.wav",
+  "images": "media/ref_sample_1.png,media/ref_sample_2.png,media/ref_sample_3.png",
+  "audios": "media/clip1.wav,media/clip4.wav",
+  "seeds": "42,1042",
+  "seed": 42,
+  "latents": 37,
+  "audio_mode": "offline",
+  "ctx_frames": 160,
+  "strip_clip": "ref_sample_3_clip1_s42",
+  "example_tokens": "released,fixed",
+  "aura_configs": "ref,steps2"
+ },
+ "tokens_constant_used": 1296,
+ "sharpness_note": "mean Laplacian variance of grey centre crop (bench/quality_set.py proxy); AvatarForcing frame 0 is the reference image's own latent and is excluded",
+ "temporal_note": "seam_ratio = mean |frame k - frame k-1| at block starts (k = 1 + 16b, b >= 1) / elsewhere",
+ "clips": [
+  {
+   "clip": "ref_sample_1_clip1_s42",
+   "path": "/work/af_qset/q576/ref_sample_1_clip1_s42.mp4",
+   "frames": 145,
+   "wall_s": 30.169516238,
+   "resolution": [
+    576,
+    576
+   ],
+   "sharpness_raw_excl_frame0": 286.6117858886719,
+   "sharpness_mp4_excl_frame0": 264.49462890625,
+   "temporal_mp4": {
+    "mean_adjacent_diff": 3.788875102996826,
+    "boundary_diff_mean": 4.279368877410889,
+    "within_diff_mean": 3.7600228786468506,
+    "seam_ratio": 1.1381231546401978,
+    "n_boundaries": 8
+   },
+   "full_decode_check": {
+    "max_abs_u8": 0.0,
+    "mean_abs_u8": 0.0,
+    "frames_streamed": 145,
+    "frames_full": 145
+   }
+  },
+  {
+   "clip": "ref_sample_1_clip1_s1042",
+   "path": "/work/af_qset/q576/ref_sample_1_clip1_s1042.mp4",
+   "frames": 145,
+   "wall_s": 21.747385877000013,
+   "resolution": [
+    576,
+    576
+   ],
+   "sharpness_raw_excl_frame0": 273.3137512207031,
+   "sharpness_mp4_excl_frame0": 252.2532501220703,
+   "temporal_mp4": {
+    "mean_adjacent_diff": 3.3851962089538574,
+    "boundary_diff_mean": 3.709564685821533,
+    "within_diff_mean": 3.3661153316497803,
+    "seam_ratio": 1.1020313501358032,
+    "n_boundaries": 8
+   },
+   "full_decode_check": null
+  },
+  {
+   "clip": "ref_sample_1_clip4_s42",
+   "path": "/work/af_qset/q576/ref_sample_1_clip4_s42.mp4",
+   "frames": 145,
+   "wall_s": 21.688151911999995,
+   "resolution": [
+    576,
+    576
+   ],
+   "sharpness_raw_excl_frame0": 285.9783935546875,
+   "sharpness_mp4_excl_frame0": 267.0318908691406,
+   "temporal_mp4": {
+    "mean_adjacent_diff": 3.6135647296905518,
+    "boundary_diff_mean": 3.7153944969177246,
+    "within_diff_mean": 3.607574701309204,
+    "seam_ratio": 1.029887080192566,
+    "n_boundaries": 8
+   },
+   "full_decode_check": null
+  },
+  {
+   "clip": "ref_sample_1_clip4_s1042",
+   "path": "/work/af_qset/q576/ref_sample_1_clip4_s1042.mp4",
+   "frames": 145,
+   "wall_s": 21.719018510999973,
+   "resolution": [
+    576,
+    576
+   ],
+   "sharpness_raw_excl_frame0": 275.9024963378906,
+   "sharpness_mp4_excl_frame0": 255.08143615722656,
+   "temporal_mp4": {
+    "mean_adjacent_diff": 3.3848609924316406,
+    "boundary_diff_mean": 3.6583609580993652,
+    "within_diff_mean": 3.3687729835510254,
+    "seam_ratio": 1.0859624147415161,
+    "n_boundaries": 8
+   },
+   "full_decode_check": null
+  },
+  {
+   "clip": "ref_sample_2_clip1_s42",
+   "path": "/work/af_qset/q576/ref_sample_2_clip1_s42.mp4",
+   "frames": 145,
+   "wall_s": 21.75049780499998,
+   "resolution": [
+    576,
+    576
+   ],
+   "sharpness_raw_excl_frame0": 45.41546630859375,
+   "sharpness_mp4_excl_frame0": 42.910858154296875,
+   "temporal_mp4": {
+    "mean_adjacent_diff": 1.8289026021957397,
+    "boundary_diff_mean": 2.0248336791992188,
+    "within_diff_mean": 1.8173772096633911,
+    "seam_ratio": 1.1141515970230103,
+    "n_boundaries": 8
+   },
+   "full_decode_check": null
+  },
+  {
+   "clip": "ref_sample_2_clip1_s1042",
+   "path": "/work/af_qset/q576/ref_sample_2_clip1_s1042.mp4",
+   "frames": 145,
+   "wall_s": 21.78282903500002,
+   "resolution": [
+    576,
+    576
+   ],
+   "sharpness_raw_excl_frame0": 41.62723922729492,
+   "sharpness_mp4_excl_frame0": 39.850284576416016,
+   "temporal_mp4": {
+    "mean_adjacent_diff": 1.902363657951355,
+    "boundary_diff_mean": 1.8214211463928223,
+    "within_diff_mean": 1.9071251153945923,
+    "seam_ratio": 0.9550611972808838,
+    "n_boundaries": 8
+   },
+   "full_decode_check": null
+  },
+  {
+   "clip": "ref_sample_2_clip4_s42",
+   "path": "/work/af_qset/q576/ref_sample_2_clip4_s42.mp4",
+   "frames": 145,
+   "wall_s": 21.803142192000024,
+   "resolution": [
+    576,
+    576
+   ],
+   "sharpness_raw_excl_frame0": 48.61054992675781,
+   "sharpness_mp4_excl_frame0": 45.94825744628906,
+   "temporal_mp4": {
+    "mean_adjacent_diff": 1.934449315071106,
+    "boundary_diff_mean": 2.363290786743164,
+    "within_diff_mean": 1.9092234373092651,
+    "seam_ratio": 1.237828254699707,
+    "n_boundaries": 8
+   },
+   "full_decode_check": null
+  },
+  {
+   "clip": "ref_sample_2_clip4_s1042",
+   "path": "/work/af_qset/q576/ref_sample_2_clip4_s1042.mp4",
+   "frames": 145,
+   "wall_s": 21.826156743000013,
+   "resolution": [
+    576,
+    576
+   ],
+   "sharpness_raw_excl_frame0": 47.057735443115234,
+   "sharpness_mp4_excl_frame0": 44.56947326660156,
+   "temporal_mp4": {
+    "mean_adjacent_diff": 2.094167709350586,
+    "boundary_diff_mean": 1.9793601036071777,
+    "within_diff_mean": 2.1009209156036377,
+    "seam_ratio": 0.9421392679214478,
+    "n_boundaries": 8
+   },
+   "full_decode_check": null
+  },
+  {
+   "clip": "ref_sample_3_clip1_s42",
+   "path": "/work/af_qset/q576/ref_sample_3_clip1_s42.mp4",
+   "frames": 145,
+   "wall_s": 21.81853864300001,
+   "resolution": [
+    576,
+    576
+   ],
+   "sharpness_raw_excl_frame0": 40.583106994628906,
+   "sharpness_mp4_excl_frame0": 39.91887664794922,
+   "temporal_mp4": {
+    "mean_adjacent_diff": 3.418489933013916,
+    "boundary_diff_mean": 3.1798341274261475,
+    "within_diff_mean": 3.432528257369995,
+    "seam_ratio": 0.9263824820518494,
+    "n_boundaries": 8
+   },
+   "full_decode_check": null
+  },
+  {
+   "clip": "ref_sample_3_clip1_s1042",
+   "path": "/work/af_qset/q576/ref_sample_3_clip1_s1042.mp4",
+   "frames": 145,
+   "wall_s": 21.814222494999967,
+   "resolution": [
+    576,
+    576
+   ],
+   "sharpness_raw_excl_frame0": 38.74828338623047,
+   "sharpness_mp4_excl_frame0": 38.29637908935547,
+   "temporal_mp4": {
+    "mean_adjacent_diff": 3.7471415996551514,
+    "boundary_diff_mean": 3.63632869720459,
+    "within_diff_mean": 3.753659963607788,
+    "seam_ratio": 0.9687421917915344,
+    "n_boundaries": 8
+   },
+   "full_decode_check": null
+  },
+  {
+   "clip": "ref_sample_3_clip4_s42",
+   "path": "/work/af_qset/q576/ref_sample_3_clip4_s42.mp4",
+   "frames": 145,
+   "wall_s": 21.817508841000006,
+   "resolution": [
+    576,
+    576
+   ],
+   "sharpness_raw_excl_frame0": 43.293338775634766,
+   "sharpness_mp4_excl_frame0": 42.19965744018555,
+   "temporal_mp4": {
+    "mean_adjacent_diff": 3.4562809467315674,
+    "boundary_diff_mean": 4.402513027191162,
+    "within_diff_mean": 3.400620460510254,
+    "seam_ratio": 1.2946205139160156,
+    "n_boundaries": 8
+   },
+   "full_decode_check": null
+  },
+  {
+   "clip": "ref_sample_3_clip4_s1042",
+   "path": "/work/af_qset/q576/ref_sample_3_clip4_s1042.mp4",
+   "frames": 145,
+   "wall_s": 21.856368308000015,
+   "resolution": [
+    576,
+    576
+   ],
+   "sharpness_raw_excl_frame0": 40.43948745727539,
+   "sharpness_mp4_excl_frame0": 39.72749710083008,
+   "temporal_mp4": {
+    "mean_adjacent_diff": 3.1628990173339844,
+    "boundary_diff_mean": 3.6915102005004883,
+    "within_diff_mean": 3.1318042278289795,
+    "seam_ratio": 1.178716778755188,
+    "n_boundaries": 8
+   },
+   "full_decode_check": null
+  }
+ ],
+ "metadata": {
+  "machine": "Modal L40S",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "cudnn": 90100,
+  "python": "3.11.18",
+  "packages": {
+   "flash_attn": "2.7.1.post4",
+   "transformers": "4.49.0",
+   "diffusers": "0.35.2",
+   "peft": "0.17.1",
+   "numpy": "2.2.6",
+   "torchvision": "0.20.1+cu121",
+   "torchaudio": "2.5.1+cu121",
+   "av": "13.1.0",
+   "imageio": "2.37.0",
+   "huggingface-hub": "0.34.0"
+  },
+  "attention_backend": {
+   "flash_attn_2": true,
+   "flash_attn_3": false
+  },
+  "avatarforcing_repo": "https://github.com/KlingAIResearch/AvatarForcing",
+  "avatarforcing_commit": "63b73e6c0f7bb42180ca6d7e1bf11c1de1a80b39",
+  "avatarforcing_commit_expected": "63b73e6c0f7bb42180ca6d7e1bf11c1de1a80b39",
+  "weights": {
+   "lycui/AvatarForcing": "e2448919a7b535c29f34e07892884ae1a43c6ace (model.pt, key 'generator')",
+   "facebook/wav2vec2-base-960h": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+   "Wan-AI/Wan2.1-T2V-1.3B": "37ec512624d61f7aa208f7ea8140a131f93afc9a (VAE, umT5)"
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/avatarforcing_bench.py quality --res 576 --audio-mode offline --latents 37 --tag q576",
+  "date_wib": "2026-12-04T20:57:24+07:00",
+  "fps": 25,
+  "prompt": "A person faces the camera and speaks in a composed, even rhythm; lip shapes are clearly articulated, with natural blinks and small head movements. The camera is static in a mid-close shot. Lighting is soft and balanced, with consistent skin tone and stable colour temperature.",
+  "weights_paths": {
+   "wan2.1": "/cache/hf/hub/models--Wan-AI--Wan2.1-T2V-1.3B/snapshots/37ec512624d61f7aa208f7ea8140a131f93afc9a",
+   "wav2vec2": "/cache/hf/hub/models--facebook--wav2vec2-base-960h/snapshots/22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+   "avatarforcing": "/cache/hf/hub/models--lycui--AvatarForcing/snapshots/e2448919a7b535c29f34e07892884ae1a43c6ace"
+  },
+  "load": {
+   "checkpoint_keys": [
+    "generator",
+    "critic",
+    "generator_ema"
+   ],
+   "generator_params": 1596168352,
+   "load_s": 77.453303067,
+   "denoise_steps": [
+    1000,
+    952,
+    769,
+    555
+   ]
+  },
+  "gpu_memory_after_load_gib": 13.794915199279785,
+  "seed": "42,1042",
+  "window_L": 4,
+  "block_B_latent_frames": 4,
+  "passes_N": 1,
+  "context_noise": 0.0,
+  "independent_first_frame": true
+ }
+}

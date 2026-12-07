@@ -1,0 +1,116 @@
+{
+ "what": "pilot1 selfcheck",
+ "metadata": {
+  "machine": "Modal L40S",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 46068 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python train/pilot_stage1.py selfcheck",
+  "python": "3.12.16",
+  "date_wib": "2026-12-04T20:41:54+07:00",
+  "seed": 1824
+ },
+ "features_s": 115.63475175,
+ "audio_seconds": {
+  "min": 0.13625,
+  "max": 10.0,
+  "median": 10.0
+ },
+ "equivalence_vs_aura_forward": {
+  "control": {
+   "latents": 12,
+   "rel_l2_err": 0.0031777042895555496,
+   "rel_l2_err_per_chunk": [
+    0.003055691020563245,
+    0.0032144268043339252,
+    0.0032347252126783133
+   ]
+  },
+  "student": {
+   "latents": 8,
+   "rel_l2_err": 0.0039054902736097574,
+   "rel_l2_err_per_chunk": [
+    0.0037077029701322317,
+    0.003847986226901412,
+    0.003848250722512603,
+    0.004057749640196562,
+    0.003983502276241779,
+    0.0038777433801442385,
+    0.0038377949967980385,
+    0.00398241775110364
+   ]
+  }
+ },
+ "val_loss_repro": {
+  "n_clips": 20,
+  "mean": 0.008749115199316293,
+  "kyutai_val_loss": 0.005927564110606909,
+  "ratio": 1.4760051576094202,
+  "per_level_mean": {
+   "1000": 0.03804157022386789,
+   "745": 0.0062068730552235375,
+   "498": 0.0035491361216242823,
+   "255": 0.0014863155811326578,
+   "0": 3.965130159403171e-06
+  },
+  "note": "ref latent = teacher video_lat frame 0; prompt = generic for every clip"
+ },
+ "trainable_params": 128695360,
+ "train_step_timing": {
+  "control_lat20": {
+   "s_per_clip_runs": [
+    10.366037145000007,
+    10.360478564999994,
+    10.37280032999999
+   ],
+   "s_per_clip_warm": 10.366639447499992,
+   "peak_gib": 17.442945957183838
+  },
+  "student_lat20": {
+   "s_per_clip_runs": [
+    19.16664583299999,
+    19.17087241599998,
+    19.186851496999964
+   ],
+   "s_per_clip_warm": 19.178861956499972,
+   "peak_gib": 24.23259401321411
+  },
+  "control_lat12": {
+   "s_per_clip_runs": [
+    5.662915381000005,
+    5.659920488000012,
+    5.657397966000019
+   ],
+   "s_per_clip_warm": 5.658659227000015,
+   "peak_gib": 12.352980136871338
+  },
+  "student_lat12": {
+   "s_per_clip_runs": [
+    9.685378506999996,
+    9.688082179000048,
+    9.695844451000028
+   ],
+   "s_per_clip_warm": 9.691963315000038,
+   "peak_gib": 16.433800220489502
+  }
+ }
+}

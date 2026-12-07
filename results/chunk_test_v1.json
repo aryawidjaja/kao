@@ -1,0 +1,357 @@
+{
+ "tag": "v1",
+ "metadata": {
+  "machine": "Modal L40S (cuda 12.8 devel + sageattention v2.2.0)",
+  "gpu": "NVIDIA L40S",
+  "nvidia_smi": "NVIDIA L40S, 620.70.06, 350.00 W, 49140 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/chunk_test.py --tag v1",
+  "python": "3.12.15",
+  "date_wib": "2026-11-28T16:07:11+07:00",
+  "seed": 42
+ },
+ "config": {
+  "variants": "base,fpb2w2,fpb2w3,fpb1w4,fpb1w8",
+  "images": "media/ref_sample_3.png,media/ref_sample_2.png",
+  "audios": "media/clip1.wav,media/clip4.wav",
+  "seconds": 6.0,
+  "seed": 42,
+  "out": "/work/chunks",
+  "tag": "v1"
+ },
+ "variants": {
+  "base": {
+   "patch": {},
+   "latent_frames_per_chunk": 4,
+   "kv_window": 2,
+   "chunk_seconds": 1.0,
+   "clips": [
+    {
+     "clip": "ref_sample_3_clip1",
+     "frames": 93,
+     "boundary_jump_ratio": 0.7987737059593201,
+     "boundary_jump": 1.1988704204559326,
+     "inside_jump": 1.500888705253601,
+     "sharpness": 22.357637405395508,
+     "dit_ms_total": 9731.06997680664,
+     "dit_ms_per_chunk": 1621.8449961344402,
+     "dit_ms_per_video_s": 1674.162576654906
+    },
+    {
+     "clip": "ref_sample_3_clip4",
+     "frames": 93,
+     "boundary_jump_ratio": 0.8908559083938599,
+     "boundary_jump": 1.5521938800811768,
+     "inside_jump": 1.7423624992370605,
+     "sharpness": 21.299619674682617,
+     "dit_ms_total": 9764.048919677734,
+     "dit_ms_per_chunk": 1627.3414866129558,
+     "dit_ms_per_video_s": 1679.8363732778898
+    },
+    {
+     "clip": "ref_sample_2_clip1",
+     "frames": 93,
+     "boundary_jump_ratio": 0.7870123982429504,
+     "boundary_jump": 0.7959064841270447,
+     "inside_jump": 1.011301040649414,
+     "sharpness": 40.11232376098633,
+     "dit_ms_total": 9787.090850830078,
+     "dit_ms_per_chunk": 1631.1818084716797,
+     "dit_ms_per_video_s": 1683.8005764868951
+    },
+    {
+     "clip": "ref_sample_2_clip4",
+     "frames": 93,
+     "boundary_jump_ratio": 0.7435475587844849,
+     "boundary_jump": 0.8437799215316772,
+     "inside_jump": 1.1348029375076294,
+     "sharpness": 44.75774002075195,
+     "dit_ms_total": 9816.201202392578,
+     "dit_ms_per_chunk": 1636.0335337320964,
+     "dit_ms_per_video_s": 1688.808809013777
+    }
+   ],
+   "mean": {
+    "boundary_jump_ratio": 0.8050473928451538,
+    "sharpness": 32.1318302154541,
+    "dit_ms_per_chunk": 1629.1004562377932,
+    "dit_ms_per_video_s": 1681.652083858367
+   }
+  },
+  "fpb2w2": {
+   "patch": {
+    "fpb2w2": {
+     "latent_frames_per_chunk": 2,
+     "kv_window": 2,
+     "video_frames_per_chunk": 8
+    }
+   },
+   "latent_frames_per_chunk": 2,
+   "kv_window": 2,
+   "chunk_seconds": 0.5,
+   "clips": [
+    {
+     "clip": "ref_sample_3_clip1",
+     "frames": 93,
+     "boundary_jump_ratio": 0.8310666680335999,
+     "boundary_jump": 1.606148600578308,
+     "inside_jump": 1.9326350688934326,
+     "sharpness": 27.39691162109375,
+     "dit_ms_total": 9929.04084777832,
+     "dit_ms_per_chunk": 827.4200706481934,
+     "dit_ms_per_video_s": 1708.2220813382057
+    },
+    {
+     "clip": "ref_sample_3_clip4",
+     "frames": 93,
+     "boundary_jump_ratio": 0.7638848423957825,
+     "boundary_jump": 1.6539192199707031,
+     "inside_jump": 2.165142059326172,
+     "sharpness": 27.079452514648438,
+     "dit_ms_total": 9820.874786376953,
+     "dit_ms_per_chunk": 818.4062321980795,
+     "dit_ms_per_video_s": 1689.6128664734542
+    },
+    {
+     "clip": "ref_sample_2_clip1",
+     "frames": 93,
+     "boundary_jump_ratio": 0.9313513040542603,
+     "boundary_jump": 1.2690421342849731,
+     "inside_jump": 1.3625816106796265,
+     "sharpness": 60.25599670410156,
+     "dit_ms_total": 9844.255737304688,
+     "dit_ms_per_chunk": 820.3546447753906,
+     "dit_ms_per_video_s": 1693.6353956653227
+    },
+    {
+     "clip": "ref_sample_2_clip4",
+     "frames": 93,
+     "boundary_jump_ratio": 0.9211971759796143,
+     "boundary_jump": 1.3185638189315796,
+     "inside_jump": 1.4313589334487915,
+     "sharpness": 61.335487365722656,
+     "dit_ms_total": 9851.906112670898,
+     "dit_ms_per_chunk": 820.9921760559082,
+     "dit_ms_per_video_s": 1694.9515892767138
+    }
+   ],
+   "mean": {
+    "boundary_jump_ratio": 0.8618749976158142,
+    "sharpness": 44.0169620513916,
+    "dit_ms_per_chunk": 821.7932809193929,
+    "dit_ms_per_video_s": 1696.6054831884242
+   }
+  },
+  "fpb2w3": {
+   "patch": {
+    "fpb2w3": {
+     "latent_frames_per_chunk": 2,
+     "kv_window": 3,
+     "video_frames_per_chunk": 8
+    }
+   },
+   "latent_frames_per_chunk": 2,
+   "kv_window": 3,
+   "chunk_seconds": 0.5,
+   "clips": [
+    {
+     "clip": "ref_sample_3_clip1",
+     "frames": 93,
+     "boundary_jump_ratio": 0.8271914124488831,
+     "boundary_jump": 1.5235267877578735,
+     "inside_jump": 1.8418068885803223,
+     "sharpness": 27.121713638305664,
+     "dit_ms_total": 11151.737854003906,
+     "dit_ms_per_chunk": 929.3114878336588,
+     "dit_ms_per_video_s": 1918.5785555275538
+    },
+    {
+     "clip": "ref_sample_3_clip4",
+     "frames": 93,
+     "boundary_jump_ratio": 0.73532634973526,
+     "boundary_jump": 1.5464072227478027,
+     "inside_jump": 2.1030216217041016,
+     "sharpness": 26.038352966308594,
+     "dit_ms_total": 11202.291732788086,
+     "dit_ms_per_chunk": 933.5243110656738,
+     "dit_ms_per_video_s": 1927.2759970388104
+    },
+    {
+     "clip": "ref_sample_2_clip1",
+     "frames": 93,
+     "boundary_jump_ratio": 0.8831263184547424,
+     "boundary_jump": 1.2783321142196655,
+     "inside_jump": 1.447507619857788,
+     "sharpness": 61.75187301635742,
+     "dit_ms_total": 11200.478240966797,
+     "dit_ms_per_chunk": 933.373186747233,
+     "dit_ms_per_video_s": 1926.9639984459006
+    },
+    {
+     "clip": "ref_sample_2_clip4",
+     "frames": 93,
+     "boundary_jump_ratio": 0.8698372840881348,
+     "boundary_jump": 1.3478397130966187,
+     "inside_jump": 1.5495308637619019,
+     "sharpness": 63.960655212402344,
+     "dit_ms_total": 11161.67887878418,
+     "dit_ms_per_chunk": 930.1399065653483,
+     "dit_ms_per_video_s": 1920.288839360719
+    }
+   ],
+   "mean": {
+    "boundary_jump_ratio": 0.8288703411817551,
+    "sharpness": 44.718148708343506,
+    "dit_ms_per_chunk": 931.5872230529784,
+    "dit_ms_per_video_s": 1923.276847593246
+   }
+  },
+  "fpb1w4": {
+   "patch": {
+    "fpb1w4": {
+     "latent_frames_per_chunk": 1,
+     "kv_window": 4,
+     "video_frames_per_chunk": 4
+    }
+   },
+   "latent_frames_per_chunk": 1,
+   "kv_window": 4,
+   "chunk_seconds": 0.25,
+   "clips": [
+    {
+     "clip": "ref_sample_3_clip1",
+     "frames": 93,
+     "boundary_jump_ratio": 1.6717116832733154,
+     "boundary_jump": 4.046097278594971,
+     "inside_jump": 2.4203319549560547,
+     "sharpness": 17.333328247070312,
+     "dit_ms_total": 13691.770965576172,
+     "dit_ms_per_chunk": 570.4904568990072,
+     "dit_ms_per_video_s": 2355.5734994539653
+    },
+    {
+     "clip": "ref_sample_3_clip4",
+     "frames": 93,
+     "boundary_jump_ratio": 1.7737975120544434,
+     "boundary_jump": 4.124729633331299,
+     "inside_jump": 2.325366735458374,
+     "sharpness": 18.677024841308594,
+     "dit_ms_total": 13677.301933288574,
+     "dit_ms_per_chunk": 569.8875805536906,
+     "dit_ms_per_video_s": 2353.084203576529
+    },
+    {
+     "clip": "ref_sample_2_clip1",
+     "frames": 93,
+     "boundary_jump_ratio": 1.6296247243881226,
+     "boundary_jump": 3.1329805850982666,
+     "inside_jump": 1.9225165843963623,
+     "sharpness": 42.216102600097656,
+     "dit_ms_total": 13678.812309265137,
+     "dit_ms_per_chunk": 569.9505128860474,
+     "dit_ms_per_video_s": 2353.3440532069053
+    },
+    {
+     "clip": "ref_sample_2_clip4",
+     "frames": 93,
+     "boundary_jump_ratio": 1.628183126449585,
+     "boundary_jump": 2.9890074729919434,
+     "inside_jump": 1.835793137550354,
+     "sharpness": 42.86488723754883,
+     "dit_ms_total": 13668.748245239258,
+     "dit_ms_per_chunk": 569.5311768849691,
+     "dit_ms_per_video_s": 2351.612601331485
+    }
+   ],
+   "mean": {
+    "boundary_jump_ratio": 1.6758292615413666,
+    "sharpness": 30.272835731506348,
+    "dit_ms_per_chunk": 569.9649318059286,
+    "dit_ms_per_video_s": 2353.403589392221
+   }
+  },
+  "fpb1w8": {
+   "patch": {
+    "fpb1w8": {
+     "latent_frames_per_chunk": 1,
+     "kv_window": 8,
+     "video_frames_per_chunk": 4
+    }
+   },
+   "latent_frames_per_chunk": 1,
+   "kv_window": 8,
+   "chunk_seconds": 0.25,
+   "clips": [
+    {
+     "clip": "ref_sample_3_clip1",
+     "frames": 93,
+     "boundary_jump_ratio": 1.3795660734176636,
+     "boundary_jump": 3.0163278579711914,
+     "inside_jump": 2.186432361602783,
+     "sharpness": 18.481433868408203,
+     "dit_ms_total": 18168.87403869629,
+     "dit_ms_per_chunk": 757.0364182790121,
+     "dit_ms_per_video_s": 3125.8277916036627
+    },
+    {
+     "clip": "ref_sample_3_clip4",
+     "frames": 93,
+     "boundary_jump_ratio": 1.5833522081375122,
+     "boundary_jump": 3.1474955081939697,
+     "inside_jump": 1.9878681898117065,
+     "sharpness": 19.231918334960938,
+     "dit_ms_total": 18177.60359954834,
+     "dit_ms_per_chunk": 757.4001499811808,
+     "dit_ms_per_video_s": 3127.329651535198
+    },
+    {
+     "clip": "ref_sample_2_clip1",
+     "frames": 93,
+     "boundary_jump_ratio": 1.4927735328674316,
+     "boundary_jump": 2.738616704940796,
+     "inside_jump": 1.834582805633545,
+     "sharpness": 47.00968551635742,
+     "dit_ms_total": 18159.170539855957,
+     "dit_ms_per_chunk": 756.6321058273315,
+     "dit_ms_per_video_s": 3124.1583724483366
+    },
+    {
+     "clip": "ref_sample_2_clip4",
+     "frames": 93,
+     "boundary_jump_ratio": 1.5558037757873535,
+     "boundary_jump": 2.778730869293213,
+     "inside_jump": 1.7860419750213623,
+     "sharpness": 51.0736083984375,
+     "dit_ms_total": 18166.156188964844,
+     "dit_ms_per_chunk": 756.9231745402018,
+     "dit_ms_per_video_s": 3125.3602045530915
+    }
+   ],
+   "mean": {
+    "boundary_jump_ratio": 1.5028738975524902,
+    "sharpness": 33.949161529541016,
+    "dit_ms_per_chunk": 756.9979621569315,
+    "dit_ms_per_video_s": 3125.669005035072
+   }
+  }
+ }
+}

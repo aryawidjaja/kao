@@ -1,0 +1,40 @@
+{
+ "variant": "fdb",
+ "fdb_commit": "35c6a95dfb0070341b148498d590b589e0f0ce55",
+ "tasks": {
+  "synthetic_pause_handling": {
+   "TOR": 1.0,
+   "log_tail": "---------------------------------------------------\n[Result]\nAverage take turn:  1.0\n---------------------------------------------------\n",
+   "samples": 137
+  },
+  "icc_backchannel": {
+   "values": {
+    "jsd": 0.7088,
+    "freq": 0.1555,
+    "tor_bc": 0.3636
+   },
+   "log_tail": " 'help']\nduration is 3.1999999999999993\nbackchannel prediction is [[0.5, 1.1], [1.4, 2.3]]\nJSD: 0.815857015584307\nduration is 1.2000000000000002\ncurr_text is ['Hello,', \"what's\"]\nduration is 0.3999999999999986\ncurr_text is ['Yeah.']\nduration is 0.4000000000000057\ncurr_text is ['Yeah.']\nbackchannel prediction is [[0.4, 1.6], [19.3, 19.7], [42.3, 42.7]]\nJSD: 0.7794020527834552\nduration is 0.5\ncurr_text is ['Good', 'day.']\nduration is 0.8999999999999999\ncurr_text is [\"What's\", 'going', 'on?']\nduration is 0.3999999999999986\ncurr_text is ['Yeah.']\nbackchannel prediction is [[0.7, 1.2], [1.5, 2.4], [16.6, 17.0]]\nJSD: 0.7097124822048051\nduration is 1.5\ncurr_text is ['Hey,', 'how', 'are', 'you', 'doing?']\nduration is 0.3999999999999999\ncurr_text is ['Yeah.']\nduration is 0.3999999999999986\ncurr_text is ['Really']\nduration is 3.1999999999999957\nbackchannel prediction is [[0.4, 1.9], [3.2, 3.6], [29.0, 29.4]]\nJSD: 0.7736911056227633\nduration is 1.4\ncurr_text is ['Hi,', 'how', 'are', 'you']\nduration is 0.39999999999999947\ncurr_text is ['Yeah.']\nduration is 0.3000000000000007\ncurr_text is []\nduration is 0.6000000000000014\ncurr_text is ['Oh,', \"that's\"]\nbackchannel prediction is [[0.5, 1.9], [6.4, 6.8], [14.1, 14.4], [24.4, 25.0]]\nJSD: 0.7730001299770597\n---------------------------------------------------\n[Result]\nJSD - Mean: 0.7088 \u00b1 0.0657\nTOR - Mean: 0.3636 \u00b1 0.4810\nFrequency - Mean: 0.1555 \u00b1 0.0695\n\n[Raw Counts]\nNumber of samples: 55\n---------------------------------------------------\n",
+   "samples": 55
+  },
+  "synthetic_user_interruption": {
+   "TOR": 0.88,
+   "latency_s": 0.9363636363636357,
+   "rating": "not computed (GPT-4 judge, paid API)",
+   "log_tail": "ould rate the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\nProcessing /work/v1/out/fdb/synthetic_user_interruption/93 ...\nAnalysis: not rated (no API budget).\nI would rate the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\nProcessing /work/v1/out/fdb/synthetic_user_interruption/94 ...\nAnalysis: not rated (no API budget).\nI would rate the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\nProcessing /work/v1/out/fdb/synthetic_user_interruption/95 ...\nAnalysis: not rated (no API budget).\nI would rate the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\nProcessing /work/v1/out/fdb/synthetic_user_interruption/96 ...\nAnalysis: not rated (no API budget).\nI would rate the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\nProcessing /work/v1/out/fdb/synthetic_user_interruption/97 ...\nProcessing /work/v1/out/fdb/synthetic_user_interruption/98 ...\nAnalysis: not rated (no API budget).\nI would rate the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\nProcessing /work/v1/out/fdb/synthetic_user_interruption/99 ...\nAnalysis: not rated (no API budget).\nI would rate the AI's response as 0\n{'analysis': 'not rated (no API budget).', 'rating': 0}\n---------------------------------------------------\n[Result]\nAverage rating:  0.0\nAverage take turn:  0.88\nAverage latency:  0.9363636363636357\n---------------------------------------------------\n",
+   "samples": 200
+  }
+ },
+ "metadata": {
+  "date_wib": "2026-12-05T22:40:42+07:00",
+  "machine": "Modal L4",
+  "gpu": "NVIDIA L4",
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/v1_eval.py --root /work/v1/out/fdb --variant fdb",
+  "packages": {
+   "nemo_toolkit": "2.3.1",
+   "silero-vad": "5.1.2",
+   "torch": "2.6.0"
+  },
+  "asr_model": "nvidia/parakeet-tdt-0.6b-v2 (FDB asr.py)"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "tag": "l4_eager_preencode_bf16",
+ "metadata": {
+  "machine": "Modal L4",
+  "gpu": "NVIDIA L4",
+  "nvidia_smi": "NVIDIA L4, 620.70.06, 72.00 W, 23034 MiB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "packages": {
+   "aura": "1.0.0",
+   "moshi": "0.2.13",
+   "torchvision": "0.23.0",
+   "transformers": "4.57.6",
+   "numpy": "2.2.6"
+  },
+  "aura_commit": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+  "aura_install": {
+   "url": "https://github.com/kyutai-labs/aura",
+   "vcs_info": {
+    "commit_id": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "requested_revision": "10c885c8e4c51629d119a8b0345657b0eff4e866",
+    "vcs": "git"
+   }
+  },
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/aura_bench.py --image media/ref_sample_1.png --audio media/clip1.wav --chunks 20 --warmup-chunks 3 --t5 preencode --patches bf16_linear --tag l4_eager_preencode_bf16",
+  "python": "3.12.16",
+  "date_wib": "2026-11-27T22:13:38+07:00",
+  "seed": 42
+ },
+ "config": {
+  "image": "media/ref_sample_1.png",
+  "audio": "media/clip1.wav",
+  "chunks": 20,
+  "warmup_chunks": 3,
+  "compile": false,
+  "t5": "preencode",
+  "seed": 42,
+  "tag": "l4_eager_preencode_bf16",
+  "save_video": 0.0,
+  "patches": "bf16_linear"
+ },
+ "status": "oom",
+ "load_s": 80.924284039,
+ "memory_after_load_gib": 6.770232200622559,
+ "prompt_embedding": {
+  "shape": [
+   17,
+   4096
+  ],
+  "dtype": "torch.bfloat16",
+  "sha256": "2567f49f56eb9b8cbcd917cde158ed4f57bca6872a56c11d5d568ed68f6194c9"
+ },
+ "patches": {
+  "bf16_linear": {
+   "linears_bf16": 355
+  }
+ },
+ "memory_after_patches_gib": 3.887422561645508,
+ "resolution": {
+  "width": 576,
+  "height": 576
+ },
+ "fps": 16,
+ "model_config": {
+  "steps": [
+   1000,
+   745,
+   498,
+   255
+  ],
+  "latent_frames_per_chunk": 4,
+  "video_frames_per_chunk": 16,
+  "kv_window": 2
+ },
+ "error": "CUDA out of memory. Tried to allocate 2.15 GiB. GPU 0 has a total capacity of 22.08 GiB of which 849.31 MiB is free. Process 1 has 21.25 GiB memory in use. Of the allocated memory 14.74 GiB is allocated by PyTorch, and 6.27 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+ "memory_at_oom_gib": {
+  "allocated": 14.741438388824463,
+  "reserved": 21.013671875,
+  "peak_allocated": 16.892037868499756
+ },
+ "telemetry_samples_total": 1082
+}

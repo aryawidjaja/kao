@@ -1,0 +1,8 @@
+J1 23:07:05 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 22.322/53.945/222.878/54.179 ms 
+H1 23:07:45 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 23.784/32.140/41.559/5.059 ms 
+J2 23:08:25 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 19.585/43.390/75.895/14.604 ms 
+H2 23:09:05 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 26.436/36.971/81.745/11.465 ms 
+J_slow 23:09:45 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 22.115/46.850/114.295/22.714 ms 
+H_slow 23:10:25 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 20.468/46.755/252.573/51.638 ms 
+chrome_H 23:11:12 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 24.768/37.081/68.388/10.215 ms 
+chrome_J 23:11:52 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 26.036/49.634/244.668/46.440 ms 

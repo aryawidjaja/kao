@@ -22,29 +22,29 @@
         "linear": 16.35048751104,
         "self_attention": 20.1231433728,
         "text_attention": 0.6115295232,
-        "audio_injector": 1.076291960832,
-        "total": 38.161452367872
+        "audio_injector": 0.542389174272,
+        "total": 37.627549581312
       },
-      "forward_tflop_first_chunk": 25.777979523072,
-      "chunk_tflop_steady_4_steps": 152.645809471488,
+      "forward_tflop_first_chunk": 25.244076736512,
+      "chunk_tflop_steady_4_steps": 150.510198325248,
       "video_frames_per_chunk": 16,
       "chunk_deadline_ms": 1000.0,
       "floors_dit_only": {
         "L4 bf16": {
-          "dit_chunk_ms_at_100pct_peak": 1261.535615466843,
-          "fraction_of_chunk_deadline": 1.261535615466843
+          "dit_chunk_ms_at_100pct_peak": 1243.8859365722976,
+          "fraction_of_chunk_deadline": 1.2438859365722976
         },
         "L4 fp8": {
-          "dit_chunk_ms_at_100pct_peak": 629.4672555525278,
-          "fraction_of_chunk_deadline": 0.6294672555525278
+          "dit_chunk_ms_at_100pct_peak": 620.6606116505072,
+          "fraction_of_chunk_deadline": 0.6206606116505072
         },
         "L40S bf16": {
-          "dit_chunk_ms_at_100pct_peak": 421.6152726736307,
-          "fraction_of_chunk_deadline": 0.4216152726736307
+          "dit_chunk_ms_at_100pct_peak": 415.7166091016379,
+          "fraction_of_chunk_deadline": 0.4157166091016379
         },
         "H100 SXM bf16": {
-          "dit_chunk_ms_at_100pct_peak": 154.26559825314604,
-          "fraction_of_chunk_deadline": 0.15426559825314604
+          "dit_chunk_ms_at_100pct_peak": 152.10732524027085,
+          "fraction_of_chunk_deadline": 0.15210732524027085
         }
       },
       "kv_cache_gb": 2.86654464
@@ -58,29 +58,29 @@
         "linear": 19.35151202304,
         "self_attention": 28.2662535168,
         "text_attention": 0.7247757312,
-        "audio_injector": 1.275605286912,
-        "total": 49.618146557952
+        "audio_injector": 0.642370240512,
+        "total": 48.984911511552
       },
-      "forward_tflop_first_chunk": 32.223529009152,
-      "chunk_tflop_steady_4_steps": 198.472586231808,
+      "forward_tflop_first_chunk": 31.590293962752,
+      "chunk_tflop_steady_4_steps": 195.939646046208,
       "video_frames_per_chunk": 16,
       "chunk_deadline_ms": 1000.0,
       "floors_dit_only": {
         "L4 bf16": {
-          "dit_chunk_ms_at_100pct_peak": 1640.2693077008926,
-          "fraction_of_chunk_deadline": 1.6402693077008925
+          "dit_chunk_ms_at_100pct_peak": 1619.3359177372563,
+          "fraction_of_chunk_deadline": 1.6193359177372562
         },
         "L4 fp8": {
-          "dit_chunk_ms_at_100pct_peak": 818.4436545641566,
-          "fraction_of_chunk_deadline": 0.8184436545641567
+          "dit_chunk_ms_at_100pct_peak": 807.998540396734,
+          "fraction_of_chunk_deadline": 0.807998540396734
         },
         "L40S bf16": {
-          "dit_chunk_ms_at_100pct_peak": 548.1910957928684,
-          "fraction_of_chunk_deadline": 0.5481910957928684
+          "dit_chunk_ms_at_100pct_peak": 541.1949897699434,
+          "fraction_of_chunk_deadline": 0.5411949897699434
         },
         "H100 SXM bf16": {
-          "dit_chunk_ms_at_100pct_peak": 200.57866218474786,
-          "fraction_of_chunk_deadline": 0.20057866218474785
+          "dit_chunk_ms_at_100pct_peak": 198.01884390723396,
+          "fraction_of_chunk_deadline": 0.19801884390723395
         }
       },
       "kv_cache_gb": 3.39738624
@@ -91,7 +91,7 @@
     "vae_fps": 96.9,
     "end_to_end_fps": 20.7,
     "resolution": "576x576",
-    "implied_dit_mfu": 0.27767807685566287
+    "implied_dit_mfu": 0.27379318543248754
   },
   "l4_dit_chunk_ms_if_same_mfu_as_paper_h100": 4543.158861340679,
   "weight_traffic_per_forward_gb": {
@@ -112,10 +112,10 @@
   },
   "metadata": {
     "machine": "MacBook (local arithmetic only)",
-    "git_hash": "490b6c6",
+    "git_hash": "ce7dfbf",
     "command": ".venv/bin/python scripts/phase0_budget.py",
     "python": "3.12.12",
-    "date_wib": "2026-11-27T19:44:06+07:00",
+    "date_wib": "2026-11-27T20:04:48+07:00",
     "gpu": "none"
   }
 }

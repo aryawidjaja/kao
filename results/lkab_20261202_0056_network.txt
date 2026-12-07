@@ -1,0 +1,3 @@
+chrome_lk1 01:00:04 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 22.674/36.572/80.197/14.211 ms 
+chrome_lk2 01:01:07 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 20.239/34.193/72.594/10.797 ms 
+chrome_lk3 01:02:11 Channel: 149 (5GHz, 20MHz) | 20 packets transmitted, 20 packets received, 0.0% packet loss round-trip min/avg/max/stddev = 23.402/33.099/46.516/6.693 ms 

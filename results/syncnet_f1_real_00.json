@@ -1,0 +1,2487 @@
+{
+ "what": "SyncNet LSE-C / LSE-D / AV offset via joonson/syncnet_python run_pipeline.py + run_syncnet.py",
+ "metadata": {
+  "machine": "Modal L4",
+  "gpu": "NVIDIA L4",
+  "nvidia_smi": "NVIDIA L4, 620.70.06",
+  "torch": "2.4.1+cu121",
+  "cuda": "12.1",
+  "packages": {
+   "scenedetect": "0.6.7.1",
+   "opencv-python-headless": "4.13.0.92",
+   "python_speech_features": "0.6",
+   "scipy": "1.18.1",
+   "numpy": "2.5.5",
+   "torchvision": "0.19.1"
+  },
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "python": "3.12.16",
+  "syncnet_python_repo": "https://github.com/joonson/syncnet_python (MIT)",
+  "syncnet_python_commit": "907c0b579c2e2d83f0eae1b2ac9e720cde4e5623",
+  "syncnet_python_commit_expected": "907c0b579c2e2d83f0eae1b2ac9e720cde4e5623",
+  "weights_bytes": {
+   "data/syncnet_v2.model": 54573114,
+   "data/example.avi": 1111536,
+   "detectors/s3fd/weights/sfd_face.pth": 89844381
+  },
+  "weights_source": "https://www.robots.ox.ac.uk/~vgg/software/lipsync/data/ (URLs in download_model.sh)",
+  "kao_git": "ce7dfbf-dirty",
+  "command": "python bench/syncnet_eval.py --tag f1_real_00 --no_reference --clips /work/f1/real/038054f9df7310debcd66c8a2b80270f.mp4 /work/f1/real/063d43422fd678ae23175155b8e6acf7.mp4 /work/f1/real/372c5c272ce4fea3ceba79fee7bb8885.mp4 /work/f1/real/228b0223ec508cec7270ce6dfb77f823.mp4 /work/f1/real/466dd0bb1d98b6b47f9e3258d933143c.mp4 /work/f1/real/55826c6753105391d322745880a8dd22.mp4 /work/f1/real/5327c472eadaf22d3557f1d7b2564a4c.mp4 /work/f1/real/18577a93c903231bb127c1a99fa7bff9.mp4 /work/f1/real/193f37accb1f440d49dbf497d220a3c3.mp4 /work/f1/real/083f8b584c13dcf6c4e4a7bff733f2ea.mp4 /work/f1/real/1385eb7ebdf910d671b1c51298b79220.mp4 /work/f1/real/478c9a667244e5d67b1996f841467442.mp4 /work/f1/real/488c8d78502590de81df9df7b98b1f90.mp4 /work/f1/real/05791f5abb2f610a533c87afbaa1f2d2.mp4 /work/f1/real/0774a8198e2114a7111058beffd38ae7.mp4 /work/f1/real/0143fdfc17c9840c2b92a4af8868f7f8.mp4 /work/f1/real/44f69247e7f031460e3e7363f4dde9cb.mp4 /work/f1/real/340793fd9031c5915b5b972478575d5f.mp4 /work/f1/real/49ccd7517b48370ba7c9fee467eec18a.mp4 /work/f1/real/532b5a74993f3aa2be8b942519afb35a.mp4 /work/f1/real/339b5a311672e2ebb7db41ae6dd4a6d8.mp4 /work/f1/real/4165528cc0a78d96213da2d1634de693.mp4 /work/f1/real/132ab594be84c2a868bf76f3595a9a2f.mp4 /work/f1/real/391bbc355496bebc45e1c40b0e1737e5.mp4 /work/f1/real/491e0d6d395385480114a62a7cccb6cd.mp4",
+  "date_wib": "2026-12-05T22:56:24+07:00",
+  "seed": null,
+  "seed_note": "no sampling: detection, tracking and SyncNet are deterministic given the input"
+ },
+ "conversion": {
+  "summary": "Every input is converted by run_pipeline.py to 25 fps video and 16 kHz mono PCM audio. kao's AURA clips are 16 fps (576x576, 24 kHz mono AAC), so their video is RESAMPLED 16 -> 25 fps by ffmpeg frame repetition (-r 25), and the 24 kHz audio is resampled to 16 kHz.",
+  "commands": {
+   "video_to_25fps (run_pipeline.py:267)": "ffmpeg -y -loglevel error -i <input> -qscale:v 2 -async 1 -r 25 <data_dir>/pyavi/<ref>/video.avi",
+   "frames (run_pipeline.py:272)": "ffmpeg -y -loglevel error -i <pyavi>/video.avi -qscale:v 2 -threads 1 -f image2 <pyframes>/%06d.jpg",
+   "audio_16k_mono (run_pipeline.py:278)": "ffmpeg -y -loglevel error -i <pyavi>/video.avi -ac 1 -vn -acodec pcm_s16le -ar 16000 <pyavi>/audio.wav",
+   "crop_audio (run_pipeline.py:159)": "ffmpeg -y -loglevel error -i <pyavi>/audio.wav -ss <start> -to <end> <pytmp>/audio.wav",
+   "crop_mux (run_pipeline.py:170)": "ffmpeg -y -loglevel error -i <crop>t.avi -i <pytmp>/audio.wav -c:v copy -c:a copy <crop>.avi",
+   "syncnet_frames (SyncNetInstance.py:60)": "ffmpeg -y -loglevel error -i <crop>.avi -threads 1 -f image2 <tmp>/%06d.jpg",
+   "syncnet_audio (SyncNetInstance.py:65)": "ffmpeg -y -loglevel error -i <crop>.avi -async 1 -ac 1 -vn -acodec pcm_s16le -ar 16000 <tmp>/audio.wav"
+  },
+  "reference_input_commands": {}
+ },
+ "settings": {
+  "vshift": 15,
+  "default_min_track": 100,
+  "fallback_min_track": 50,
+  "facedet_scale": 0.25,
+  "min_face_size": 100,
+  "batch_size": 20
+ },
+ "definitions": {
+  "lse_d": "min over offsets of frame-mean SyncNet distance (lower is better)",
+  "lse_c": "median minus min of that curve (higher is better)",
+  "av_offset_frames": "vshift - argmin, in 25 fps frames (0.04 s each)"
+ },
+ "clips": [
+  {
+   "name": "038054f9df7310debcd66c8a2b80270f",
+   "input": "/work/f1/real/038054f9df7310debcd66c8a2b80270f.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "13978/583",
+     "duration": "3.086422",
+     "nb_frames": "74"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.136000",
+     "nb_frames": "50"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/038054f9df7310debcd66c8a2b80270f.mp4 --reference 038054f9df7310debcd66c8a2b80270f --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "25/1",
+     "duration": "3.160000",
+     "nb_frames": "79"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.240000",
+     "nb_frames": "90"
+    }
+   ],
+   "frames_25fps": 79,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/038054f9df7310debcd66c8a2b80270f.mp4 --reference 038054f9df7310debcd66c8a2b80270f --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -1,
+     "av_offset_s": -0.04,
+     "lse_d": 10.415,
+     "lse_c": 4.081,
+     "offset_at_search_edge": false,
+     "frames": 79,
+     "first_frame": 0,
+     "syncnet_windows": 74,
+     "mean_face_box_half_size_px": 206.19673468191414,
+     "dist_curve_by_offset": {
+      "15": 14.3564,
+      "14": 14.8156,
+      "13": 15.0406,
+      "12": 14.9919,
+      "11": 14.7883,
+      "10": 14.4966,
+      "9": 14.2055,
+      "8": 14.255,
+      "7": 14.6591,
+      "6": 15.2207,
+      "5": 15.3397,
+      "4": 15.1938,
+      "3": 14.9486,
+      "2": 14.0386,
+      "1": 12.3629,
+      "0": 10.6128,
+      "-1": 10.4155,
+      "-2": 12.3197,
+      "-3": 14.2678,
+      "-4": 15.2759,
+      "-5": 15.5633,
+      "-6": 15.6125,
+      "-7": 15.3516,
+      "-8": 14.8743,
+      "-9": 14.519,
+      "-10": 14.225,
+      "-11": 13.8348,
+      "-12": 13.6139,
+      "-13": 13.446,
+      "-14": 13.4803,
+      "-15": 13.7161
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "063d43422fd678ae23175155b8e6acf7",
+   "input": "/work/f1/real/063d43422fd678ae23175155b8e6acf7.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 942,
+     "height": 628,
+     "r_frame_rate": "24000/1001",
+     "duration": "2.085417",
+     "nb_frames": "50"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.112000",
+     "nb_frames": "34"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/063d43422fd678ae23175155b8e6acf7.mp4 --reference 063d43422fd678ae23175155b8e6acf7 --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 942,
+     "height": 628,
+     "r_frame_rate": "25/1",
+     "duration": "2.160000",
+     "nb_frames": "54"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.196000",
+     "nb_frames": "61"
+    }
+   ],
+   "frames_25fps": 54,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/063d43422fd678ae23175155b8e6acf7.mp4 --reference 063d43422fd678ae23175155b8e6acf7 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -2,
+     "av_offset_s": -0.08,
+     "lse_d": 8.011,
+     "lse_c": 6.39,
+     "offset_at_search_edge": false,
+     "frames": 54,
+     "first_frame": 0,
+     "syncnet_windows": 49,
+     "mean_face_box_half_size_px": 171.61959181891547,
+     "dist_curve_by_offset": {
+      "15": 13.3632,
+      "14": 13.5193,
+      "13": 13.9586,
+      "12": 14.5948,
+      "11": 15.2746,
+      "10": 15.6922,
+      "9": 15.9744,
+      "8": 15.8299,
+      "7": 15.1252,
+      "6": 14.4006,
+      "5": 13.8792,
+      "4": 13.9509,
+      "3": 14.7638,
+      "2": 15.3431,
+      "1": 14.8258,
+      "0": 13.1592,
+      "-1": 10.5589,
+      "-2": 8.0108,
+      "-3": 9.1142,
+      "-4": 12.1255,
+      "-5": 14.1977,
+      "-6": 14.9775,
+      "-7": 14.7223,
+      "-8": 13.6724,
+      "-9": 12.7871,
+      "-10": 13.1988,
+      "-11": 14.2694,
+      "-12": 15.3498,
+      "-13": 15.9378,
+      "-14": 15.716,
+      "-15": 15.0415
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "372c5c272ce4fea3ceba79fee7bb8885",
+   "input": "/work/f1/real/372c5c272ce4fea3ceba79fee7bb8885.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 780,
+     "height": 520,
+     "r_frame_rate": "24000/1001",
+     "duration": "3.920583",
+     "nb_frames": "94"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.904000",
+     "nb_frames": "62"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/372c5c272ce4fea3ceba79fee7bb8885.mp4 --reference 372c5c272ce4fea3ceba79fee7bb8885 --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 780,
+     "height": 520,
+     "r_frame_rate": "25/1",
+     "duration": "4.000000",
+     "nb_frames": "100"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.996000",
+     "nb_frames": "111"
+    }
+   ],
+   "frames_25fps": 100,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/372c5c272ce4fea3ceba79fee7bb8885.mp4 --reference 372c5c272ce4fea3ceba79fee7bb8885 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -2,
+     "av_offset_s": -0.08,
+     "lse_d": 7.9,
+     "lse_c": 5.382,
+     "offset_at_search_edge": false,
+     "frames": 100,
+     "first_frame": 0,
+     "syncnet_windows": 94,
+     "mean_face_box_half_size_px": 117.90376670837402,
+     "dist_curve_by_offset": {
+      "15": 14.4331,
+      "14": 14.2678,
+      "13": 13.8821,
+      "12": 13.5237,
+      "11": 13.1685,
+      "10": 12.755,
+      "9": 12.2747,
+      "8": 12.1643,
+      "7": 12.6946,
+      "6": 13.6725,
+      "5": 14.6951,
+      "4": 15.3569,
+      "3": 15.5709,
+      "2": 15.1079,
+      "1": 13.8155,
+      "0": 11.3717,
+      "-1": 8.385,
+      "-2": 7.8998,
+      "-3": 10.3925,
+      "-4": 12.6733,
+      "-5": 13.8596,
+      "-6": 14.2242,
+      "-7": 14.0977,
+      "-8": 13.7674,
+      "-9": 13.2815,
+      "-10": 12.7697,
+      "-11": 12.4266,
+      "-12": 12.4904,
+      "-13": 12.7741,
+      "-14": 13.2203,
+      "-15": 13.701
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "228b0223ec508cec7270ce6dfb77f823",
+   "input": "/work/f1/real/228b0223ec508cec7270ce6dfb77f823.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 984,
+     "height": 656,
+     "r_frame_rate": "24000/1001",
+     "duration": "2.460792",
+     "nb_frames": "59"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.432000",
+     "nb_frames": "39"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/228b0223ec508cec7270ce6dfb77f823.mp4 --reference 228b0223ec508cec7270ce6dfb77f823 --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 984,
+     "height": 656,
+     "r_frame_rate": "25/1",
+     "duration": "2.560000",
+     "nb_frames": "64"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.520000",
+     "nb_frames": "70"
+    }
+   ],
+   "frames_25fps": 64,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/228b0223ec508cec7270ce6dfb77f823.mp4 --reference 228b0223ec508cec7270ce6dfb77f823 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -1,
+     "av_offset_s": -0.04,
+     "lse_d": 8.697,
+     "lse_c": 5.743,
+     "offset_at_search_edge": false,
+     "frames": 64,
+     "first_frame": 0,
+     "syncnet_windows": 58,
+     "mean_face_box_half_size_px": 144.61944210529327,
+     "dist_curve_by_offset": {
+      "15": 14.2684,
+      "14": 14.3348,
+      "13": 15.0514,
+      "12": 15.5664,
+      "11": 15.5411,
+      "10": 15.3189,
+      "9": 15.2012,
+      "8": 15.3994,
+      "7": 15.5299,
+      "6": 14.9485,
+      "5": 13.7257,
+      "4": 13.6251,
+      "3": 14.4398,
+      "2": 15.0423,
+      "1": 14.1102,
+      "0": 11.4311,
+      "-1": 8.6971,
+      "-2": 9.6363,
+      "-3": 12.6329,
+      "-4": 14.4047,
+      "-5": 13.9623,
+      "-6": 12.3973,
+      "-7": 12.1355,
+      "-8": 13.4696,
+      "-9": 14.6451,
+      "-10": 14.9656,
+      "-11": 14.442,
+      "-12": 14.3141,
+      "-13": 15.0332,
+      "-14": 15.6184,
+      "-15": 15.7592
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "466dd0bb1d98b6b47f9e3258d933143c",
+   "input": "/work/f1/real/466dd0bb1d98b6b47f9e3258d933143c.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1002,
+     "height": 668,
+     "r_frame_rate": "24000/1001",
+     "duration": "2.377375",
+     "nb_frames": "57"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.368000",
+     "nb_frames": "38"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/466dd0bb1d98b6b47f9e3258d933143c.mp4 --reference 466dd0bb1d98b6b47f9e3258d933143c --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 1002,
+     "height": 668,
+     "r_frame_rate": "25/1",
+     "duration": "2.440000",
+     "nb_frames": "61"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.448000",
+     "nb_frames": "68"
+    }
+   ],
+   "frames_25fps": 61,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/466dd0bb1d98b6b47f9e3258d933143c.mp4 --reference 466dd0bb1d98b6b47f9e3258d933143c --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": 0,
+     "av_offset_s": 0.0,
+     "lse_d": 8.416,
+     "lse_c": 5.39,
+     "offset_at_search_edge": false,
+     "frames": 61,
+     "first_frame": 0,
+     "syncnet_windows": 56,
+     "mean_face_box_half_size_px": 160.57027410288327,
+     "dist_curve_by_offset": {
+      "15": 14.1595,
+      "14": 13.8896,
+      "13": 13.4881,
+      "12": 13.2024,
+      "11": 13.3658,
+      "10": 13.9783,
+      "9": 14.0413,
+      "8": 13.8683,
+      "7": 14.1096,
+      "6": 14.2558,
+      "5": 14.1586,
+      "4": 14.4211,
+      "3": 14.828,
+      "2": 13.2845,
+      "1": 10.1566,
+      "0": 8.4156,
+      "-1": 11.0862,
+      "-2": 13.8059,
+      "-3": 14.5248,
+      "-4": 14.4558,
+      "-5": 14.2292,
+      "-6": 13.2898,
+      "-7": 13.3205,
+      "-8": 14.5487,
+      "-9": 14.5984,
+      "-10": 13.5669,
+      "-11": 12.4265,
+      "-12": 12.4036,
+      "-13": 12.9342,
+      "-14": 13.4682,
+      "-15": 13.5725
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "55826c6753105391d322745880a8dd22",
+   "input": "/work/f1/real/55826c6753105391d322745880a8dd22.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1014,
+     "height": 676,
+     "r_frame_rate": "24000/1001",
+     "duration": "2.085417",
+     "nb_frames": "50"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.112000",
+     "nb_frames": "34"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/55826c6753105391d322745880a8dd22.mp4 --reference 55826c6753105391d322745880a8dd22 --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 1014,
+     "height": 676,
+     "r_frame_rate": "25/1",
+     "duration": "2.160000",
+     "nb_frames": "54"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.196000",
+     "nb_frames": "61"
+    }
+   ],
+   "frames_25fps": 54,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/55826c6753105391d322745880a8dd22.mp4 --reference 55826c6753105391d322745880a8dd22 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -1,
+     "av_offset_s": -0.04,
+     "lse_d": 6.726,
+     "lse_c": 7.206,
+     "offset_at_search_edge": false,
+     "frames": 54,
+     "first_frame": 0,
+     "syncnet_windows": 49,
+     "mean_face_box_half_size_px": 159.54273290987368,
+     "dist_curve_by_offset": {
+      "15": 12.9474,
+      "14": 13.8002,
+      "13": 14.8807,
+      "12": 15.5113,
+      "11": 15.5957,
+      "10": 15.1644,
+      "9": 14.5134,
+      "8": 13.8957,
+      "7": 13.5633,
+      "6": 13.6886,
+      "5": 14.3751,
+      "4": 15.2894,
+      "3": 15.7232,
+      "2": 14.8886,
+      "1": 12.6419,
+      "0": 9.1916,
+      "-1": 6.7255,
+      "-2": 8.6736,
+      "-3": 12.2023,
+      "-4": 14.5008,
+      "-5": 15.5084,
+      "-6": 15.4952,
+      "-7": 14.9512,
+      "-8": 14.3043,
+      "-9": 13.9318,
+      "-10": 13.8959,
+      "-11": 14.0234,
+      "-12": 13.9181,
+      "-13": 13.8342,
+      "-14": 13.8487,
+      "-15": 13.5674
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "5327c472eadaf22d3557f1d7b2564a4c",
+   "input": "/work/f1/real/5327c472eadaf22d3557f1d7b2564a4c.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "24/1",
+     "duration": "3.083333",
+     "nb_frames": "74"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.136000",
+     "nb_frames": "50"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/5327c472eadaf22d3557f1d7b2564a4c.mp4 --reference 5327c472eadaf22d3557f1d7b2564a4c --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "25/1",
+     "duration": "3.160000",
+     "nb_frames": "79"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.240000",
+     "nb_frames": "90"
+    }
+   ],
+   "frames_25fps": 79,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/5327c472eadaf22d3557f1d7b2564a4c.mp4 --reference 5327c472eadaf22d3557f1d7b2564a4c --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -3,
+     "av_offset_s": -0.12,
+     "lse_d": 9.648,
+     "lse_c": 5.223,
+     "offset_at_search_edge": false,
+     "frames": 79,
+     "first_frame": 0,
+     "syncnet_windows": 74,
+     "mean_face_box_half_size_px": 164.44693814048284,
+     "dist_curve_by_offset": {
+      "15": 14.5667,
+      "14": 14.6946,
+      "13": 15.2511,
+      "12": 15.6778,
+      "11": 15.6974,
+      "10": 15.4487,
+      "9": 14.871,
+      "8": 14.266,
+      "7": 13.8349,
+      "6": 13.6898,
+      "5": 14.2659,
+      "4": 15.1478,
+      "3": 15.8,
+      "2": 16.3721,
+      "1": 16.9043,
+      "0": 16.7245,
+      "-1": 14.9636,
+      "-2": 11.6364,
+      "-3": 9.6476,
+      "-4": 11.5081,
+      "-5": 14.3401,
+      "-6": 15.8399,
+      "-7": 16.0696,
+      "-8": 15.8526,
+      "-9": 15.6905,
+      "-10": 15.3,
+      "-11": 14.4302,
+      "-12": 13.4517,
+      "-13": 13.2128,
+      "-14": 13.6028,
+      "-15": 14.5759
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "18577a93c903231bb127c1a99fa7bff9",
+   "input": "/work/f1/real/18577a93c903231bb127c1a99fa7bff9.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 642,
+     "height": 428,
+     "r_frame_rate": "25/1",
+     "duration": "2.240000",
+     "nb_frames": "56"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.304000",
+     "nb_frames": "37"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/18577a93c903231bb127c1a99fa7bff9.mp4 --reference 18577a93c903231bb127c1a99fa7bff9 --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 642,
+     "height": 428,
+     "r_frame_rate": "25/1",
+     "duration": "2.320000",
+     "nb_frames": "58"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.376000",
+     "nb_frames": "66"
+    }
+   ],
+   "frames_25fps": 58,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/18577a93c903231bb127c1a99fa7bff9.mp4 --reference 18577a93c903231bb127c1a99fa7bff9 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -1,
+     "av_offset_s": -0.04,
+     "lse_d": 9.422,
+     "lse_c": 4.773,
+     "offset_at_search_edge": false,
+     "frames": 58,
+     "first_frame": 0,
+     "syncnet_windows": 53,
+     "mean_face_box_half_size_px": 166.38077078194453,
+     "dist_curve_by_offset": {
+      "15": 14.1267,
+      "14": 14.5611,
+      "13": 14.1943,
+      "12": 13.6327,
+      "11": 13.7073,
+      "10": 14.0702,
+      "9": 14.6228,
+      "8": 15.0727,
+      "7": 15.0036,
+      "6": 14.4958,
+      "5": 13.876,
+      "4": 13.9247,
+      "3": 14.63,
+      "2": 14.5833,
+      "1": 12.9137,
+      "0": 10.4353,
+      "-1": 9.4217,
+      "-2": 11.617,
+      "-3": 14.4699,
+      "-4": 15.9195,
+      "-5": 16.0835,
+      "-6": 15.3891,
+      "-7": 14.592,
+      "-8": 14.6161,
+      "-9": 15.0296,
+      "-10": 14.9651,
+      "-11": 14.0122,
+      "-12": 12.7254,
+      "-13": 12.0676,
+      "-14": 12.3718,
+      "-15": 13.0152
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "193f37accb1f440d49dbf497d220a3c3",
+   "input": "/work/f1/real/193f37accb1f440d49dbf497d220a3c3.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 942,
+     "height": 628,
+     "r_frame_rate": "24000/1001",
+     "duration": "3.086417",
+     "nb_frames": "74"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.136000",
+     "nb_frames": "50"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/193f37accb1f440d49dbf497d220a3c3.mp4 --reference 193f37accb1f440d49dbf497d220a3c3 --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 942,
+     "height": 628,
+     "r_frame_rate": "25/1",
+     "duration": "3.160000",
+     "nb_frames": "79"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.240000",
+     "nb_frames": "90"
+    }
+   ],
+   "frames_25fps": 79,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/193f37accb1f440d49dbf497d220a3c3.mp4 --reference 193f37accb1f440d49dbf497d220a3c3 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -2,
+     "av_offset_s": -0.08,
+     "lse_d": 8.297,
+     "lse_c": 5.581,
+     "offset_at_search_edge": false,
+     "frames": 79,
+     "first_frame": 0,
+     "syncnet_windows": 74,
+     "mean_face_box_half_size_px": 215.7034771110438,
+     "dist_curve_by_offset": {
+      "15": 12.9169,
+      "14": 13.0989,
+      "13": 13.8525,
+      "12": 14.2561,
+      "11": 14.1173,
+      "10": 14.0791,
+      "9": 14.3055,
+      "8": 13.8782,
+      "7": 12.3082,
+      "6": 11.2291,
+      "5": 12.4137,
+      "4": 13.9534,
+      "3": 14.6127,
+      "2": 14.6917,
+      "1": 14.3739,
+      "0": 13.1446,
+      "-1": 10.3064,
+      "-2": 8.2973,
+      "-3": 10.635,
+      "-4": 13.7181,
+      "-5": 15.1229,
+      "-6": 15.066,
+      "-7": 14.5279,
+      "-8": 13.8718,
+      "-9": 12.7388,
+      "-10": 12.1003,
+      "-11": 12.6301,
+      "-12": 13.9794,
+      "-13": 14.6672,
+      "-14": 14.4484,
+      "-15": 14.1986
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "083f8b584c13dcf6c4e4a7bff733f2ea",
+   "input": "/work/f1/real/083f8b584c13dcf6c4e4a7bff733f2ea.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "2997/125",
+     "duration": "3.294962",
+     "nb_frames": "79"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.264000",
+     "nb_frames": "52"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/083f8b584c13dcf6c4e4a7bff733f2ea.mp4 --reference 083f8b584c13dcf6c4e4a7bff733f2ea --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "25/1",
+     "duration": "3.360000",
+     "nb_frames": "84"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.348000",
+     "nb_frames": "93"
+    }
+   ],
+   "frames_25fps": 84,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/083f8b584c13dcf6c4e4a7bff733f2ea.mp4 --reference 083f8b584c13dcf6c4e4a7bff733f2ea --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -2,
+     "av_offset_s": -0.08,
+     "lse_d": 8.736,
+     "lse_c": 4.885,
+     "offset_at_search_edge": false,
+     "frames": 84,
+     "first_frame": 0,
+     "syncnet_windows": 78,
+     "mean_face_box_half_size_px": 285.726624080113,
+     "dist_curve_by_offset": {
+      "15": 13.6209,
+      "14": 13.2349,
+      "13": 13.3307,
+      "12": 13.8818,
+      "11": 14.3064,
+      "10": 14.4054,
+      "9": 14.342,
+      "8": 14.1514,
+      "7": 13.7965,
+      "6": 13.4121,
+      "5": 13.3237,
+      "4": 13.8639,
+      "3": 14.7149,
+      "2": 14.9568,
+      "1": 14.0244,
+      "0": 11.7933,
+      "-1": 8.9805,
+      "-2": 8.7358,
+      "-3": 10.957,
+      "-4": 13.1146,
+      "-5": 14.1297,
+      "-6": 14.0913,
+      "-7": 13.452,
+      "-8": 12.8705,
+      "-9": 12.4394,
+      "-10": 12.5994,
+      "-11": 13.67,
+      "-12": 14.2923,
+      "-13": 14.2206,
+      "-14": 13.6117,
+      "-15": 12.9202
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "1385eb7ebdf910d671b1c51298b79220",
+   "input": "/work/f1/real/1385eb7ebdf910d671b1c51298b79220.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "24000/1001",
+     "duration": "2.669333",
+     "nb_frames": "64"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.688000",
+     "nb_frames": "43"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/1385eb7ebdf910d671b1c51298b79220.mp4 --reference 1385eb7ebdf910d671b1c51298b79220 --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "25/1",
+     "duration": "2.760000",
+     "nb_frames": "69"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.772000",
+     "nb_frames": "77"
+    }
+   ],
+   "frames_25fps": 69,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/1385eb7ebdf910d671b1c51298b79220.mp4 --reference 1385eb7ebdf910d671b1c51298b79220 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -3,
+     "av_offset_s": -0.12,
+     "lse_d": 8.232,
+     "lse_c": 6.953,
+     "offset_at_search_edge": false,
+     "frames": 69,
+     "first_frame": 0,
+     "syncnet_windows": 64,
+     "mean_face_box_half_size_px": 208.45333386849666,
+     "dist_curve_by_offset": {
+      "15": 15.0646,
+      "14": 15.0795,
+      "13": 15.0908,
+      "12": 15.2684,
+      "11": 15.4407,
+      "10": 15.8759,
+      "9": 16.1663,
+      "8": 16.0564,
+      "7": 15.764,
+      "6": 15.2819,
+      "5": 15.1675,
+      "4": 15.2078,
+      "3": 15.1567,
+      "2": 14.5962,
+      "1": 13.4898,
+      "0": 11.6978,
+      "-1": 9.9019,
+      "-2": 8.6523,
+      "-3": 8.2321,
+      "-4": 9.4481,
+      "-5": 11.3528,
+      "-6": 13.1596,
+      "-7": 14.4865,
+      "-8": 15.1851,
+      "-9": 15.4327,
+      "-10": 15.7373,
+      "-11": 15.8841,
+      "-12": 15.9423,
+      "-13": 15.9103,
+      "-14": 15.6606,
+      "-15": 15.2389
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "478c9a667244e5d67b1996f841467442",
+   "input": "/work/f1/real/478c9a667244e5d67b1996f841467442.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 738,
+     "height": 492,
+     "r_frame_rate": "24000/1001",
+     "duration": "2.669333",
+     "nb_frames": "64"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.688000",
+     "nb_frames": "43"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/478c9a667244e5d67b1996f841467442.mp4 --reference 478c9a667244e5d67b1996f841467442 --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 738,
+     "height": 492,
+     "r_frame_rate": "25/1",
+     "duration": "2.760000",
+     "nb_frames": "69"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.772000",
+     "nb_frames": "77"
+    }
+   ],
+   "frames_25fps": 69,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/478c9a667244e5d67b1996f841467442.mp4 --reference 478c9a667244e5d67b1996f841467442 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -1,
+     "av_offset_s": -0.04,
+     "lse_d": 6.925,
+     "lse_c": 6.415,
+     "offset_at_search_edge": false,
+     "frames": 69,
+     "first_frame": 0,
+     "syncnet_windows": 64,
+     "mean_face_box_half_size_px": 111.95000883461772,
+     "dist_curve_by_offset": {
+      "15": 13.3785,
+      "14": 13.3396,
+      "13": 13.4419,
+      "12": 13.6209,
+      "11": 14.2014,
+      "10": 14.8128,
+      "9": 14.8526,
+      "8": 14.2351,
+      "7": 13.6415,
+      "6": 13.4814,
+      "5": 12.962,
+      "4": 12.618,
+      "3": 13.1007,
+      "2": 13.6202,
+      "1": 12.8755,
+      "0": 10.0338,
+      "-1": 6.9249,
+      "-2": 8.0405,
+      "-3": 11.1,
+      "-4": 12.7168,
+      "-5": 13.3077,
+      "-6": 13.3155,
+      "-7": 12.8495,
+      "-8": 12.5046,
+      "-9": 12.6792,
+      "-10": 13.1725,
+      "-11": 13.5644,
+      "-12": 13.7101,
+      "-13": 13.9991,
+      "-14": 14.1666,
+      "-15": 14.1334
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "488c8d78502590de81df9df7b98b1f90",
+   "input": "/work/f1/real/488c8d78502590de81df9df7b98b1f90.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "24000/1001",
+     "duration": "1.960292",
+     "nb_frames": "47"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "1.984000",
+     "nb_frames": "32"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/488c8d78502590de81df9df7b98b1f90.mp4 --reference 488c8d78502590de81df9df7b98b1f90 --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "25/1",
+     "duration": "2.040000",
+     "nb_frames": "51"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.088000",
+     "nb_frames": "58"
+    }
+   ],
+   "frames_25fps": 51,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/488c8d78502590de81df9df7b98b1f90.mp4 --reference 488c8d78502590de81df9df7b98b1f90 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -1,
+     "av_offset_s": -0.04,
+     "lse_d": 8.664,
+     "lse_c": 6.039,
+     "offset_at_search_edge": false,
+     "frames": 51,
+     "first_frame": 0,
+     "syncnet_windows": 46,
+     "mean_face_box_half_size_px": 254.65805114016814,
+     "dist_curve_by_offset": {
+      "15": 15.4368,
+      "14": 15.035,
+      "13": 13.7243,
+      "12": 12.7814,
+      "11": 13.1082,
+      "10": 14.6783,
+      "9": 16.04,
+      "8": 16.0767,
+      "7": 15.233,
+      "6": 14.7034,
+      "5": 15.2809,
+      "4": 16.4082,
+      "3": 17.1987,
+      "2": 16.5521,
+      "1": 13.9939,
+      "0": 10.7063,
+      "-1": 8.6639,
+      "-2": 10.0407,
+      "-3": 13.6726,
+      "-4": 16.3619,
+      "-5": 17.4574,
+      "-6": 16.9398,
+      "-7": 15.5212,
+      "-8": 14.2134,
+      "-9": 13.8361,
+      "-10": 14.0273,
+      "-11": 13.9772,
+      "-12": 13.9746,
+      "-13": 14.6619,
+      "-14": 15.0103,
+      "-15": 14.8635
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "05791f5abb2f610a533c87afbaa1f2d2",
+   "input": "/work/f1/real/05791f5abb2f610a533c87afbaa1f2d2.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "24/1",
+     "duration": "2.708333",
+     "nb_frames": "65"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.688000",
+     "nb_frames": "43"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/05791f5abb2f610a533c87afbaa1f2d2.mp4 --reference 05791f5abb2f610a533c87afbaa1f2d2 --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "25/1",
+     "duration": "2.800000",
+     "nb_frames": "70"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.772000",
+     "nb_frames": "77"
+    }
+   ],
+   "frames_25fps": 70,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/05791f5abb2f610a533c87afbaa1f2d2.mp4 --reference 05791f5abb2f610a533c87afbaa1f2d2 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -2,
+     "av_offset_s": -0.08,
+     "lse_d": 7.834,
+     "lse_c": 6.443,
+     "offset_at_search_edge": false,
+     "frames": 70,
+     "first_frame": 0,
+     "syncnet_windows": 64,
+     "mean_face_box_half_size_px": 212.14370174407958,
+     "dist_curve_by_offset": {
+      "15": 13.1061,
+      "14": 12.9682,
+      "13": 12.5906,
+      "12": 12.9913,
+      "11": 13.854,
+      "10": 14.6308,
+      "9": 14.9842,
+      "8": 14.9897,
+      "7": 15.2255,
+      "6": 15.3451,
+      "5": 15.2696,
+      "4": 14.9175,
+      "3": 14.565,
+      "2": 14.2945,
+      "1": 13.3637,
+      "0": 10.9699,
+      "-1": 8.0044,
+      "-2": 7.8336,
+      "-3": 10.7366,
+      "-4": 13.07,
+      "-5": 13.8346,
+      "-6": 13.8267,
+      "-7": 14.0942,
+      "-8": 14.5078,
+      "-9": 14.6995,
+      "-10": 14.7302,
+      "-11": 15.1316,
+      "-12": 15.7106,
+      "-13": 15.3654,
+      "-14": 14.2764,
+      "-15": 13.1485
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "0774a8198e2114a7111058beffd38ae7",
+   "input": "/work/f1/real/0774a8198e2114a7111058beffd38ae7.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 804,
+     "height": 536,
+     "r_frame_rate": "24000/1001",
+     "duration": "4.796458",
+     "nb_frames": "115"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "4.864000",
+     "nb_frames": "77"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/0774a8198e2114a7111058beffd38ae7.mp4 --reference 0774a8198e2114a7111058beffd38ae7 --data_dir /tmp/syncnet_work --overwrite --min_track 100",
+   "min_track": 100,
+   "min_track_is_default": true,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 804,
+     "height": 536,
+     "r_frame_rate": "25/1",
+     "duration": "4.880000",
+     "nb_frames": "122"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "4.968000",
+     "nb_frames": "138"
+    }
+   ],
+   "frames_25fps": 122,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/0774a8198e2114a7111058beffd38ae7.mp4 --reference 0774a8198e2114a7111058beffd38ae7 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -1,
+     "av_offset_s": -0.04,
+     "lse_d": 9.484,
+     "lse_c": 3.724,
+     "offset_at_search_edge": false,
+     "frames": 122,
+     "first_frame": 0,
+     "syncnet_windows": 117,
+     "mean_face_box_half_size_px": 207.99559890442208,
+     "dist_curve_by_offset": {
+      "15": 13.9367,
+      "14": 13.6487,
+      "13": 13.3909,
+      "12": 13.1526,
+      "11": 12.9145,
+      "10": 13.0334,
+      "9": 13.2278,
+      "8": 13.2528,
+      "7": 13.0759,
+      "6": 13.2411,
+      "5": 13.2855,
+      "4": 13.2647,
+      "3": 13.4371,
+      "2": 13.6948,
+      "1": 12.9855,
+      "0": 11.2284,
+      "-1": 9.4843,
+      "-2": 9.8653,
+      "-3": 11.8039,
+      "-4": 13.2398,
+      "-5": 13.8174,
+      "-6": 13.785,
+      "-7": 13.382,
+      "-8": 12.9652,
+      "-9": 12.8183,
+      "-10": 12.4736,
+      "-11": 12.602,
+      "-12": 13.2082,
+      "-13": 13.2718,
+      "-14": 13.0324,
+      "-15": 12.9063
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "0143fdfc17c9840c2b92a4af8868f7f8",
+   "input": "/work/f1/real/0143fdfc17c9840c2b92a4af8868f7f8.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 864,
+     "height": 576,
+     "r_frame_rate": "24000/1001",
+     "duration": "2.961292",
+     "nb_frames": "71"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.008000",
+     "nb_frames": "48"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/0143fdfc17c9840c2b92a4af8868f7f8.mp4 --reference 0143fdfc17c9840c2b92a4af8868f7f8 --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 864,
+     "height": 576,
+     "r_frame_rate": "25/1",
+     "duration": "3.040000",
+     "nb_frames": "76"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.096000",
+     "nb_frames": "86"
+    }
+   ],
+   "frames_25fps": 76,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/0143fdfc17c9840c2b92a4af8868f7f8.mp4 --reference 0143fdfc17c9840c2b92a4af8868f7f8 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": 0,
+     "av_offset_s": 0.0,
+     "lse_d": 7.672,
+     "lse_c": 6.202,
+     "offset_at_search_edge": false,
+     "frames": 76,
+     "first_frame": 0,
+     "syncnet_windows": 71,
+     "mean_face_box_half_size_px": 134.4765708822953,
+     "dist_curve_by_offset": {
+      "15": 13.1771,
+      "14": 13.4364,
+      "13": 13.771,
+      "12": 13.8846,
+      "11": 13.9805,
+      "10": 14.0998,
+      "9": 14.0591,
+      "8": 14.1608,
+      "7": 14.9192,
+      "6": 15.5765,
+      "5": 15.1418,
+      "4": 13.9279,
+      "3": 13.0056,
+      "2": 12.0099,
+      "1": 10.0531,
+      "0": 7.6725,
+      "-1": 7.9429,
+      "-2": 10.5834,
+      "-3": 12.76,
+      "-4": 13.8681,
+      "-5": 14.5087,
+      "-6": 15.0516,
+      "-7": 15.2907,
+      "-8": 15.1036,
+      "-9": 14.5046,
+      "-10": 13.9503,
+      "-11": 13.7656,
+      "-12": 13.6086,
+      "-13": 13.5865,
+      "-14": 13.8533,
+      "-15": 13.8748
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "44f69247e7f031460e3e7363f4dde9cb",
+   "input": "/work/f1/real/44f69247e7f031460e3e7363f4dde9cb.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "2997/125",
+     "duration": "2.335669",
+     "nb_frames": "56"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.368000",
+     "nb_frames": "38"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/44f69247e7f031460e3e7363f4dde9cb.mp4 --reference 44f69247e7f031460e3e7363f4dde9cb --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "25/1",
+     "duration": "2.400000",
+     "nb_frames": "60"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.448000",
+     "nb_frames": "68"
+    }
+   ],
+   "frames_25fps": 60,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/44f69247e7f031460e3e7363f4dde9cb.mp4 --reference 44f69247e7f031460e3e7363f4dde9cb --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -4,
+     "av_offset_s": -0.16,
+     "lse_d": 8.998,
+     "lse_c": 5.213,
+     "offset_at_search_edge": false,
+     "frames": 60,
+     "first_frame": 0,
+     "syncnet_windows": 55,
+     "mean_face_box_half_size_px": 227.13350098927816,
+     "dist_curve_by_offset": {
+      "15": 13.2993,
+      "14": 14.2105,
+      "13": 14.5454,
+      "12": 14.4569,
+      "11": 14.0827,
+      "10": 13.7575,
+      "9": 13.3244,
+      "8": 12.934,
+      "7": 13.3191,
+      "6": 13.5525,
+      "5": 13.9031,
+      "4": 14.5822,
+      "3": 15.1723,
+      "2": 15.2993,
+      "1": 15.1659,
+      "0": 15.3647,
+      "-1": 14.5048,
+      "-2": 12.1094,
+      "-3": 9.2307,
+      "-4": 8.998,
+      "-5": 11.9418,
+      "-6": 14.2657,
+      "-7": 15.1203,
+      "-8": 15.2374,
+      "-9": 15.1155,
+      "-10": 14.9226,
+      "-11": 14.6281,
+      "-12": 14.3672,
+      "-13": 14.1116,
+      "-14": 13.522,
+      "-15": 12.7718
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "340793fd9031c5915b5b972478575d5f",
+   "input": "/work/f1/real/340793fd9031c5915b5b972478575d5f.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 942,
+     "height": 628,
+     "r_frame_rate": "24000/1001",
+     "duration": "2.752750",
+     "nb_frames": "66"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.752000",
+     "nb_frames": "44"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/340793fd9031c5915b5b972478575d5f.mp4 --reference 340793fd9031c5915b5b972478575d5f --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 942,
+     "height": 628,
+     "r_frame_rate": "25/1",
+     "duration": "2.840000",
+     "nb_frames": "71"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.844000",
+     "nb_frames": "79"
+    }
+   ],
+   "frames_25fps": 71,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/340793fd9031c5915b5b972478575d5f.mp4 --reference 340793fd9031c5915b5b972478575d5f --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -1,
+     "av_offset_s": -0.04,
+     "lse_d": 7.875,
+     "lse_c": 5.934,
+     "offset_at_search_edge": false,
+     "frames": 71,
+     "first_frame": 0,
+     "syncnet_windows": 66,
+     "mean_face_box_half_size_px": 142.7618668784558,
+     "dist_curve_by_offset": {
+      "15": 14.6632,
+      "14": 14.6398,
+      "13": 14.1563,
+      "12": 14.1496,
+      "11": 13.9476,
+      "10": 13.4096,
+      "9": 13.0249,
+      "8": 13.2388,
+      "7": 13.6312,
+      "6": 13.7622,
+      "5": 13.7793,
+      "4": 13.8961,
+      "3": 13.9915,
+      "2": 13.5854,
+      "1": 12.1221,
+      "0": 9.5655,
+      "-1": 7.8748,
+      "-2": 9.161,
+      "-3": 11.1796,
+      "-4": 13.1509,
+      "-5": 14.2605,
+      "-6": 14.8753,
+      "-7": 14.7459,
+      "-8": 14.3843,
+      "-9": 13.9755,
+      "-10": 13.9199,
+      "-11": 14.0791,
+      "-12": 14.0528,
+      "-13": 13.8089,
+      "-14": 13.3897,
+      "-15": 13.3725
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "49ccd7517b48370ba7c9fee467eec18a",
+   "input": "/work/f1/real/49ccd7517b48370ba7c9fee467eec18a.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1062,
+     "height": 708,
+     "r_frame_rate": "24000/1001",
+     "duration": "3.461792",
+     "nb_frames": "83"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.520000",
+     "nb_frames": "56"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/49ccd7517b48370ba7c9fee467eec18a.mp4 --reference 49ccd7517b48370ba7c9fee467eec18a --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 1062,
+     "height": 708,
+     "r_frame_rate": "25/1",
+     "duration": "3.560000",
+     "nb_frames": "89"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "3.600000",
+     "nb_frames": "100"
+    }
+   ],
+   "frames_25fps": 89,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/49ccd7517b48370ba7c9fee467eec18a.mp4 --reference 49ccd7517b48370ba7c9fee467eec18a --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -1,
+     "av_offset_s": -0.04,
+     "lse_d": 7.718,
+     "lse_c": 5.817,
+     "offset_at_search_edge": false,
+     "frames": 89,
+     "first_frame": 0,
+     "syncnet_windows": 84,
+     "mean_face_box_half_size_px": 126.86985037300025,
+     "dist_curve_by_offset": {
+      "15": 13.3341,
+      "14": 13.9397,
+      "13": 13.9531,
+      "12": 13.2375,
+      "11": 12.574,
+      "10": 12.4364,
+      "9": 13.3853,
+      "8": 14.4677,
+      "7": 14.2798,
+      "6": 13.3199,
+      "5": 13.1549,
+      "4": 14.4536,
+      "3": 15.9611,
+      "2": 16.493,
+      "1": 15.125,
+      "0": 11.3799,
+      "-1": 7.7179,
+      "-2": 9.5821,
+      "-3": 13.0845,
+      "-4": 14.6326,
+      "-5": 14.7913,
+      "-6": 14.3714,
+      "-7": 14.069,
+      "-8": 14.2904,
+      "-9": 14.5255,
+      "-10": 13.7823,
+      "-11": 12.5528,
+      "-12": 11.6525,
+      "-13": 12.1341,
+      "-14": 13.0349,
+      "-15": 13.5349
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "532b5a74993f3aa2be8b942519afb35a",
+   "input": "/work/f1/real/532b5a74993f3aa2be8b942519afb35a.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "24000/1001",
+     "duration": "2.168833",
+     "nb_frames": "52"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.176000",
+     "nb_frames": "35"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/532b5a74993f3aa2be8b942519afb35a.mp4 --reference 532b5a74993f3aa2be8b942519afb35a --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "25/1",
+     "duration": "2.240000",
+     "nb_frames": "56"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.268000",
+     "nb_frames": "63"
+    }
+   ],
+   "frames_25fps": 56,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/532b5a74993f3aa2be8b942519afb35a.mp4 --reference 532b5a74993f3aa2be8b942519afb35a --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -1,
+     "av_offset_s": -0.04,
+     "lse_d": 8.904,
+     "lse_c": 4.851,
+     "offset_at_search_edge": false,
+     "frames": 56,
+     "first_frame": 0,
+     "syncnet_windows": 51,
+     "mean_face_box_half_size_px": 173.087322643825,
+     "dist_curve_by_offset": {
+      "15": 13.2004,
+      "14": 13.6015,
+      "13": 13.9648,
+      "12": 14.4634,
+      "11": 14.6801,
+      "10": 14.184,
+      "9": 13.2954,
+      "8": 12.4746,
+      "7": 12.3577,
+      "6": 13.6464,
+      "5": 14.9433,
+      "4": 15.7493,
+      "3": 16.1173,
+      "2": 16.0023,
+      "1": 14.73,
+      "0": 11.7918,
+      "-1": 8.9036,
+      "-2": 9.312,
+      "-3": 11.677,
+      "-4": 13.481,
+      "-5": 14.4834,
+      "-6": 14.9363,
+      "-7": 15.2997,
+      "-8": 15.3275,
+      "-9": 14.6316,
+      "-10": 13.992,
+      "-11": 13.7545,
+      "-12": 13.227,
+      "-13": 12.3444,
+      "-14": 12.1857,
+      "-15": 12.8943
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "339b5a311672e2ebb7db41ae6dd4a6d8",
+   "input": "/work/f1/real/339b5a311672e2ebb7db41ae6dd4a6d8.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 786,
+     "height": 786,
+     "r_frame_rate": "25/1",
+     "duration": "12.920000",
+     "nb_frames": "323"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "12.928000",
+     "nb_frames": "203"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/339b5a311672e2ebb7db41ae6dd4a6d8.mp4 --reference 339b5a311672e2ebb7db41ae6dd4a6d8 --data_dir /tmp/syncnet_work --overwrite --min_track 100",
+   "min_track": 100,
+   "min_track_is_default": true,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 786,
+     "height": 786,
+     "r_frame_rate": "25/1",
+     "duration": "13.000000",
+     "nb_frames": "325"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "13.032000",
+     "nb_frames": "362"
+    }
+   ],
+   "frames_25fps": 325,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/339b5a311672e2ebb7db41ae6dd4a6d8.mp4 --reference 339b5a311672e2ebb7db41ae6dd4a6d8 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -2,
+     "av_offset_s": -0.08,
+     "lse_d": 7.136,
+     "lse_c": 7.879,
+     "offset_at_search_edge": false,
+     "frames": 325,
+     "first_frame": 0,
+     "syncnet_windows": 320,
+     "mean_face_box_half_size_px": 246.60883053706243,
+     "dist_curve_by_offset": {
+      "15": 15.7755,
+      "14": 14.793,
+      "13": 14.7763,
+      "12": 15.5243,
+      "11": 16.0699,
+      "10": 15.9588,
+      "9": 15.4827,
+      "8": 14.9156,
+      "7": 14.5588,
+      "6": 14.6172,
+      "5": 14.8115,
+      "4": 15.1276,
+      "3": 15.5959,
+      "2": 16.0279,
+      "1": 15.6628,
+      "0": 13.3394,
+      "-1": 9.3472,
+      "-2": 7.1364,
+      "-3": 10.547,
+      "-4": 14.2426,
+      "-5": 16.1142,
+      "-6": 16.2901,
+      "-7": 15.6464,
+      "-8": 15.0152,
+      "-9": 14.6831,
+      "-10": 14.5843,
+      "-11": 14.6486,
+      "-12": 14.904,
+      "-13": 15.2714,
+      "-14": 15.4921,
+      "-15": 15.3587
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "4165528cc0a78d96213da2d1634de693",
+   "input": "/work/f1/real/4165528cc0a78d96213da2d1634de693.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 698,
+     "height": 698,
+     "r_frame_rate": "25/1",
+     "duration": "8.640000",
+     "nb_frames": "216"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "8.640000",
+     "nb_frames": "136"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/4165528cc0a78d96213da2d1634de693.mp4 --reference 4165528cc0a78d96213da2d1634de693 --data_dir /tmp/syncnet_work --overwrite --min_track 100",
+   "min_track": 100,
+   "min_track_is_default": true,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 698,
+     "height": 698,
+     "r_frame_rate": "25/1",
+     "duration": "8.720000",
+     "nb_frames": "218"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "8.712000",
+     "nb_frames": "242"
+    }
+   ],
+   "frames_25fps": 218,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/4165528cc0a78d96213da2d1634de693.mp4 --reference 4165528cc0a78d96213da2d1634de693 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -4,
+     "av_offset_s": -0.16,
+     "lse_d": 7.806,
+     "lse_c": 7.124,
+     "offset_at_search_edge": false,
+     "frames": 218,
+     "first_frame": 0,
+     "syncnet_windows": 212,
+     "mean_face_box_half_size_px": 186.33985305926123,
+     "dist_curve_by_offset": {
+      "15": 15.3294,
+      "14": 14.9601,
+      "13": 14.4094,
+      "12": 14.2758,
+      "11": 14.5423,
+      "10": 14.7619,
+      "9": 14.556,
+      "8": 14.3924,
+      "7": 14.8799,
+      "6": 15.3833,
+      "5": 15.4766,
+      "4": 15.263,
+      "3": 15.251,
+      "2": 15.2964,
+      "1": 15.2655,
+      "0": 15.0579,
+      "-1": 14.1995,
+      "-2": 12.0798,
+      "-3": 9.008,
+      "-4": 7.8056,
+      "-5": 10.5577,
+      "-6": 13.3531,
+      "-7": 14.942,
+      "-8": 15.6477,
+      "-9": 15.8526,
+      "-10": 15.7273,
+      "-11": 15.3512,
+      "-12": 15.0442,
+      "-13": 14.9291,
+      "-14": 14.6832,
+      "-15": 14.2397
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "132ab594be84c2a868bf76f3595a9a2f",
+   "input": "/work/f1/real/132ab594be84c2a868bf76f3595a9a2f.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "24000/1001",
+     "duration": "2.293958",
+     "nb_frames": "55"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.304000",
+     "nb_frames": "37"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/132ab594be84c2a868bf76f3595a9a2f.mp4 --reference 132ab594be84c2a868bf76f3595a9a2f --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "25/1",
+     "duration": "2.360000",
+     "nb_frames": "59"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.376000",
+     "nb_frames": "66"
+    }
+   ],
+   "frames_25fps": 59,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/132ab594be84c2a868bf76f3595a9a2f.mp4 --reference 132ab594be84c2a868bf76f3595a9a2f --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -3,
+     "av_offset_s": -0.12,
+     "lse_d": 8.621,
+     "lse_c": 5.262,
+     "offset_at_search_edge": false,
+     "frames": 59,
+     "first_frame": 0,
+     "syncnet_windows": 54,
+     "mean_face_box_half_size_px": 243.19563647852107,
+     "dist_curve_by_offset": {
+      "15": 14.2833,
+      "14": 14.4566,
+      "13": 14.4005,
+      "12": 13.8838,
+      "11": 12.9491,
+      "10": 12.3427,
+      "9": 12.3145,
+      "8": 12.8261,
+      "7": 13.4739,
+      "6": 13.6666,
+      "5": 13.5486,
+      "4": 13.6544,
+      "3": 14.2367,
+      "2": 14.6907,
+      "1": 14.5912,
+      "0": 13.7668,
+      "-1": 12.1609,
+      "-2": 10.1676,
+      "-3": 8.6215,
+      "-4": 9.4877,
+      "-5": 11.2859,
+      "-6": 13.1005,
+      "-7": 14.151,
+      "-8": 14.56,
+      "-9": 14.563,
+      "-10": 14.4164,
+      "-11": 14.3722,
+      "-12": 14.6768,
+      "-13": 14.9433,
+      "-14": 14.7898,
+      "-15": 14.0723
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "391bbc355496bebc45e1c40b0e1737e5",
+   "input": "/work/f1/real/391bbc355496bebc45e1c40b0e1737e5.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 984,
+     "height": 656,
+     "r_frame_rate": "24000/1001",
+     "duration": "2.711042",
+     "nb_frames": "65"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.752000",
+     "nb_frames": "44"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/391bbc355496bebc45e1c40b0e1737e5.mp4 --reference 391bbc355496bebc45e1c40b0e1737e5 --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 984,
+     "height": 656,
+     "r_frame_rate": "25/1",
+     "duration": "2.800000",
+     "nb_frames": "70"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.844000",
+     "nb_frames": "79"
+    }
+   ],
+   "frames_25fps": 70,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/391bbc355496bebc45e1c40b0e1737e5.mp4 --reference 391bbc355496bebc45e1c40b0e1737e5 --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -3,
+     "av_offset_s": -0.12,
+     "lse_d": 8.905,
+     "lse_c": 4.64,
+     "offset_at_search_edge": false,
+     "frames": 70,
+     "first_frame": 0,
+     "syncnet_windows": 65,
+     "mean_face_box_half_size_px": 131.81252604893277,
+     "dist_curve_by_offset": {
+      "15": 13.8297,
+      "14": 13.7257,
+      "13": 12.4968,
+      "12": 12.1259,
+      "11": 12.8444,
+      "10": 13.3381,
+      "9": 13.5722,
+      "8": 13.8634,
+      "7": 13.9692,
+      "6": 13.7624,
+      "5": 13.2102,
+      "4": 12.8635,
+      "3": 13.1912,
+      "2": 14.0526,
+      "1": 14.5844,
+      "0": 14.4528,
+      "-1": 12.2725,
+      "-2": 9.114,
+      "-3": 8.905,
+      "-4": 11.906,
+      "-5": 14.1549,
+      "-6": 14.7047,
+      "-7": 14.9767,
+      "-8": 14.9226,
+      "-9": 13.9647,
+      "-10": 12.7235,
+      "-11": 12.4629,
+      "-12": 12.8382,
+      "-13": 13.2473,
+      "-14": 13.5897,
+      "-15": 13.5447
+     }
+    }
+   ],
+   "n_tracks": 1
+  },
+  {
+   "name": "491e0d6d395385480114a62a7cccb6cd",
+   "input": "/work/f1/real/491e0d6d395385480114a62a7cccb6cd.mp4",
+   "input_probe": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "13978/583",
+     "duration": "2.127128",
+     "nb_frames": "51"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.112000",
+     "nb_frames": "34"
+    }
+   ],
+   "pipeline_cmd": "run_pipeline.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/491e0d6d395385480114a62a7cccb6cd.mp4 --reference 491e0d6d395385480114a62a7cccb6cd --data_dir /tmp/syncnet_work --overwrite --min_track 50",
+   "min_track": 50,
+   "min_track_is_default": false,
+   "converted_25fps_probe": [
+    {
+     "codec_name": "mpeg4",
+     "codec_type": "video",
+     "width": 1080,
+     "height": 720,
+     "r_frame_rate": "25/1",
+     "duration": "2.200000",
+     "nb_frames": "55"
+    },
+    {
+     "codec_name": "mp3",
+     "codec_type": "audio",
+     "sample_rate": "16000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "2.196000",
+     "nb_frames": "61"
+    }
+   ],
+   "frames_25fps": 55,
+   "syncnet_cmd": "run_syncnet.py --videofile /__modal/volumes/vo-5ZhC97JDEJhmBTlPceB2qV/f1/real/491e0d6d395385480114a62a7cccb6cd.mp4 --reference 491e0d6d395385480114a62a7cccb6cd --data_dir /tmp/syncnet_work --vshift 15",
+   "tracks": [
+    {
+     "track": 0,
+     "av_offset_frames": -2,
+     "av_offset_s": -0.08,
+     "lse_d": 8.851,
+     "lse_c": 4.637,
+     "offset_at_search_edge": false,
+     "frames": 55,
+     "first_frame": 0,
+     "syncnet_windows": 49,
+     "mean_face_box_half_size_px": 240.73166060014205,
+     "dist_curve_by_offset": {
+      "15": 11.7559,
+      "14": 11.1002,
+      "13": 11.368,
+      "12": 12.8923,
+      "11": 14.4736,
+      "10": 15.277,
+      "9": 15.0715,
+      "8": 14.3257,
+      "7": 13.4886,
+      "6": 12.7507,
+      "5": 12.3619,
+      "4": 12.5037,
+      "3": 13.3128,
+      "2": 14.3038,
+      "1": 14.6712,
+      "0": 13.5375,
+      "-1": 10.7245,
+      "-2": 8.8511,
+      "-3": 10.1747,
+      "-4": 12.8318,
+      "-5": 14.6284,
+      "-6": 15.0409,
+      "-7": 14.9634,
+      "-8": 14.6709,
+      "-9": 14.0867,
+      "-10": 13.5044,
+      "-11": 12.9209,
+      "-12": 12.453,
+      "-13": 12.7954,
+      "-14": 13.6786,
+      "-15": 14.06
+     }
+    }
+   ],
+   "n_tracks": 1
+  }
+ ]
+}

@@ -1,0 +1,352 @@
+{
+ "rows": [
+  {
+   "q_len": 2592,
+   "kv_len": 2592,
+   "kv_minus_q": 0,
+   "kv_mod_128": 32,
+   "sdpa_bf16_rel_err": 0.00226,
+   "sdpa_bf16_ms": 0.128,
+   "kernels": {
+    "sageattn_qk_int8_pv_fp8_cuda_sm90": {
+     "nan": 0,
+     "rel_err": 30.80944,
+     "ms": 0.122
+    },
+    "sageattn_qk_int8_pv_fp16_cuda": {
+     "nan": 0,
+     "rel_err": 0.01141,
+     "ms": 0.163
+    },
+    "sageattn_qk_int8_pv_fp8_cuda": {
+     "nan": 0,
+     "rel_err": 0.03824,
+     "ms": 0.238
+    },
+    "sageattn_qk_int8_pv_fp16_triton": {
+     "nan": 0,
+     "rel_err": 0.01334,
+     "ms": 0.174
+    },
+    "sageattn": {
+     "nan": 0,
+     "rel_err": 30.80944,
+     "ms": 0.13
+    }
+   }
+  },
+  {
+   "q_len": 2592,
+   "kv_len": 3888,
+   "kv_minus_q": 1296,
+   "kv_mod_128": 48,
+   "sdpa_bf16_rel_err": 0.00226,
+   "sdpa_bf16_ms": 0.191,
+   "kernels": {
+    "sageattn_qk_int8_pv_fp8_cuda_sm90": {
+     "nan": 0,
+     "rel_err": Infinity,
+     "ms": 0.126
+    },
+    "sageattn_qk_int8_pv_fp16_cuda": {
+     "nan": 0,
+     "rel_err": 0.01135,
+     "ms": 0.225
+    },
+    "sageattn_qk_int8_pv_fp8_cuda": {
+     "nan": 0,
+     "rel_err": 0.03771,
+     "ms": 0.326
+    },
+    "sageattn_qk_int8_pv_fp16_triton": {
+     "nan": 0,
+     "rel_err": 0.0133,
+     "ms": 0.241
+    },
+    "sageattn": {
+     "nan": 0,
+     "rel_err": 0.0133,
+     "ms": 0.127
+    }
+   }
+  },
+  {
+   "q_len": 2592,
+   "kv_len": 5184,
+   "kv_minus_q": 2592,
+   "kv_mod_128": 64,
+   "sdpa_bf16_rel_err": 0.00227,
+   "sdpa_bf16_ms": 0.245,
+   "kernels": {
+    "sageattn_qk_int8_pv_fp8_cuda_sm90": {
+     "nan": 0,
+     "rel_err": 43.24521,
+     "ms": 0.137
+    },
+    "sageattn_qk_int8_pv_fp16_cuda": {
+     "nan": 0,
+     "rel_err": 0.01141,
+     "ms": 0.285
+    },
+    "sageattn_qk_int8_pv_fp8_cuda": {
+     "nan": 0,
+     "rel_err": 0.03797,
+     "ms": 0.411
+    },
+    "sageattn_qk_int8_pv_fp16_triton": {
+     "nan": 0,
+     "rel_err": 0.01332,
+     "ms": 0.303
+    },
+    "sageattn": {
+     "nan": 0,
+     "rel_err": 0.01332,
+     "ms": 0.137
+    }
+   }
+  },
+  {
+   "q_len": 2592,
+   "kv_len": 6480,
+   "kv_minus_q": 3888,
+   "kv_mod_128": 80,
+   "sdpa_bf16_rel_err": 0.00227,
+   "sdpa_bf16_ms": 0.306,
+   "kernels": {
+    "sageattn_qk_int8_pv_fp8_cuda_sm90": {
+     "nan": 502,
+     "rel_err": Infinity,
+     "ms": 0.165
+    },
+    "sageattn_qk_int8_pv_fp16_cuda": {
+     "nan": 0,
+     "rel_err": 0.0113,
+     "ms": 0.356
+    },
+    "sageattn_qk_int8_pv_fp8_cuda": {
+     "nan": 0,
+     "rel_err": 0.03767,
+     "ms": 0.511
+    },
+    "sageattn_qk_int8_pv_fp16_triton": {
+     "nan": 0,
+     "rel_err": 0.01316,
+     "ms": 0.375
+    },
+    "sageattn": {
+     "nan": 0,
+     "rel_err": 48.03109,
+     "ms": 0.168
+    }
+   }
+  },
+  {
+   "q_len": 2592,
+   "kv_len": 7776,
+   "kv_minus_q": 5184,
+   "kv_mod_128": 96,
+   "sdpa_bf16_rel_err": 0.00228,
+   "sdpa_bf16_ms": 0.369,
+   "kernels": {
+    "sageattn_qk_int8_pv_fp8_cuda_sm90": {
+     "nan": 0,
+     "rel_err": 0.00228,
+     "ms": 0.196
+    },
+    "sageattn_qk_int8_pv_fp16_cuda": {
+     "nan": 0,
+     "rel_err": 0.01128,
+     "ms": 0.421
+    },
+    "sageattn_qk_int8_pv_fp8_cuda": {
+     "nan": 0,
+     "rel_err": 0.03787,
+     "ms": 0.61
+    },
+    "sageattn_qk_int8_pv_fp16_triton": {
+     "nan": 0,
+     "rel_err": 0.0132,
+     "ms": 0.443
+    },
+    "sageattn": {
+     "nan": 0,
+     "rel_err": 0.0132,
+     "ms": 0.195
+    }
+   }
+  },
+  {
+   "q_len": 3888,
+   "kv_len": 3888,
+   "kv_minus_q": 0,
+   "kv_mod_128": 48,
+   "sdpa_bf16_rel_err": 0.00227,
+   "sdpa_bf16_ms": 0.297,
+   "kernels": {
+    "sageattn_qk_int8_pv_fp8_cuda_sm90": {
+     "nan": 0,
+     "rel_err": 37.80036,
+     "ms": 0.12
+    },
+    "sageattn_qk_int8_pv_fp16_cuda": {
+     "nan": 0,
+     "rel_err": 0.01149,
+     "ms": 0.351
+    },
+    "sageattn_qk_int8_pv_fp8_cuda": {
+     "nan": 0,
+     "rel_err": 0.03832,
+     "ms": 0.545
+    },
+    "sageattn_qk_int8_pv_fp16_triton": {
+     "nan": 0,
+     "rel_err": 0.01345,
+     "ms": 0.323
+    },
+    "sageattn": {
+     "nan": 0,
+     "rel_err": 37.80036,
+     "ms": 0.126
+    }
+   }
+  },
+  {
+   "q_len": 3888,
+   "kv_len": 5184,
+   "kv_minus_q": 1296,
+   "kv_mod_128": 64,
+   "sdpa_bf16_rel_err": 0.00227,
+   "sdpa_bf16_ms": 0.389,
+   "kernels": {
+    "sageattn_qk_int8_pv_fp8_cuda_sm90": {
+     "nan": 23357,
+     "rel_err": Infinity,
+     "ms": 0.144
+    },
+    "sageattn_qk_int8_pv_fp16_cuda": {
+     "nan": 0,
+     "rel_err": 0.01136,
+     "ms": 0.424
+    },
+    "sageattn_qk_int8_pv_fp8_cuda": {
+     "nan": 0,
+     "rel_err": 0.03781,
+     "ms": 0.701
+    },
+    "sageattn_qk_int8_pv_fp16_triton": {
+     "nan": 0,
+     "rel_err": 0.01324,
+     "ms": 0.413
+    },
+    "sageattn": {
+     "nan": 0,
+     "rel_err": 43.11581,
+     "ms": 0.145
+    }
+   }
+  },
+  {
+   "q_len": 3888,
+   "kv_len": 6480,
+   "kv_minus_q": 2592,
+   "kv_mod_128": 80,
+   "sdpa_bf16_rel_err": 0.00228,
+   "sdpa_bf16_ms": 0.487,
+   "kernels": {
+    "sageattn_qk_int8_pv_fp8_cuda_sm90": {
+     "nan": 0,
+     "rel_err": 48.33709,
+     "ms": 0.173
+    },
+    "sageattn_qk_int8_pv_fp16_cuda": {
+     "nan": 0,
+     "rel_err": 0.01137,
+     "ms": 0.527
+    },
+    "sageattn_qk_int8_pv_fp8_cuda": {
+     "nan": 0,
+     "rel_err": 0.03806,
+     "ms": 0.874
+    },
+    "sageattn_qk_int8_pv_fp16_triton": {
+     "nan": 0,
+     "rel_err": 0.01331,
+     "ms": 0.514
+    },
+    "sageattn": {
+     "nan": 0,
+     "rel_err": 0.01331,
+     "ms": 0.175
+    }
+   }
+  },
+  {
+   "q_len": 3888,
+   "kv_len": 7776,
+   "kv_minus_q": 3888,
+   "kv_mod_128": 96,
+   "sdpa_bf16_rel_err": 0.00231,
+   "sdpa_bf16_ms": 0.581,
+   "kernels": {
+    "sageattn_qk_int8_pv_fp8_cuda_sm90": {
+     "nan": 0,
+     "rel_err": 1.49594,
+     "ms": 0.201
+    },
+    "sageattn_qk_int8_pv_fp16_cuda": {
+     "nan": 0,
+     "rel_err": 0.01161,
+     "ms": 0.621
+    },
+    "sageattn_qk_int8_pv_fp8_cuda": {
+     "nan": 0,
+     "rel_err": 0.03889,
+     "ms": 1.029
+    },
+    "sageattn_qk_int8_pv_fp16_triton": {
+     "nan": 0,
+     "rel_err": 0.01358,
+     "ms": 0.602
+    },
+    "sageattn": {
+     "nan": 0,
+     "rel_err": 0.01358,
+     "ms": 0.2
+    }
+   }
+  }
+ ],
+ "sm90_launch_check": {
+  "rel_err_vs_exact_scale_1": 1.57919,
+  "rel_err_vs_exact_scale_1_over_d": 79.72971,
+  "rel_err_vs_exact_scale_1_over_sqrt_d": 48.6626,
+  "rel_err_NHD": 48.6626,
+  "rel_err_HND": 48.67025,
+  "out_abs_mean": 0.79764,
+  "ref_abs_mean": 0.01635,
+  "device_capability": [
+   9,
+   0
+  ]
+ },
+ "kernels_available": [
+  "sageattn_qk_int8_pv_fp8_cuda_sm90",
+  "sageattn_qk_int8_pv_fp16_cuda",
+  "sageattn_qk_int8_pv_fp8_cuda",
+  "sageattn_qk_int8_pv_fp16_triton",
+  "sageattn"
+ ],
+ "gpu": "NVIDIA H100 80GB HBM3, 620.70.06",
+ "torch": "2.8.0+cu128",
+ "sageattention": "v2.2.0",
+ "sage_commit": "eb615cf6cf4d221338033340ee2de1c37fbdba4a",
+ "sage_arch_built": "9.0",
+ "metadata": {
+  "date_wib": "2026-12-02T00:32:42+07:00",
+  "machine": "Modal H100",
+  "kao_git": "ce7dfbf-dirty",
+  "seed": 0,
+  "command": "KAO_BIG_GPU_OK=1 modal run scripts/sage_sm90_repro.py --out results/sage_sm90_repro.json",
+  "shapes": "NHD, 12 heads x 128 dims, 1296 tokens per latent (576x576), random normal inputs"
+ }
+}
