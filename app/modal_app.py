@@ -78,6 +78,8 @@ app = modal.App("kao-app", image=image)
 hf_cache = modal.Volume.from_name("kao-hf", create_if_missing=False)
 settings = modal.Secret.from_dict({"KAO_TOKEN": os.environ.get("KAO_TOKEN", ""),
                                    "KAO_CHUNK": os.environ.get("KAO_CHUNK", "fpb2w2"), "KAO_GPU": GPU,
+                                   # portrait the face is animated from (a path under media/, uploaded with the app)
+                                   "KAO_IMAGE": os.environ.get("KAO_IMAGE", "media/ref_sample_3.png"),
                                    "KAO_STEPS": os.environ.get("KAO_STEPS", "2"),  # 2 = fast default (docs/research/steps2_quality.md); 4 = quality
                                    # H100: no SageAttention. Its sm90 kernel turns the face into NaN / grey noise after
                                    # the first chunk (results/diag_20261202_0007 vs _0013, frames looked at).
@@ -96,5 +98,6 @@ def serve():
     env = dict(os.environ, HF_HUB_OFFLINE="1",
                KAO_MACHINE=f"Modal {GPU} (cuda 12.8 devel + sageattention {SAGE_TAG} sm{SAGE_ARCH.replace('.', '')})")
     cmd = ["python", "-m", "app.server", "--host", "0.0.0.0", "--port", str(PORT),
-           "--chunk", os.environ.get("KAO_CHUNK") or "fpb2w2", "--steps", os.environ.get("KAO_STEPS") or "2"] + LAYOUTS[GPU]
+           "--chunk", os.environ.get("KAO_CHUNK") or "fpb2w2", "--steps", os.environ.get("KAO_STEPS") or "2",
+           "--image", os.environ.get("KAO_IMAGE") or "media/ref_sample_3.png"] + LAYOUTS[GPU]
     subprocess.Popen(cmd, cwd=REMOTE, env=env)

@@ -90,7 +90,7 @@ KAO_GPU=H100 KAO_BIG_GPU_OK=1 ./start.sh      # one H100, about $4 per hour
 ./start.sh --mock                             # the call page only, no GPU
 ```
 
-`start.sh` starts the app, waits a few minutes for the models to load, and opens the call page. Ctrl-C stops everything, and the GPU shuts down 2 minutes after the page closes.
+`start.sh` starts the app, waits a few minutes for the models to load, and opens the call page. To animate your own portrait, put a square, front-facing photo in `media/` and set `KAO_IMAGE=media/<file>.png`. Ctrl-C stops everything, and the GPU shuts down 2 minutes after the page closes.
 
 ## Limitations
 
