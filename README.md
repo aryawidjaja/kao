@@ -17,6 +17,9 @@
 
 kao is a live video call with an AI. You speak, it answers with a voice, and a generated face moves its lips with that voice. As on a phone call, both sides can talk at once: you can interrupt it, and it keeps listening while it speaks.
 
+https://github.com/user-attachments/assets/4496f7e3-88ff-44b3-a9d4-7d69991660be
+
+
 ## Why kao exists
 
 Open-source voice models can now hold a real conversation: Kyutai's [Moshi](https://github.com/kyutai-labs/moshi) listens and talks at the same time, in real time. Open talking-face models are not there yet. Kyutai's [AURA-1.3B](https://github.com/kyutai-labs/aura) turns speech and one photo into a convincing talking head, but as released it needs 3.3 seconds of GPU time for every second of video, so in a call the face would fall further behind with every sentence.
