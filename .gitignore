@@ -50,3 +50,7 @@ media/ref_*.png
 figures/*strip*.png
 figures/*seam*.png
 results/*.png
+
+# demo recording and its portrait: kept local, the video is uploaded through the GitHub README editor
+media/kao-demo.mp4
+media/demo_face.png
